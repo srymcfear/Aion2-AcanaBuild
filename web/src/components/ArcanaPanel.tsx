@@ -122,54 +122,59 @@ export function ArcanaPanel({
                 )}
               </div>
 
-              {/* Card Image Preview */}
-              <div className="flex items-center gap-2.5">
-                <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-slate-900 ${
-                    selectedCard
-                      ? GRADE_BORDER[selectedCard.grade] ?? "border-slate-700"
-                      : "border-dashed border-slate-700"
-                  }`}
-                >
-                  {imgPath ? (
-                    <img
-                      src={imgPath}
-                      alt={selectedCard?.name ?? slot}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <Sparkles className="h-4 w-4 text-slate-600" />
-                  )}
-                </div>
+              {/* Full Card Image Showcase */}
+              <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-800/90 bg-slate-900/70 p-1.5">
+                {imgPath ? (
+                  <img
+                    src={imgPath}
+                    alt={selectedCard?.name ?? slot}
+                    className="h-full w-full object-contain drop-shadow-md"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-1.5 text-slate-600">
+                    <Sparkles className="h-6 w-6" />
+                    <span className="text-[11px]">Chưa chọn thẻ</span>
+                  </div>
+                )}
 
-                <div className="min-w-0 flex-1">
-                  <select
-                    aria-label={`${ARCANA_SLOT_LABELS[slot]} card`}
-                    value={equipped?.cardId ?? ""}
-                    onChange={(e) => {
-                      const nextCardId = e.target.value || null;
-                      onChangeSlot(slot, {
-                        slot,
-                        cardId: nextCardId,
-                        skillSlug: nextCardId ? equipped?.skillSlug ?? null : null,
-                        points: nextCardId ? equipped?.points || 1 : 0,
-                      });
-                    }}
-                    className="w-full rounded-lg border border-slate-800 bg-slate-900 px-2 py-1.5 text-xs text-slate-100 focus:border-violet-400 focus:outline-none"
+                {selectedCard && equipped?.skillSlug && (
+                  <span
+                    className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-slate-400/60 bg-slate-950/90 px-2.5 py-0.5 text-xs font-extrabold text-white shadow-lg"
+                    title="Điểm cộng skill từ thẻ Arcana"
                   >
-                    <option value="">-- Chọn {ARCANA_SLOT_LABELS[slot]} --</option>
-                    {cards.map((card) => (
-                      <option key={card.id} value={card.id}>
-                        {card.name} ({card.grade})
-                      </option>
-                    ))}
-                  </select>
-                  {selectedCard?.set && (
-                    <p className="mt-1 truncate text-[10px] text-violet-300/90">
-                      Set: {selectedCard.set}
-                    </p>
-                  )}
-                </div>
+                    +{equipped.points ?? 0}
+                  </span>
+                )}
+              </div>
+
+              {/* Card Selector & Set Info */}
+              <div>
+                <select
+                  aria-label={`${ARCANA_SLOT_LABELS[slot]} card`}
+                  value={equipped?.cardId ?? ""}
+                  onChange={(e) => {
+                    const nextCardId = e.target.value || null;
+                    onChangeSlot(slot, {
+                      slot,
+                      cardId: nextCardId,
+                      skillSlug: nextCardId ? equipped?.skillSlug ?? null : null,
+                      points: nextCardId ? equipped?.points || 1 : 0,
+                    });
+                  }}
+                  className="w-full rounded-lg border border-slate-800 bg-slate-900 px-2 py-1.5 text-xs text-slate-100 focus:border-violet-400 focus:outline-none"
+                >
+                  <option value="">-- Chọn {ARCANA_SLOT_LABELS[slot]} --</option>
+                  {cards.map((card) => (
+                    <option key={card.id} value={card.id}>
+                      {card.name} ({card.grade})
+                    </option>
+                  ))}
+                </select>
+                {selectedCard?.set && (
+                  <p className="mt-1 truncate text-[10px] text-violet-300/90">
+                    Set: {selectedCard.set}
+                  </p>
+                )}
               </div>
 
               {/* Skill Bonus Selector */}
