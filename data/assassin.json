@@ -1,0 +1,684 @@
+{
+  "class": "assassin",
+  "class_name": "Assassin",
+  "source_url": "https://metabot.gg/en/aion-2/skills#assassin",
+  "counts": {
+    "active": 12,
+    "stigma": 13,
+    "passive": 10,
+    "total": 35
+  },
+  "skills": {
+    "active": [
+      {
+        "name": "Quick Slice",
+        "slug": "quick-slice",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/quick-slice",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "4 m",
+        "mp": null,
+        "description": "Deals 65 (+77% Attack) damage to up to 4 enemies within 4m and restores 100 MP.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13010000",
+          "url": "https://metabot.gg/web/aion2/skills/13010000.webp",
+          "local_path": "assets/images/skills/13010000.webp"
+        }
+      },
+      {
+        "name": "Savage Roar",
+        "slug": "savage-roar",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/savage-roar",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "4 m",
+        "mp": "50",
+        "description": "Deals 73 (+93% Attack) damage to up to 4 enemies within 4m. 2 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13100000",
+          "url": "https://metabot.gg/web/aion2/skills/13100000.webp",
+          "local_path": "assets/images/skills/13100000.webp"
+        }
+      },
+      {
+        "name": "Shadowstrike",
+        "slug": "shadowstrike",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/shadowstrike",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": "20s",
+        "range": "20 m",
+        "mp": "150",
+        "description": "Moves behind a target within 20m and deals 52 (+100% Attack) damage, rotates, and inflicts Stun for 3s. 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13070000",
+          "url": "https://metabot.gg/web/aion2/skills/13070000.webp",
+          "local_path": "assets/images/skills/13070000.webp"
+        }
+      },
+      {
+        "name": "Ambush",
+        "slug": "ambush",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/ambush",
+        "unlock_level": 3,
+        "max_level": 40,
+        "cooldown": "15s",
+        "range": "4 m",
+        "mp": "100",
+        "description": "Deals 126 (+138% Attack) damage to a target within 4m. Increases damage by 30% on landing as a Back Attack. Grants Bloodlust for 7s on skill use. (Up to 3 Bloodlust stacks) Bloodlust: Increases Double Chance by 2% 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13060000",
+          "url": "https://metabot.gg/web/aion2/skills/13060000.webp",
+          "local_path": "assets/images/skills/13060000.webp"
+        }
+      },
+      {
+        "name": "Heart Gore",
+        "slug": "heart-gore",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/heart-gore",
+        "unlock_level": 4,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "4 m",
+        "mp": null,
+        "description": "Triggers on landing a Critical Hit, dealing 111 (+122% Attack) damage to up to 4 enemies within 4m and restoring 100 MP. Deals 80% more damage while Bloodlust is active. Can be used up to 3 consecutive times. 5 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13350000",
+          "url": "https://metabot.gg/web/aion2/skills/13350000.webp",
+          "local_path": "assets/images/skills/13350000.webp"
+        }
+      },
+      {
+        "name": "Storm Rampage",
+        "slug": "storm-rampage",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/storm-rampage",
+        "unlock_level": 5,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "4 m",
+        "mp": null,
+        "description": "Deals 107 (+82.5% Attack) damage to a target afflicted with Stagger within 4m.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13340000",
+          "url": "https://metabot.gg/web/aion2/skills/13340000.webp",
+          "local_path": "assets/images/skills/13340000.webp"
+        }
+      },
+      {
+        "name": "Whirlwind Slice",
+        "slug": "whirlwind-slice",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/whirlwind-slice",
+        "unlock_level": 7,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": "4 m",
+        "mp": null,
+        "description": "Deals 300 (+177% Attack) damage to a target within 4m with a 40% chance to rotate and inflict Stun for 3s on Evasion. 100% to inflict Stun on NPC targets. 7 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13210000",
+          "url": "https://metabot.gg/web/aion2/skills/13210000.webp",
+          "local_path": "assets/images/skills/13210000.webp"
+        }
+      },
+      {
+        "name": "Flash Slice",
+        "slug": "flash-slice",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/flash-slice",
+        "unlock_level": 8,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": "4 m",
+        "mp": "50",
+        "description": "Moves to the opposite side of a target within 4m and deals 181 (+107% Attack) damage to up to 4 enemies, with a 40% chance to inflict Blind for 3s. 100% chance to inflict Blind on NPC targets. 7 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13050000",
+          "url": "https://metabot.gg/web/aion2/skills/13050000.webp",
+          "local_path": "assets/images/skills/13050000.webp"
+        }
+      },
+      {
+        "name": "Infiltrate",
+        "slug": "infiltrate",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/infiltrate",
+        "unlock_level": 10,
+        "max_level": 40,
+        "cooldown": "20s",
+        "range": "10 m",
+        "mp": null,
+        "description": "Moves behind a target within 10m and deals 239 (+105% Attack) damage with a 50% chance to inflict Blind for 3s after using [Dodge] or while flying. 100% chance to inflict Blind on NPC targets. 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13360000",
+          "url": "https://metabot.gg/web/aion2/skills/13360000.webp",
+          "local_path": "assets/images/skills/13360000.webp"
+        }
+      },
+      {
+        "name": "Shadow Fall",
+        "slug": "shadow-fall",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/shadow-fall",
+        "unlock_level": 12,
+        "max_level": 40,
+        "cooldown": "20s",
+        "range": "10 m",
+        "mp": "100",
+        "description": "Moves to a target afflicted with Stun within 10m, deals 465 (+204% Attack) damage, and inflicts Knockdown for 3s. Has a 5% chance to trigger on attacking a target with Incapacitated Immunity. 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13220000",
+          "url": "https://metabot.gg/web/aion2/skills/13220000.webp",
+          "local_path": "assets/images/skills/13220000.webp"
+        }
+      },
+      {
+        "name": "Insignia Explosion",
+        "slug": "insignia-explosion",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/insignia-explosion",
+        "unlock_level": 14,
+        "max_level": 40,
+        "cooldown": "5s",
+        "range": "20 m",
+        "mp": "100",
+        "description": "Selects a target within 20m and deals 603 (+200% Attack) damage to up to 4 enemies within 4m and inflicts Stun for 3s by consuming Insignia. Resets [Heart Gore] cooldown when 5 Insignias are consumed at once. Stun chance is doubled on NPC targets. Damage and Stun chance increase based on Insignia stacks. 1 stack: 663 (+220% Attack) damage, 10% Stun chance 2 stacks: 783 (+260% Attack) damage, 20% Stun chance 3 stacks: 1,061 (+352% Attack) damage, 30% Stun chance 4 stacks: 1,206 (+400% Attack) damage, 40% Stun chance 5 stacks: 1,507 (+500% Attack) damage, 50% Stun chance 7 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13130000",
+          "url": "https://metabot.gg/web/aion2/skills/13130000.webp",
+          "local_path": "assets/images/skills/13130000.webp"
+        }
+      },
+      {
+        "name": "Defiance",
+        "slug": "defiance-assassin",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/defiance-assassin",
+        "unlock_level": 16,
+        "max_level": 40,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Removes Stun, Knockdown, Airborne, Grab, Frost, and Fear from the caster and grants Tenacity for 5s. Tenacity: Grants Status Effect Immunity Unaffected by cooldown reduction effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13260000",
+          "url": "https://metabot.gg/web/aion2/skills/13260000.webp",
+          "local_path": "assets/images/skills/13260000.webp"
+        }
+      }
+    ],
+    "stigma": [
+      {
+        "name": "Evasion Contract",
+        "slug": "evasion-contract",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/evasion-contract",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "90s",
+        "range": null,
+        "mp": null,
+        "description": "Removes Slow and Root from the caster. Increases the caster's Evasion by 200 and grants Slow and Root Immunity for 10s. Unaffected by cooldown increase effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13370000",
+          "url": "https://metabot.gg/web/aion2/skills/13370000.webp",
+          "local_path": "assets/images/skills/13370000.webp"
+        }
+      },
+      {
+        "name": "Savage Fang",
+        "slug": "savage-fang",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/savage-fang",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "60s",
+        "range": "4 m",
+        "mp": "200",
+        "description": "Deals 1,288 (+240% Attack) damage to up to 4 enemies within 4m and obtains 5 Insignias for 15s. 50 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13270000",
+          "url": "https://metabot.gg/web/aion2/skills/13270000.webp",
+          "local_path": "assets/images/skills/13270000.webp"
+        }
+      },
+      {
+        "name": "Shadow Walk",
+        "slug": "shadow-walk",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/shadow-walk",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "120s",
+        "range": null,
+        "mp": null,
+        "description": "Grants Stealth for 20s. Cannot be used in combat and the effect is removed upon entering combat.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13180000",
+          "url": "https://metabot.gg/web/aion2/skills/13180000.webp",
+          "local_path": "assets/images/skills/13180000.webp"
+        }
+      },
+      {
+        "name": "Assault Ambush",
+        "slug": "assault-ambush",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/assault-ambush",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "120s",
+        "range": "20 m",
+        "mp": null,
+        "description": "Selects a target within 20m and deals 977 (+182% Attack) damage to up to 4 enemies within 4m of the target with a 30% chance to inflict Blind for 5s. 100% chance to inflict Blind on NPC targets. Increases Defense and all Element Tolerance by up to 80% proportional to the number of targets hit. Unaffected by cooldown reduction effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13700000",
+          "url": "https://metabot.gg/web/aion2/skills/13700000.webp",
+          "local_path": "assets/images/skills/13700000.webp"
+        }
+      },
+      {
+        "name": "Throw Shadowblade",
+        "slug": "throw-shadowblade",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/throw-shadowblade",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "30s",
+        "range": "20 m",
+        "mp": null,
+        "description": "Deals 778 (+145% Attack) damage to a target within 20m and inflicts Slow, which reduces Move Speed by 40% for 5s. 15 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13020000",
+          "url": "https://metabot.gg/web/aion2/skills/13020000.webp",
+          "local_path": "assets/images/skills/13020000.webp"
+        }
+      },
+      {
+        "name": "Swift Contract",
+        "slug": "swift-contract",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/swift-contract",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Combat Speed by 20% for 10s.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13390000",
+          "url": "https://metabot.gg/web/aion2/skills/13390000.webp",
+          "local_path": "assets/images/skills/13390000.webp"
+        }
+      },
+      {
+        "name": "Triniel's Dagger",
+        "slug": "triniels-dagger",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/triniels-dagger",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "45s",
+        "range": "4 m",
+        "mp": "200",
+        "description": "Deals 1,788 (+333% Attack) damage to a target within 4m and increases all of the target's skill cooldowns by 5% of their duration. Increases damage by 30% if attacking from behind the target. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13300000",
+          "url": "https://metabot.gg/web/aion2/skills/13300000.webp",
+          "local_path": "assets/images/skills/13300000.webp"
+        }
+      },
+      {
+        "name": "Smoke Bomb",
+        "slug": "smoke-bomb",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/smoke-bomb",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "30s",
+        "range": "10 m",
+        "mp": "100",
+        "description": "Deals 966 (+180% Attack) to a target within 10m and inflicts Blind for 5s. 15 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13250000",
+          "url": "https://metabot.gg/web/aion2/skills/13250000.webp",
+          "local_path": "assets/images/skills/13250000.webp"
+        }
+      },
+      {
+        "name": "Shadowstep",
+        "slug": "shadowstep",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/shadowstep",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "45s",
+        "range": "4 m",
+        "mp": "100",
+        "description": "Deals 832 (+155% Attack) damage to a target within 4m. The caster moves back and gains Stealth for 3s.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13140000",
+          "url": "https://metabot.gg/web/aion2/skills/13140000.webp",
+          "local_path": "assets/images/skills/13140000.webp"
+        }
+      },
+      {
+        "name": "Evasion Stance",
+        "slug": "evasion-stance",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/evasion-stance",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": null,
+        "mp": null,
+        "description": "Grants guaranteed evasion of all damage for a brief duration. Restores 110 MP and Stamina once and reduces cooldown by 0.1s on Evasion.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13080000",
+          "url": "https://metabot.gg/web/aion2/skills/13080000.webp",
+          "local_path": "assets/images/skills/13080000.webp"
+        }
+      },
+      {
+        "name": "Aerial Bind",
+        "slug": "aerial-bind",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/aerial-bind",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "120s",
+        "range": "4 m",
+        "mp": "150",
+        "description": "Deals 837 (+156% Attack) damage to a target within 4m, with a 50% chance to inflict Airborne for 3s. Has a 100% chance to inflict Airborne for 3s on targets at 5 Insignia stacks. 100% chance to inflict Airborne on NPC targets. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13230000",
+          "url": "https://metabot.gg/web/aion2/skills/13230000.webp",
+          "local_path": "assets/images/skills/13230000.webp"
+        }
+      },
+      {
+        "name": "Illusive Clone",
+        "slug": "illusive-clone",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/illusive-clone",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "60s",
+        "range": null,
+        "mp": "200",
+        "description": "Deals 20% of damage dealt as extra damage for 10s.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13310000",
+          "url": "https://metabot.gg/web/aion2/skills/13310000.webp",
+          "local_path": "assets/images/skills/13310000.webp"
+        }
+      },
+      {
+        "name": "Spiral Slice",
+        "slug": "spiral-slice",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/spiral-slice",
+        "unlock_level": 22,
+        "max_level": 40,
+        "cooldown": "90s",
+        "range": "20 m",
+        "mp": "200",
+        "description": "Rushes to a target within 20m and deals 1,074 (+200% Attack) damage, removing 1 buff. Deals 386 (+72% Attack) extra damage based on the number of buffs removed. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "13280000",
+          "url": "https://metabot.gg/web/aion2/skills/13280000.webp",
+          "local_path": "assets/images/skills/13280000.webp"
+        }
+      }
+    ],
+    "passive": [
+      {
+        "name": "Heightened Sixth Sense",
+        "slug": "heightened-sixth-sense",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/heightened-sixth-sense",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Evasion by 200 and HP by 200. Increases Max HP by an extra 6% and restores 85 (+100% Attack)-102 HP on Evasion. Cooldown: 3s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13710000",
+          "url": "https://metabot.gg/web/aion2/skills/13710000.webp",
+          "local_path": "assets/images/skills/13710000.webp"
+        }
+      },
+      {
+        "name": "Exploit Weakness",
+        "slug": "exploit-weakness",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/exploit-weakness",
+        "unlock_level": 6,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Critical Hit by 100. Has a 25% chance to increase Attack by 5.5% for 10s and a 7% chance to summon up to 5 clones on landing a Critical Hit. Each clone deals 17 (+13.8% Attack) damage and grants 1 Insignia for 15s. (Up to 5 Insignia stacks) Clone Cooldown: 1s Attack Increase Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13720000",
+          "url": "https://metabot.gg/web/aion2/skills/13720000.webp",
+          "local_path": "assets/images/skills/13720000.webp"
+        }
+      },
+      {
+        "name": "Apply Poison",
+        "slug": "apply-poison",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/apply-poison",
+        "unlock_level": 9,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Has a 15% chance to reduce the target's Incoming Heal by 25%, HP Potion Recovery by 25%, HP absorption by 12.5%, and inflict Poison for 10s on landing an attack. Poison deals 233 (+138% Attack) Damage over Time every 1s. Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13730000",
+          "url": "https://metabot.gg/web/aion2/skills/13730000.webp",
+          "local_path": "assets/images/skills/13730000.webp"
+        }
+      },
+      {
+        "name": "Rear Smite",
+        "slug": "rear-smite",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/rear-smite",
+        "unlock_level": 11,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Back Attack Damage Boost by 3%, PvE Damage Boost by 3%, and PvP Damage Boost by 1.5%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13740000",
+          "url": "https://metabot.gg/web/aion2/skills/13740000.webp",
+          "local_path": "assets/images/skills/13740000.webp"
+        }
+      },
+      {
+        "name": "Assault Stance",
+        "slug": "assault-stance",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/assault-stance",
+        "unlock_level": 13,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Critical Damage Boost by 6%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13750000",
+          "url": "https://metabot.gg/web/aion2/skills/13750000.webp",
+          "local_path": "assets/images/skills/13750000.webp"
+        }
+      },
+      {
+        "name": "Impact Hit",
+        "slug": "impact-hit-assassin",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/impact-hit-assassin",
+        "unlock_level": 15,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Impact-type Chance by 11.2% and Double Chance by 0.3%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13760000",
+          "url": "https://metabot.gg/web/aion2/skills/13760000.webp",
+          "local_path": "assets/images/skills/13760000.webp"
+        }
+      },
+      {
+        "name": "Ambush Stance",
+        "slug": "ambush-stance",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/ambush-stance",
+        "unlock_level": 17,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Grants Ambush Stance for 10s when using skills that rush or involve movement. Ambush Stance: Has a 50% chance to deal 152 (+39% Attack) damage on landing an attack. Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13770000",
+          "url": "https://metabot.gg/web/aion2/skills/13770000.webp",
+          "local_path": "assets/images/skills/13770000.webp"
+        }
+      },
+      {
+        "name": "Defense Break",
+        "slug": "defense-break",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/defense-break",
+        "unlock_level": 21,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Reduces the target's Defense by 12% and Status Effect Resist by 11% for 10s when landing an attack on a target afflicted with Stagger or an Impact-type status. Cooldown: 20s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13780000",
+          "url": "https://metabot.gg/web/aion2/skills/13780000.webp",
+          "local_path": "assets/images/skills/13780000.webp"
+        }
+      },
+      {
+        "name": "Revitalization Contract",
+        "slug": "revitalization-contract",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/revitalization-contract",
+        "unlock_level": 23,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Status Effect Resist by 17%. Increases Status Effect Resist by 10% for 5s when hit while afflicted with Stun, Knockdown, Airborne, Frost, or Fear (up to 10 stacks). Immediately restores 35% Max HP when HP is 10% or less. Healing Cooldown: 60s Status Effect Resist Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13790000",
+          "url": "https://metabot.gg/web/aion2/skills/13790000.webp",
+          "local_path": "assets/images/skills/13790000.webp"
+        }
+      },
+      {
+        "name": "Determination",
+        "slug": "determination",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/determination",
+        "unlock_level": 25,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Deals 228 (+37.5% Attack) damage when landing an attack on a target with 30% HP or less. Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "13800000",
+          "url": "https://metabot.gg/web/aion2/skills/13800000.webp",
+          "local_path": "assets/images/skills/13800000.webp"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+[project]
+name = "aion2-acanabuild"
+version = "0.1.0"
+description = "AION 2 class skills, stigmas, and passives dataset scraped from metabot.gg"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "httpx>=0.28.1",
+    "lxml>=5.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+]

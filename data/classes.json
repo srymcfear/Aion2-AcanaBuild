@@ -1,0 +1,106 @@
+{
+  "source": "https://metabot.gg/en/aion-2/skills",
+  "total_classes": 9,
+  "total_skills": 315,
+  "classes": [
+    {
+      "class": "gladiator",
+      "class_name": "Gladiator",
+      "file": "data/gladiator.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    },
+    {
+      "class": "templar",
+      "class_name": "Templar",
+      "file": "data/templar.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    },
+    {
+      "class": "assassin",
+      "class_name": "Assassin",
+      "file": "data/assassin.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    },
+    {
+      "class": "ranger",
+      "class_name": "Ranger",
+      "file": "data/ranger.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    },
+    {
+      "class": "sorcerer",
+      "class_name": "Sorcerer",
+      "file": "data/sorcerer.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    },
+    {
+      "class": "spiritmaster",
+      "class_name": "Spiritmaster",
+      "file": "data/spiritmaster.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    },
+    {
+      "class": "cleric",
+      "class_name": "Cleric",
+      "file": "data/cleric.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    },
+    {
+      "class": "chanter",
+      "class_name": "Chanter",
+      "file": "data/chanter.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    },
+    {
+      "class": "brawler",
+      "class_name": "Brawler",
+      "file": "data/brawler.json",
+      "counts": {
+        "active": 12,
+        "stigma": 13,
+        "passive": 10,
+        "total": 35
+      }
+    }
+  ]
+}

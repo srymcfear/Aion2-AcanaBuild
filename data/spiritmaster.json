@@ -1,0 +1,684 @@
+{
+  "class": "spiritmaster",
+  "class_name": "Spiritmaster",
+  "source_url": "https://metabot.gg/en/aion-2/skills#spiritmaster",
+  "counts": {
+    "active": 12,
+    "stigma": 13,
+    "passive": 10,
+    "total": 35
+  },
+  "skills": {
+    "active": [
+      {
+        "name": "Cold Shock",
+        "slug": "cold-shock",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/cold-shock",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "20 m",
+        "mp": null,
+        "description": "Deals 54 (+51.5% Attack) Water damage to a target within 20m and restores 100 MP.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16010000",
+          "url": "https://metabot.gg/web/aion2/skills/16010000.webp",
+          "local_path": "assets/images/skills/16010000.webp"
+        }
+      },
+      {
+        "name": "Combustion",
+        "slug": "combustion",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/combustion",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "20 m",
+        "mp": "120",
+        "description": "Selects a target within 20m and deals 63 (+67.3% Attack) Fire damage to up to 4 enemies within 4m of the target. 3 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16040000",
+          "url": "https://metabot.gg/web/aion2/skills/16040000.webp",
+          "local_path": "assets/images/skills/16040000.webp"
+        }
+      },
+      {
+        "name": "Summon: Fire Spirit",
+        "slug": "summon-fire-spirit",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/summon-fire-spirit",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": "20 m",
+        "mp": "150",
+        "description": "Summons a Fire Spirit. The Fire Spirit rushes towards a target within 20m and uses a skill that deals 68 (+120% Attack) damage to up to 4 enemies within 5m. The Fire Spirit fights alongside the caster using basic attacks, with a 15% chance to use its skill each time an attack lands. It is dismissed upon selecting the summon icon. Each skill level increases the Fire Spirit's Attack and Defense by 2%. 7 Stagger Gauge Damage Spirit Skill Cooldown: 3s",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16100000",
+          "url": "https://metabot.gg/web/aion2/skills/16100000.webp",
+          "local_path": "assets/images/skills/16100000.webp"
+        }
+      },
+      {
+        "name": "Summon: Water Spirit",
+        "slug": "summon-water-spirit",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/summon-water-spirit",
+        "unlock_level": 3,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": "20 m",
+        "mp": "150",
+        "description": "Summons a Water Spirit. The Water Spirit uses a skill that deals 143 (+145% Attack) Water damage to a target within 20m. The Water Spirit fights alongside the caster using basic attacks, with a 15% chance to use its skill and restoring 40 of the Spiritmaster's MP each time an attack lands. It is dismissed upon selecting the summon icon. Each skill level increases the Water Spirit's Attack and Critical Hit by 2%. 7 Stagger Gauge Damage Spirit Skill Cooldown: 3s",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16110000",
+          "url": "https://metabot.gg/web/aion2/skills/16110000.webp",
+          "local_path": "assets/images/skills/16110000.webp"
+        }
+      },
+      {
+        "name": "Jointstrike: Curse",
+        "slug": "jointstrike-curse",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/jointstrike-curse",
+        "unlock_level": 4,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": "20 m",
+        "mp": "80",
+        "description": "Selects a target within 20m and deals 74 (+75% Attack) Wind damage to up to 4 enemies within 4m of the target, and inflicts Curse. Curse: Deals 148 (+150% Attack) Wind Damage over Time every 1s and reduces damage dealt to the Spiritmaster by 10% for 5s. Reduces Incoming Heal and HP Potion Recovery by 75% Reduces HP absorption by 37.5% The Spirit joins for a coordinated assault. Fire: 99 (+101% Attack) Fire AoE damage Water: 119 (+121% Attack) Water damage Earth: 92 (+93% Attack) Earth damage and reduces Status Effect Resist by 10% Wind: 29 (+30% Attack) Wind AoE damage and — Wind Damage over Time Ancient: 170 (+172.5% Attack) Earth AoE damage 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16140000",
+          "url": "https://metabot.gg/web/aion2/skills/16140000.webp",
+          "local_path": "assets/images/skills/16140000.webp"
+        }
+      },
+      {
+        "name": "Rapid Scattershot",
+        "slug": "rapid-scattershot",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/rapid-scattershot",
+        "unlock_level": 5,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "20 m",
+        "mp": null,
+        "description": "Deals 116 (+82.5% Attack) Earth damage to a target afflicted with Stagger within 20m.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16340000",
+          "url": "https://metabot.gg/web/aion2/skills/16340000.webp",
+          "local_path": "assets/images/skills/16340000.webp"
+        }
+      },
+      {
+        "name": "Summon: Earth Spirit",
+        "slug": "summon-earth-spirit",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/summon-earth-spirit",
+        "unlock_level": 7,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": "20 m",
+        "mp": "150",
+        "description": "Summons an Earth Spirit. The Earth Spirit uses a skill that deals 247 (+135% Attack) Earth damage to a target within 20m and increases Enmity by 3,750. Has a 30% chance to inflict Taunt for 2s if the target is a player. The Earth Spirit fights alongside the caster using basic attacks, with a 10% chance to use its skill and increasing Enmity each time an attack lands. It is dismissed upon selecting the summon icon. Each skill level increases the Earth Spirit's Defense and HP by 2%. 7 Stagger Gauge Damage Spirit Skill Cooldown: 3s",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16130000",
+          "url": "https://metabot.gg/web/aion2/skills/16130000.webp",
+          "local_path": "assets/images/skills/16130000.webp"
+        }
+      },
+      {
+        "name": "Dimensional Control",
+        "slug": "dimensional-control",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/dimensional-control",
+        "unlock_level": 8,
+        "max_level": 40,
+        "cooldown": "30s",
+        "range": "20 m",
+        "mp": null,
+        "description": "Selects a target within 20m and deals 157 (+86% Attack) Wind damage to up to 4 enemies within 4m of the target. Inflicts Slow, reducing Move Speed by 40% for 10s on hit. Restores 100 MP. Increases the Spirit's Combat Speed by 100% for 7s on use. 5 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16330000",
+          "url": "https://metabot.gg/web/aion2/skills/16330000.webp",
+          "local_path": "assets/images/skills/16330000.webp"
+        }
+      },
+      {
+        "name": "Summon: Wind Spirit",
+        "slug": "summon-wind-spirit",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/summon-wind-spirit",
+        "unlock_level": 10,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": "20 m",
+        "mp": "150",
+        "description": "Summons a Wind Spirit. The Wind Spirit selects a target within 20m and uses a skill that deals 273 (+111% Attack) Wind damage to up to 4 enemies within 5m of the target and restores 134 (+100% Attack)-147 HP to the Spiritmaster. The Wind Spirit fights alongside the caster using basic attacks, with a 10% chance to use its skill and restores 1.5% of the Spiritmaster's HP each time an attack lands. It is dismissed upon selecting the summon icon. Each skill level increases the Wind Spirit's Accuracy and Critical Hit by 2%. 7 Stagger Gauge Damage Spirit Skill Cooldown: 3s",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16120000",
+          "url": "https://metabot.gg/web/aion2/skills/16120000.webp",
+          "local_path": "assets/images/skills/16120000.webp"
+        }
+      },
+      {
+        "name": "Soul's Cry",
+        "slug": "souls-cry",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/souls-cry",
+        "unlock_level": 12,
+        "max_level": 40,
+        "cooldown": "45s",
+        "range": "20 m",
+        "mp": "150",
+        "description": "Deals 246 (+100% Attack) Fire damage to a target within 20m, with a 70% chance to inflict Fear for 5s. 100% chance to inflict Fear on NPC targets. 15 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16070000",
+          "url": "https://metabot.gg/web/aion2/skills/16070000.webp",
+          "local_path": "assets/images/skills/16070000.webp"
+        }
+      },
+      {
+        "name": "Elemental Fusion",
+        "slug": "elemental-fusion",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/elemental-fusion",
+        "unlock_level": 14,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "20 m",
+        "mp": null,
+        "description": "The Spiritmaster receives an element each time a Spirit uses its skill. Grants Four Elements status and the ability to use the [Elemental Fusion] skill upon reaching 4 stacks. [Elemental Fusion] can only be used when granted Four Elements, and using [Elemental Fusion] will immediately remove Four Elements. Cannot receive additional elements while in Four Elements status. Deals 677 (+209% Attack) Fire damage to a target within 20m. Increases damage by 100% during [Spirit's Descent]. 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16300000",
+          "url": "https://metabot.gg/web/aion2/skills/16300000.webp",
+          "local_path": "assets/images/skills/16300000.webp"
+        }
+      },
+      {
+        "name": "Defiance",
+        "slug": "defiance-spiritmaster",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/defiance-spiritmaster",
+        "unlock_level": 16,
+        "max_level": 40,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Removes Stun, Knockdown, Airborne, Grab, Frost, and Fear from the caster and grants Tenacity for 5s. Tenacity: Grants Status Effect Immunity Unaffected by cooldown reduction effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16200000",
+          "url": "https://metabot.gg/web/aion2/skills/16200000.webp",
+          "local_path": "assets/images/skills/16200000.webp"
+        }
+      }
+    ],
+    "stigma": [
+      {
+        "name": "Jointstrike: Destructive Attack",
+        "slug": "jointstrike-destructive-attack",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/jointstrike-destructive-attack",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": "20 m",
+        "mp": "200",
+        "description": "Deals 573 (+100% Attack) Earth damage to a target within 20m. The Spirit joins you in a coordinated assault. Fire: 664 (+116% Attack) Fire AoE damage Water: 797 (+139.2% Attack) Water damage Earth: 731 (+127.6% Attack) Earth damage Wind: 598 (+104.4% Attack) Wind AoE damage Ancient: 1,063 (+185.6% Attack) Earth AoE damage 50 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16240000",
+          "url": "https://metabot.gg/web/aion2/skills/16240000.webp",
+          "local_path": "assets/images/skills/16240000.webp"
+        }
+      },
+      {
+        "name": "Magic Block",
+        "slug": "magic-block",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/magic-block",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": "20 m",
+        "mp": "200",
+        "description": "Deals 1,071 (+187% Attack) Fire damage to a target within 20m, with a 75% chance to inflict Seal for 5s. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16260000",
+          "url": "https://metabot.gg/web/aion2/skills/16260000.webp",
+          "local_path": "assets/images/skills/16260000.webp"
+        }
+      },
+      {
+        "name": "Kaisinel's Power",
+        "slug": "kaisinels-power",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/kaisinels-power",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Increases Status Effect Chance by 20% and Status Effect Resist by 20% for the caster for 10s.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16360000",
+          "url": "https://metabot.gg/web/aion2/skills/16360000.webp",
+          "local_path": "assets/images/skills/16360000.webp"
+        }
+      },
+      {
+        "name": "Assault Terror",
+        "slug": "assault-terror",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/assault-terror",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "120s",
+        "range": "30 m",
+        "mp": null,
+        "description": "Selects a target within 20m and deals 939 (+164% Attack) damage to up to 4 enemies within 4m of the target with a 30% chance to inflict Fear for 5s. 100% chance to inflict Fear on NPC targets. Increases Defense and all Element Tolerance by up to 80% proportional to the number of targets hit. Unaffected by cooldown reduction effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16700000",
+          "url": "https://metabot.gg/web/aion2/skills/16700000.webp",
+          "local_path": "assets/images/skills/16700000.webp"
+        }
+      },
+      {
+        "name": "Siphon",
+        "slug": "siphon",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/siphon",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "30s",
+        "range": "20 m",
+        "mp": null,
+        "description": "Deals 1,180 (+206% Attack) Wind damage and 300 MP damage to a target within 20m. Absorbs 1000, 1000% HP and restores 300 MP.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16060000",
+          "url": "https://metabot.gg/web/aion2/skills/16060000.webp",
+          "local_path": "assets/images/skills/16060000.webp"
+        }
+      },
+      {
+        "name": "Enhance: Spirit's Benediction",
+        "slug": "enhance-spirits-benediction",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/enhance-spirits-benediction",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Increases PvE Damage Boost by 20%, PvP Damage Boost by 10%, PvE Damage Tolerance by 20%, PvP Damage Tolerance by 10%, and restores 1,850-2,035 HP every 1s for 10s to the caster and Spirit. Unaffected by cooldown increase effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16190000",
+          "url": "https://metabot.gg/web/aion2/skills/16190000.webp",
+          "local_path": "assets/images/skills/16190000.webp"
+        }
+      },
+      {
+        "name": "Flame Blessing",
+        "slug": "flame-blessing",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/flame-blessing",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Has a 50% chance to deal 234 (+41% Attack) extra Fire damage to enemies on landing an attack for 10s. Cooldown: 1s",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16370000",
+          "url": "https://metabot.gg/web/aion2/skills/16370000.webp",
+          "local_path": "assets/images/skills/16370000.webp"
+        }
+      },
+      {
+        "name": "Command: Proxy",
+        "slug": "command-proxy",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/command-proxy",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": "40 m",
+        "mp": null,
+        "description": "Increases the Spirit's PvE Damage Tolerance by 20% and PvP Damage Tolerance by 10% for 4s, and redirects damage taken each time the Spiritmaster is attacked, sharing 50% to the Spiritmaster and 50% to the Spirit. This effect is applied to the summoned Spirit with the highest HP. If HP is equal, it will be applied to the closer target. Damage is only shared if the Spirit is within 25m. Unaffected by cooldown increase effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16170000",
+          "url": "https://metabot.gg/web/aion2/skills/16170000.webp",
+          "local_path": "assets/images/skills/16170000.webp"
+        }
+      },
+      {
+        "name": "Cry of Terror",
+        "slug": "cry-of-terror",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/cry-of-terror",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "90s",
+        "range": "20 m",
+        "mp": "200",
+        "description": "Selects a target within 20m and deals 859 (+150% Attack) Fire damage to up to 4 enemies within 4m of the target. Has a 50% chance to inflict Fear for 5s. 100% chance to inflict Fear on NPC targets.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16080000",
+          "url": "https://metabot.gg/web/aion2/skills/16080000.webp",
+          "local_path": "assets/images/skills/16080000.webp"
+        }
+      },
+      {
+        "name": "Summon: Ancient Spirit",
+        "slug": "summon-ancient-spirit",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/summon-ancient-spirit",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "90s",
+        "range": "20 m",
+        "mp": "200",
+        "description": "Summons an Ancient Spirit for 30s and grants Four Elements status each time the Ancient Spirit uses its skill. The Ancient Spirit uses a skill on a target within 20m, dealing 1,082 (+189% Attack) Earth damage to up to 4 enemies within 4m. The Ancient Spirit fights alongside the caster using basic attacks and reuses its skill after 7 basic attacks. It is dismissed upon selecting the summon icon. Each skill level increases the Ancient Spirit's Attack, Defense, Accuracy, and Critical Hit by 2%. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16250000",
+          "url": "https://metabot.gg/web/aion2/skills/16250000.webp",
+          "local_path": "assets/images/skills/16250000.webp"
+        }
+      },
+      {
+        "name": "Cursed Cloud",
+        "slug": "cursed-cloud",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/cursed-cloud",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "90s",
+        "range": "20 m",
+        "mp": "200",
+        "description": "Selects a target within 20m and deals 601 (+105% Attack) Fire damage to up to 4 enemies within 4m, and deals 1,203 (+210% Attack) Fire Damage over Time every 1s for 10s. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16220000",
+          "url": "https://metabot.gg/web/aion2/skills/16220000.webp",
+          "local_path": "assets/images/skills/16220000.webp"
+        }
+      },
+      {
+        "name": "Jointstrike: Corrode",
+        "slug": "jointstrike-corrode",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/jointstrike-corrode",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "45s",
+        "range": "20 m",
+        "mp": "200",
+        "description": "Selects a target within 20m and deals 429 (+75% Attack) Fire damage to up to 4 enemies within 4m of the target, inflicting Corrode for 20s. Corrode: Increases damage taken from the Spirit by 10% and deals 859 (+150% Attack) Fire Damage over Time every 1s. The Spirit joins for a coordinated assault. Fire: 544 (+95% Attack) Fire AoE damage and Knockdown Water: 653 (+114% Attack) Water damage and Slow Earth: 590 (+103% Attack) Earth damage and Seal Wind: 489 (+85.5% Attack) Wind AoE damage and Stun Ancient: 925 (+161.5% Attack) Earth AoE damage and Knockdown 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16150000",
+          "url": "https://metabot.gg/web/aion2/skills/16150000.webp",
+          "local_path": "assets/images/skills/16150000.webp"
+        }
+      },
+      {
+        "name": "Seize Magic",
+        "slug": "seize-magic",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/seize-magic",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "90s",
+        "range": "20 m",
+        "mp": "200",
+        "description": "Selects a target within 20m and deals 1,031 (+180% Attack) Wind damage to up to 4 enemies within 4m of the target, removing up to 2 buffs. Deals 371 (+64.8% Attack)-495 (+86.4% Attack) extra Wind damage based on the number of buffs removed. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "16230000",
+          "url": "https://metabot.gg/web/aion2/skills/16230000.webp",
+          "local_path": "assets/images/skills/16230000.webp"
+        }
+      }
+    ],
+    "passive": [
+      {
+        "name": "Spirit Strike",
+        "slug": "spirit-strike",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/spirit-strike",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's PvE Damage Boost by 6%, PvP Damage Boost by 3%, and Perfect Chance by 0.4%. Increases the Spirit's PvE Damage Boost by 6%, PvP Damage Boost by 3%, and Perfect Chance 0.4%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16710000",
+          "url": "https://metabot.gg/web/aion2/skills/16710000.webp",
+          "local_path": "assets/images/skills/16710000.webp"
+        }
+      },
+      {
+        "name": "Spirit Protection",
+        "slug": "spirit-protection",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/spirit-protection",
+        "unlock_level": 6,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Defense by 2% and Spirit's Defense by 2%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16720000",
+          "url": "https://metabot.gg/web/aion2/skills/16720000.webp",
+          "local_path": "assets/images/skills/16720000.webp"
+        }
+      },
+      {
+        "name": "Spirit's Descent",
+        "slug": "spirits-descent",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/spirits-descent",
+        "unlock_level": 9,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increase all Element Damage Boost by 5.3% for 10s upon summoning a spirit.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16730000",
+          "url": "https://metabot.gg/web/aion2/skills/16730000.webp",
+          "local_path": "assets/images/skills/16730000.webp"
+        }
+      },
+      {
+        "name": "Corrode",
+        "slug": "corrode",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/corrode",
+        "unlock_level": 11,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Critical Hit by 100, with a 50% chance to deal 124 (+50.5% Attack) Wind damage on landing a Critical Hit. Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16740000",
+          "url": "https://metabot.gg/web/aion2/skills/16740000.webp",
+          "local_path": "assets/images/skills/16740000.webp"
+        }
+      },
+      {
+        "name": "Spirit Revitalization",
+        "slug": "spirit-revitalization",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/spirit-revitalization",
+        "unlock_level": 13,
+        "max_level": 40,
+        "cooldown": "30s",
+        "range": null,
+        "mp": null,
+        "description": "Has a 21% chance to reduce the cooldown of [Summon: Ancient Spirit] by 1s on hit. Immediately heals the Spirit for 12% of its Max HP when its HP is 50% or less. Cooldown Reduction Effect Cooldown: 1s Spirit Healing Cooldown: 30s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16750000",
+          "url": "https://metabot.gg/web/aion2/skills/16750000.webp",
+          "local_path": "assets/images/skills/16750000.webp"
+        }
+      },
+      {
+        "name": "Mental Focus",
+        "slug": "mental-focus",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/mental-focus",
+        "unlock_level": 15,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Mental-type Chance(s) by 11% and Double Chance by 0.3%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16760000",
+          "url": "https://metabot.gg/web/aion2/skills/16760000.webp",
+          "local_path": "assets/images/skills/16760000.webp"
+        }
+      },
+      {
+        "name": "Consecutive Countercurrent",
+        "slug": "consecutive-countercurrent",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/consecutive-countercurrent",
+        "unlock_level": 17,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Has a 50% chance to deal 97 (+23.5% Attack) Water extra damage on landing an attack on a target that is taking Damage over Time. Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16800000",
+          "url": "https://metabot.gg/web/aion2/skills/16800000.webp",
+          "local_path": "assets/images/skills/16800000.webp"
+        }
+      },
+      {
+        "name": "Spirit Communion",
+        "slug": "spirit-communion",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/spirit-communion",
+        "unlock_level": 21,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Accuracy by 100. Has a 10% chance to restore the caster's and Spirit's HP by 182 (+100% Attack)-200 when landing an attack. Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16770000",
+          "url": "https://metabot.gg/web/aion2/skills/16770000.webp",
+          "local_path": "assets/images/skills/16770000.webp"
+        }
+      },
+      {
+        "name": "Revitalization Contract",
+        "slug": "revitalization-contract-spiritmaster",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/revitalization-contract-spiritmaster",
+        "unlock_level": 23,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Status Effect Resist by 17%. Increases Status Effect Resist by 10% for 5s when hit while afflicted with Stun, Knockdown, Airborne, Frost, or Fear (up to 10 stacks). Immediately restores 35% Max HP when HP is 10% or less. Healing Cooldown: 60s Status Effect Resist Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16790000",
+          "url": "https://metabot.gg/web/aion2/skills/16790000.webp",
+          "local_path": "assets/images/skills/16790000.webp"
+        }
+      },
+      {
+        "name": "Element Unification",
+        "slug": "element-unification",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/element-unification",
+        "unlock_level": 25,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases Critical Damage Boost by 5.5% for the caster and Spirit for 10s upon landing a Spirit skill attack. Multiplies the Critical Damage Boost effect by 1.5 during Spirit's Descent. Cooldown for each Spirit: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "16780000",
+          "url": "https://metabot.gg/web/aion2/skills/16780000.webp",
+          "local_path": "assets/images/skills/16780000.webp"
+        }
+      }
+    ]
+  }
+}

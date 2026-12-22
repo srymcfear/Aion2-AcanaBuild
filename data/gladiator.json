@@ -1,0 +1,684 @@
+{
+  "class": "gladiator",
+  "class_name": "Gladiator",
+  "source_url": "https://metabot.gg/en/aion-2/skills#gladiator",
+  "counts": {
+    "active": 12,
+    "stigma": 13,
+    "passive": 10,
+    "total": 35
+  },
+  "skills": {
+    "active": [
+      {
+        "name": "Keen Strike",
+        "slug": "keen-strike",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/keen-strike",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "4 m",
+        "mp": null,
+        "description": "Deals 59 (+55.9% Attack) damage to up to 4 enemies within 4m and increases Enmity. Restores 100 MP.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11020000",
+          "url": "https://metabot.gg/web/aion2/skills/11020000.webp",
+          "local_path": "assets/images/skills/11020000.webp"
+        }
+      },
+      {
+        "name": "Rending Blow",
+        "slug": "rending-blow",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/rending-blow",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "4 m",
+        "mp": "50",
+        "description": "Deals 79 (+89.1% Attack) damage to up to 4 enemies within 4m and increases Enmity. 2 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11010000",
+          "url": "https://metabot.gg/web/aion2/skills/11010000.webp",
+          "local_path": "assets/images/skills/11010000.webp"
+        }
+      },
+      {
+        "name": "Leaping Slam",
+        "slug": "leaping-slam",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/leaping-slam",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": "15s",
+        "range": "20 m",
+        "mp": null,
+        "description": "Leaps to a target within 20m and deals 70 (+115% Attack) damage. 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11190000",
+          "url": "https://metabot.gg/web/aion2/skills/11190000.webp",
+          "local_path": "assets/images/skills/11190000.webp"
+        }
+      },
+      {
+        "name": "Mocking Blade",
+        "slug": "mocking-blade",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/mocking-blade",
+        "unlock_level": 3,
+        "max_level": 40,
+        "cooldown": "20s",
+        "range": "4 m",
+        "mp": null,
+        "description": "Deals 207 (+194.4% Attack) damage to a target within 4m and inflicts Knockdown for 3s. Changes skill motion when attacking targets with Incapacitated Immunity. Grants Furor for 5s on hit. Restores 100 MP. Furor: Increases PvE Damage Boost by 20%, PvP Damage Boost by 10%, and Front Attack Damage Boost by 3%. Up to 2 stacks. 15 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11290000",
+          "url": "https://metabot.gg/web/aion2/skills/11290000.webp",
+          "local_path": "assets/images/skills/11290000.webp"
+        }
+      },
+      {
+        "name": "Overhead Slam",
+        "slug": "overhead-slam",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/overhead-slam",
+        "unlock_level": 4,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "4 m",
+        "mp": null,
+        "description": "Selects a target afflicted with Knockdown within 4m while Furor is active and deals 76 (+71.8% Attack) damage and increases Enmity. 5 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11170000",
+          "url": "https://metabot.gg/web/aion2/skills/11170000.webp",
+          "local_path": "assets/images/skills/11170000.webp"
+        }
+      },
+      {
+        "name": "Sword Aura Rampage",
+        "slug": "sword-aura-rampage",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/sword-aura-rampage",
+        "unlock_level": 5,
+        "max_level": 40,
+        "cooldown": null,
+        "range": "4 m",
+        "mp": null,
+        "description": "Deals 124 (+82.5% Attack) damage to a target afflicted with Stagger within 4m.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11280000",
+          "url": "https://metabot.gg/web/aion2/skills/11280000.webp",
+          "local_path": "assets/images/skills/11280000.webp"
+        }
+      },
+      {
+        "name": "Ankle Slice",
+        "slug": "ankle-slice",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/ankle-slice",
+        "unlock_level": 7,
+        "max_level": 40,
+        "cooldown": "10s",
+        "range": "4 m",
+        "mp": null,
+        "description": "Triggers on Block, selecting a target within 4m and dealing 294 (+150% Attack) damage to up to 4 enemies within 4m with a 50% chance to inflict Root for 3s. 100% chance to inflict Root on NPC targets. 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11200000",
+          "url": "https://metabot.gg/web/aion2/skills/11200000.webp",
+          "local_path": "assets/images/skills/11200000.webp"
+        }
+      },
+      {
+        "name": "Crushing Wave",
+        "slug": "crushing-wave",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/crushing-wave",
+        "unlock_level": 8,
+        "max_level": 40,
+        "cooldown": "20s",
+        "range": "4 m",
+        "mp": "250",
+        "description": "Deals 206 (+105% Attack) damage to up to 4 enemies within 5m of the caster. 5 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11050000",
+          "url": "https://metabot.gg/web/aion2/skills/11050000.webp",
+          "local_path": "assets/images/skills/11050000.webp"
+        }
+      },
+      {
+        "name": "Rush Strike",
+        "slug": "rush-strike",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/rush-strike",
+        "unlock_level": 10,
+        "max_level": 40,
+        "cooldown": "20s",
+        "range": "10 m",
+        "mp": null,
+        "description": "Moves to a target within 10m and deals 660 (+250% Attack) damage with a 30% chance to inflict Knockdown for 3s after using [Dodge] or while flying. Grants Furor for 5s on hit. 100% chance to inflict Knockdown on NPC targets. Furor: Increases PvE Damage Boost by 20%, PvP Damage Boost by 10%, and Front Attack Damage Boost by 3%. Up to 2 stacks. 10 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11360000",
+          "url": "https://metabot.gg/web/aion2/skills/11360000.webp",
+          "local_path": "assets/images/skills/11360000.webp"
+        }
+      },
+      {
+        "name": "Aerial Snare",
+        "slug": "aerial-snare",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/aerial-snare",
+        "unlock_level": 12,
+        "max_level": 40,
+        "cooldown": "45s",
+        "range": "4 m",
+        "mp": null,
+        "description": "Deals 479 (+181.5% Attack) damage to a target afflicted with Knockdown within 4m with a 50% chance to inflict Airborne for 3s. Restores 150 MP. 100% chance to inflict Airborne on NPC targets. Has a 5% chance to trigger on attacking a target with Incapacitated Immunity. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11300000",
+          "url": "https://metabot.gg/web/aion2/skills/11300000.webp",
+          "local_path": "assets/images/skills/11300000.webp"
+        }
+      },
+      {
+        "name": "Ruinous Blow",
+        "slug": "ruinous-blow",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/ruinous-blow",
+        "unlock_level": 14,
+        "max_level": 40,
+        "cooldown": "40s",
+        "range": "8 m",
+        "mp": "100",
+        "description": "Rushes to a target within 7.5m to deal 2,864 (+826.8% Attack) damage to up to 4 enemies nearby and grants Furor for 10s. Furor: Increases PvE Damage Boost by 20%, PvP Damage Boost by 10%, and Front Attack Damage Boost by 3%. Up to 2 stacks. 25 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11100000",
+          "url": "https://metabot.gg/web/aion2/skills/11100000.webp",
+          "local_path": "assets/images/skills/11100000.webp"
+        }
+      },
+      {
+        "name": "Defiance",
+        "slug": "defiance",
+        "category": "active",
+        "url": "https://metabot.gg/en/aion-2/skills/defiance",
+        "unlock_level": 16,
+        "max_level": 40,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Removes Stun, Knockdown, Airborne, Grab, Frost, and Fear from the caster and grants Tenacity for 5s. Tenacity: Grants Status Effect Immunity Unaffected by cooldown reduction effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11260000",
+          "url": "https://metabot.gg/web/aion2/skills/11260000.webp",
+          "local_path": "assets/images/skills/11260000.webp"
+        }
+      }
+    ],
+    "stigma": [
+      {
+        "name": "Forced Restraint",
+        "slug": "forced-restraint",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/forced-restraint",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": "4 m",
+        "mp": "100",
+        "description": "Deals 1,059 (+174% Attack) damage to a target within 4m with a 75% chance to inflict Seal for 5s. 100% chance to inflict Seal on NPC targets. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11430000",
+          "url": "https://metabot.gg/web/aion2/skills/11430000.webp",
+          "local_path": "assets/images/skills/11430000.webp"
+        }
+      },
+      {
+        "name": "Blade Toss",
+        "slug": "blade-toss",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/blade-toss",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "20s",
+        "range": "20 m",
+        "mp": null,
+        "description": "Deals 534 (+87.8% Attack) damage to a target within 20m and reduces Defense by 30%, Incoming Heal and HP Potion Recovery by 75%, and HP absorption by 37.5% for 10s. 5 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11080000",
+          "url": "https://metabot.gg/web/aion2/skills/11080000.webp",
+          "local_path": "assets/images/skills/11080000.webp"
+        }
+      },
+      {
+        "name": "Wrath Wave",
+        "slug": "wrath-wave",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/wrath-wave",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": "4 m",
+        "mp": "200",
+        "description": "Deals 1,068 (+175.5% Attack) damage to up to 4 enemies within 5m of the caster and has a 50% chance to inflict Knockdown for 3s. 100% chance to inflict Knockdown on NPC targets. 50 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11240000",
+          "url": "https://metabot.gg/web/aion2/skills/11240000.webp",
+          "local_path": "assets/images/skills/11240000.webp"
+        }
+      },
+      {
+        "name": "Lunge Stance",
+        "slug": "lunge-stance",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/lunge-stance",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Combat Speed by 20% for 10s.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11400000",
+          "url": "https://metabot.gg/web/aion2/skills/11400000.webp",
+          "local_path": "assets/images/skills/11400000.webp"
+        }
+      },
+      {
+        "name": "Tenaciousness",
+        "slug": "tenaciousness",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/tenaciousness",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "150s",
+        "range": null,
+        "mp": null,
+        "description": "The caster becomes immune to damage and status effects for 3s. Increases PvE Damage Tolerance by 50% and PvP Damage Tolerance by 25% for 3s when the effect ends. Cannot block certain powerful attacks. Unaffected by cooldown increase effects from skills. Tenaciousness, Salvation, and Barrier Spell effects cannot be applied for 30s if Invincibility stacking is blocked.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11380000",
+          "url": "https://metabot.gg/web/aion2/skills/11380000.webp",
+          "local_path": "assets/images/skills/11380000.webp"
+        }
+      },
+      {
+        "name": "Assault Strike",
+        "slug": "assault-strike",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/assault-strike",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "120s",
+        "range": "20 m",
+        "mp": null,
+        "description": "Selects a target within 20m and deals 998 (+164% Attack) damage to up to 4 enemies within 4m of the target with a 30% chance to inflict Knockdown for 3s. 100% chance to inflict Knockdown on NPC targets. Increases Defense and all Element Tolerance by up to 80% proportional to the number of targets hit. Unaffected by cooldown reduction effects from skills.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11700000",
+          "url": "https://metabot.gg/web/aion2/skills/11700000.webp",
+          "local_path": "assets/images/skills/11700000.webp"
+        }
+      },
+      {
+        "name": "Zikel's Blessing",
+        "slug": "zikels-blessing",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/zikels-blessing",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "60s",
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Attack by 20% and Accuracy by 100 for 10s.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11250000",
+          "url": "https://metabot.gg/web/aion2/skills/11250000.webp",
+          "local_path": "assets/images/skills/11250000.webp"
+        }
+      },
+      {
+        "name": "Fracturing Rush",
+        "slug": "fracturing-rush",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/fracturing-rush",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "90s",
+        "range": "4 m",
+        "mp": "100",
+        "description": "Rushes forward 10m to deal 974 (+160% Attack) damage to up to 6 enemies on the path, with a 60% chance to inflict Root for 3s. 100% chance to inflict Root on NPC targets. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11450000",
+          "url": "https://metabot.gg/web/aion2/skills/11450000.webp",
+          "local_path": "assets/images/skills/11450000.webp"
+        }
+      },
+      {
+        "name": "Lifestealing Blade",
+        "slug": "lifestealing-blade",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/lifestealing-blade",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "90s",
+        "range": "4 m",
+        "mp": "200",
+        "description": "Deals 1,522 (+250% Attack) damage to up to 4 enemies within 4m and absorbs 1000, 1000% HP. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11340000",
+          "url": "https://metabot.gg/web/aion2/skills/11340000.webp",
+          "local_path": "assets/images/skills/11340000.webp"
+        }
+      },
+      {
+        "name": "Focused Block",
+        "slug": "focused-block",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/focused-block",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "20s",
+        "range": null,
+        "mp": null,
+        "description": "Temporarily increases Parry Damage Reduction by 100% and guarantees Parry. Restores 110 MP and Stamina once on Block. Reduces cooldown by 0.1s on Block.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11110000",
+          "url": "https://metabot.gg/web/aion2/skills/11110000.webp",
+          "local_path": "assets/images/skills/11110000.webp"
+        }
+      },
+      {
+        "name": "Rage Burst",
+        "slug": "rage-burst",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/rage-burst",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "45s",
+        "range": "4 m",
+        "mp": "100",
+        "description": "Deals 1,327 (+218% Attack) damage to a target within 4m. Increases the caster's PvE Damage Boost by 10% and PvP Damage Boost by 5% for 10s on hit. Inflicts Wounded for 20s and grants Furor for 5s on hit. Wounded: Reduces Attack by 10%. Furor: Increases PvE Damage Boost by 20%, PvP Damage Boost by 10%, and Front Attack Damage Boost by 3%. Up to 2 stacks. Wounded does not stack with the Shrink effect from the Templar skill [Taunt]. 20 Stagger Gauge Damage",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11390000",
+          "url": "https://metabot.gg/web/aion2/skills/11390000.webp",
+          "local_path": "assets/images/skills/11390000.webp"
+        }
+      },
+      {
+        "name": "Wave Armor",
+        "slug": "wave-armor",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/wave-armor",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "30s",
+        "range": null,
+        "mp": "200",
+        "description": "Deals 207 (+34% Attack) Damage over Time to up to 4 enemies within 3m of the caster for 10s.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11410000",
+          "url": "https://metabot.gg/web/aion2/skills/11410000.webp",
+          "local_path": "assets/images/skills/11410000.webp"
+        }
+      },
+      {
+        "name": "Armor of Balance",
+        "slug": "armor-of-balance",
+        "category": "stigma",
+        "url": "https://metabot.gg/en/aion-2/skills/armor-of-balance",
+        "unlock_level": 22,
+        "max_level": 25,
+        "cooldown": "90s",
+        "range": null,
+        "mp": null,
+        "description": "Increases Impact-type Resist by 50% for 10s.",
+        "specializations_count": 5,
+        "daevanion_nodes_count": 0,
+        "image": {
+          "id": "11130000",
+          "url": "https://metabot.gg/web/aion2/skills/11130000.webp",
+          "local_path": "assets/images/skills/11130000.webp"
+        }
+      }
+    ],
+    "passive": [
+      {
+        "name": "Survival Stance",
+        "slug": "survival-stance",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/survival-stance",
+        "unlock_level": 1,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's HP by 200. Increases Max HP by an additional 7%, Natural HP Regen by 20, PvE Damage Tolerance by 5.5%, and PvP Damage Tolerance by 2.75%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11710000",
+          "url": "https://metabot.gg/web/aion2/skills/11710000.webp",
+          "local_path": "assets/images/skills/11710000.webp"
+        }
+      },
+      {
+        "name": "Protection Armor",
+        "slug": "protection-armor",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/protection-armor",
+        "unlock_level": 6,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Block by 200 and restores 53 (+100% Attack)-64 HP on Block. Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11720000",
+          "url": "https://metabot.gg/web/aion2/skills/11720000.webp",
+          "local_path": "assets/images/skills/11720000.webp"
+        }
+      },
+      {
+        "name": "Blood Absorption",
+        "slug": "blood-absorption",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/blood-absorption",
+        "unlock_level": 9,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "The caster has a 50% chance to restore 20 (+100% Attack)-24 HP and 1.6% Max HP on landing an attack. Immediately restores 26% Max HP when HP drops to 50% or less. Cooldown: 1s Instant Healing Cooldown: 60s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11730000",
+          "url": "https://metabot.gg/web/aion2/skills/11730000.webp",
+          "local_path": "assets/images/skills/11730000.webp"
+        }
+      },
+      {
+        "name": "Identify Weakness",
+        "slug": "identify-weakness",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/identify-weakness",
+        "unlock_level": 11,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Critical Hit by 100 and Perfect Chance by 0.5%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11740000",
+          "url": "https://metabot.gg/web/aion2/skills/11740000.webp",
+          "local_path": "assets/images/skills/11740000.webp"
+        }
+      },
+      {
+        "name": "Attack Preparation",
+        "slug": "attack-preparation",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/attack-preparation",
+        "unlock_level": 13,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's PvE Damage Boost by 5.5%, PvP Damage Boost by 2.75%, Defense by 2%, and Accuracy by 100.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11750000",
+          "url": "https://metabot.gg/web/aion2/skills/11750000.webp",
+          "local_path": "assets/images/skills/11750000.webp"
+        }
+      },
+      {
+        "name": "Impact Hit",
+        "slug": "impact-hit",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/impact-hit",
+        "unlock_level": 15,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Impact-type Chance by 11.2% and Double Chance by 0.3%.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11760000",
+          "url": "https://metabot.gg/web/aion2/skills/11760000.webp",
+          "local_path": "assets/images/skills/11760000.webp"
+        }
+      },
+      {
+        "name": "Destructive Impulse",
+        "slug": "destructive-impulse",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/destructive-impulse",
+        "unlock_level": 17,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Deals 146 (+33% Attack) extra damage to targets afflicted with Stagger or an Impact-type status.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11770000",
+          "url": "https://metabot.gg/web/aion2/skills/11770000.webp",
+          "local_path": "assets/images/skills/11770000.webp"
+        }
+      },
+      {
+        "name": "Experienced Counterstrike",
+        "slug": "experienced-counterstrike",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/experienced-counterstrike",
+        "unlock_level": 21,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases Front Attack Damage Boost by 0.4%. Increases PvE Damage Boost by 0.4%, PvP Damage Boost by 0.2% for 20s for the caster and party members on Block. PvE Damage Boost and PvP Damage Boost does not stack with Templar's [Fury] effect.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11780000",
+          "url": "https://metabot.gg/web/aion2/skills/11780000.webp",
+          "local_path": "assets/images/skills/11780000.webp"
+        }
+      },
+      {
+        "name": "Survival Willpower",
+        "slug": "survival-willpower",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/survival-willpower",
+        "unlock_level": 23,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Increases the caster's Status Effect Resist by 17%. Increases PvE Damage Tolerance by 12% and PvP Damage Tolerance by 6% for 5s when afflicted with Stun, Knockdown, Airborne, Frost, or Fear. Increases Status Effect Resist by 10% for 5s when hit while afflicted with Stun, Knockdown, Airborne, Frost, or Fear (up to 10 stacks). Damage Tolerance Increase Cooldown: 60s Status Effect Resist Increase Cooldown: 1s",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11790000",
+          "url": "https://metabot.gg/web/aion2/skills/11790000.webp",
+          "local_path": "assets/images/skills/11790000.webp"
+        }
+      },
+      {
+        "name": "Murderous Burst",
+        "slug": "murderous-burst",
+        "category": "passive",
+        "url": "https://metabot.gg/en/aion-2/skills/murderous-burst",
+        "unlock_level": 25,
+        "max_level": 40,
+        "cooldown": null,
+        "range": null,
+        "mp": null,
+        "description": "Grants a stack of Menace for 3s when landing an attack. Removes Menace at 5 stacks and deals 539 (+78% Attack) damage to up to 4 enemies within 5m of the caster and increases the caster's Critical Damage Boost by 5.5% for 3s.",
+        "specializations_count": 0,
+        "daevanion_nodes_count": 4,
+        "image": {
+          "id": "11800000",
+          "url": "https://metabot.gg/web/aion2/skills/11800000.webp",
+          "local_path": "assets/images/skills/11800000.webp"
+        }
+      }
+    ]
+  }
+}
