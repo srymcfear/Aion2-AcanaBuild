@@ -1,5 +1,6 @@
 import type {
   ArcanaData,
+  ArcanaSkillOptionSlot,
   ArcanaSlot,
   EquippedArcanaSlot,
   Skill,
@@ -13,6 +14,8 @@ export const DEFAULT_MAX_LEVEL = 40;
 export const ACTIVE_MIN_SLOTS = 4;
 export const ACTIVE_MAX_SLOTS = 5;
 export const PASSIVE_TARGET_SLOTS = 4;
+
+export const ARCANA_SKILL_OPTIONS_COUNT = 4;
 
 export const ARCANA_SLOTS: ArcanaSlot[] = [
   "bell",
@@ -53,14 +56,21 @@ export function createDefaultAllocation(): SkillPointAllocation {
   };
 }
 
+export function createEmptyArcanaOptions(): ArcanaSkillOptionSlot[] {
+  return Array.from({ length: ARCANA_SKILL_OPTIONS_COUNT }, () => ({
+    skillSlug: null,
+    points: 0,
+  }));
+}
+
 export function createDefaultArcanaLoadout(): Record<ArcanaSlot, EquippedArcanaSlot> {
   return {
-    bell: { slot: "bell", cardId: null, skillSlug: null, points: 0 },
-    chalice: { slot: "chalice", cardId: null, skillSlug: null, points: 0 },
-    compass: { slot: "compass", cardId: null, skillSlug: null, points: 0 },
-    mirror: { slot: "mirror", cardId: null, skillSlug: null, points: 0 },
-    parchment: { slot: "parchment", cardId: null, skillSlug: null, points: 0 },
-    scales: { slot: "scales", cardId: null, skillSlug: null, points: 0 },
+    bell: { slot: "bell", cardId: null, options: createEmptyArcanaOptions() },
+    chalice: { slot: "chalice", cardId: null, options: createEmptyArcanaOptions() },
+    compass: { slot: "compass", cardId: null, options: createEmptyArcanaOptions() },
+    mirror: { slot: "mirror", cardId: null, options: createEmptyArcanaOptions() },
+    parchment: { slot: "parchment", cardId: null, options: createEmptyArcanaOptions() },
+    scales: { slot: "scales", cardId: null, options: createEmptyArcanaOptions() },
   };
 }
 
@@ -77,10 +87,13 @@ export function computeArcanaSkillBonuses(
   const bonuses: Record<string, number> = {};
   for (const slot of ARCANA_SLOTS) {
     const entry = equipped[slot];
-    if (!entry || !entry.cardId || !entry.skillSlug) continue;
-    const pts = sanitizePoints(entry.points, 4);
-    if (pts <= 0) continue;
-    bonuses[entry.skillSlug] = (bonuses[entry.skillSlug] ?? 0) + pts;
+    if (!entry || !entry.cardId) continue;
+    for (const opt of entry.options) {
+      if (!opt.skillSlug) continue;
+      const pts = sanitizePoints(opt.points, 4);
+      if (pts <= 0) continue;
+      bonuses[opt.skillSlug] = (bonuses[opt.skillSlug] ?? 0) + pts;
+    }
   }
   return bonuses;
 }
@@ -191,7 +204,10 @@ export function encodeBuildToHash(state: SerializedBuildState): string {
     for (const slot of ARCANA_SLOTS) {
       const item = state.arcanaLoadout[slot];
       if (item?.cardId) {
-        arcEntries.push(`${slot}:${item.cardId}:${item.skillSlug ?? ""}:${item.points}`);
+        const optsStr = item.options
+          .map((o) => `${o.skillSlug ?? ""}@${o.points}`)
+          .join(",");
+        arcEntries.push(`${slot}:${item.cardId}:${optsStr}`);
       }
     }
     if (arcEntries.length > 0) {
@@ -230,14 +246,24 @@ export function decodeBuildFromHash(hash: string): Partial<SerializedBuildState>
   const arcRaw = params.get("arc");
   if (arcRaw) {
     for (const entry of arcRaw.split(";")) {
-      const [slotStr, cardId, skillSlug, pts] = entry.split(":");
+      const [slotStr, cardId, optsRaw] = entry.split(":");
       if (slotStr && ARCANA_SLOTS.includes(slotStr as ArcanaSlot) && cardId) {
         const slot = slotStr as ArcanaSlot;
+        const options = createEmptyArcanaOptions();
+        if (optsRaw) {
+          const parsed = optsRaw.split(",");
+          for (let i = 0; i < Math.min(ARCANA_SKILL_OPTIONS_COUNT, parsed.length); i++) {
+            const [sSlug, pts] = parsed[i].split("@");
+            options[i] = {
+              skillSlug: sSlug || null,
+              points: sanitizePoints(Number(pts), 4),
+            };
+          }
+        }
         arcanaLoadout[slot] = {
           slot,
           cardId,
-          skillSlug: skillSlug || null,
-          points: sanitizePoints(Number(pts), 4),
+          options,
         };
       }
     }

@@ -60,30 +60,20 @@ describe("calculateSkillLevel", () => {
 });
 
 describe("computeArcanaSkillBonuses", () => {
-  it("sums skill bonuses across 6 equipped Arcana slots", () => {
+  it("sums skill bonuses across 4 skill slots per card across 6 Arcana slots", () => {
     const loadout = createDefaultArcanaLoadout();
-    loadout.bell = {
-      slot: "bell",
-      cardId: "bell-bell-of-indomitability-unique",
-      skillSlug: "survival-stance",
-      points: 4,
-    };
-    loadout.chalice = {
-      slot: "chalice",
-      cardId: "chalice-chalice-of-vigor-epic",
-      skillSlug: "survival-stance",
-      points: 3,
-    };
-    loadout.mirror = {
-      slot: "mirror",
-      cardId: "mirror-mirror-of-magic-rare",
-      skillSlug: "protection-armor",
-      points: 2,
-    };
+    loadout.bell.cardId = "bell-bell-of-indomitability-unique";
+    loadout.bell.options[0] = { skillSlug: "survival-stance", points: 4 };
+    loadout.bell.options[1] = { skillSlug: "blood-absorption", points: 2 };
+
+    loadout.chalice.cardId = "chalice-chalice-of-vigor-unique";
+    loadout.chalice.options[0] = { skillSlug: "survival-stance", points: 3 };
+    loadout.chalice.options[3] = { skillSlug: "keen-strike", points: 4 };
 
     const bonuses = computeArcanaSkillBonuses(loadout);
     expect(bonuses["survival-stance"]).toBe(7);
-    expect(bonuses["protection-armor"]).toBe(2);
+    expect(bonuses["blood-absorption"]).toBe(2);
+    expect(bonuses["keen-strike"]).toBe(4);
   });
 });
 
@@ -98,14 +88,11 @@ describe("validateBuildSelection", () => {
 });
 
 describe("URL hash serialization", () => {
-  it("roundtrips build state including arcana loadout cleanly", () => {
+  it("roundtrips build state including 4-option arcana loadout cleanly", () => {
     const loadout = createDefaultArcanaLoadout();
-    loadout.bell = {
-      slot: "bell",
-      cardId: "bell-bell-of-indomitability-unique",
-      skillSlug: "earths-retribution",
-      points: 4,
-    };
+    loadout.bell.cardId = "bell-bell-of-indomitability-unique";
+    loadout.bell.options[0] = { skillSlug: "earths-retribution", points: 4 };
+    loadout.bell.options[2] = { skillSlug: "judgment-thunder", points: 2 };
 
     const hash = encodeBuildToHash({
       classSlug: "cleric",

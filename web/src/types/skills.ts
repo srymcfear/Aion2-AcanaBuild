@@ -90,9 +90,13 @@ export interface ArcanaData {
   skill_pools_by_class: Record<string, Partial<Record<ArcanaSlot, string[]>>>;
 }
 
+export interface ArcanaSkillOptionSlot {
+  skillSlug: string | null;
+  points: number;
+}
+
 export interface EquippedArcanaSlot {
   slot: ArcanaSlot;
   cardId: string | null;
-  skillSlug: string | null;
-  points: number;
+  options: ArcanaSkillOptionSlot[];
 }
