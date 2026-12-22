@@ -211,7 +211,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-slate-950 text-slate-100">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="mb-6 flex flex-col gap-4 border-b border-slate-800/80 pb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
