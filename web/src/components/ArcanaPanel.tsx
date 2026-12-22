@@ -34,14 +34,14 @@ export function ArcanaPanel({
   return (
     <section
       aria-labelledby="arcana-panel-heading"
-      className="rounded-2xl border border-amber-500/25 bg-slate-900/70 p-4 shadow-lg backdrop-blur-sm"
+      className="rounded-2xl border border-amber-500/20 bg-slate-900/50 p-5 shadow-xl backdrop-blur-sm"
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-amber-400" />
           <h2
             id="arcana-panel-heading"
-            className="text-sm font-semibold uppercase tracking-wider text-amber-200"
+            className="font-arcana text-sm font-bold uppercase tracking-[0.14em] text-amber-200"
           >
             6 Unique Arcana Cards ({equippedCount}/6)
           </h2>
@@ -51,7 +51,7 @@ export function ArcanaPanel({
         </span>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-[1060px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {ARCANA_SLOTS.map((slot) => {
           const uniqueCards = (arcanaData.cards_by_slot[slot] ?? []).filter(
             (c) => c.grade === "Unique",
@@ -86,74 +86,156 @@ export function ArcanaPanel({
             });
           };
 
+          const slotLabel = ARCANA_SLOT_LABELS[slot];
+
           return (
-            <div
+            <article
               key={slot}
-              className={`relative flex h-[430px] flex-col justify-between overflow-hidden rounded-2xl border bg-slate-950 transition-all ${
+              className={`arcana-card group relative flex h-[465px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#080a10] transition-all duration-300 ${
                 selectedCard
-                  ? "border-amber-400/75 shadow-lg shadow-amber-500/10"
-                  : "border-slate-800/90"
+                  ? "ring-1 ring-amber-400/70 shadow-[0_10px_32px_-8px_rgba(245,158,11,0.28)] hover:ring-amber-300 hover:shadow-[0_14px_40px_-8px_rgba(245,158,11,0.42)]"
+                  : "ring-1 ring-slate-700/70 hover:ring-amber-500/40"
               }`}
             >
-              {/* Full-Bleed Background Image */}
+              {/* Background Artwork Layer */}
               {imgPath ? (
                 <img
                   src={imgPath}
-                  alt={selectedCard?.name ?? slot}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-contain object-top pt-2 transition-transform duration-300"
+                  alt={selectedCard?.name ?? slotLabel}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
               ) : (
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-32 text-slate-600">
-                  <Sparkles className="h-8 w-8 opacity-50" />
-                  <span className="mt-1.5 text-xs font-medium">Chưa chọn thẻ</span>
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_38%,rgba(245,158,11,0.09),transparent_62%)] pb-32">
+                  <svg
+                    aria-hidden="true"
+                    width="64"
+                    height="92"
+                    viewBox="0 0 64 92"
+                    className="text-amber-300/20"
+                    fill="none"
+                  >
+                    <path
+                      d="M32 4 L58 46 L32 88 L6 46 Z"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M32 16 L49 46 L32 76 L15 46 Z"
+                      stroke="currentColor"
+                      strokeWidth="0.9"
+                    />
+                    <circle cx="32" cy="46" r="4" stroke="currentColor" strokeWidth="1.2" />
+                    <path d="M32 0 V14 M32 78 V92" stroke="currentColor" strokeWidth="1" />
+                  </svg>
+                  <span className="font-arcana mt-3 text-xs font-semibold uppercase tracking-[0.22em] text-amber-200/35">
+                    {slotLabel}
+                  </span>
                 </div>
               )}
 
-              {/* Subtle Top Header Overlay */}
-              <div className="relative z-10 flex items-center justify-between bg-gradient-to-b from-slate-950/90 via-slate-950/50 to-transparent px-3 pt-2.5 pb-6">
-                <div className="flex items-center gap-1.5">
-                  <span className="rounded-md bg-slate-950/80 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-slate-100 ring-1 ring-white/10">
-                    {ARCANA_SLOT_LABELS[slot]}
-                  </span>
-                  {selectedCard && (
-                    <span className="rounded-md bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-bold text-amber-200 ring-1 ring-amber-400/50">
-                      Unique
-                    </span>
-                  )}
-                </div>
+              {/* Radial Ambient Vignette */}
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_30%,rgba(6,8,14,0.72)_100%)]" />
 
+              {/* Ornate Tarot Frame Overlay */}
+              <div className="pointer-events-none absolute inset-0 z-20">
+                <div
+                  className={`absolute inset-[6px] rounded-[15px] border ${
+                    selectedCard ? "border-amber-300/30" : "border-slate-700/40"
+                  }`}
+                />
+
+                {/* Top-center ornamental arch & pendant diamond crest */}
+                <svg
+                  aria-hidden="true"
+                  width="112"
+                  height="32"
+                  viewBox="0 0 112 32"
+                  fill="none"
+                  className={`absolute top-[5px] left-1/2 -translate-x-1/2 ${
+                    selectedCard ? "text-amber-300/80" : "text-slate-600/60"
+                  }`}
+                >
+                  <path
+                    d="M4 2 C28 2 44 8 56 20 C68 8 84 2 108 2"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                  />
+                  <path
+                    d="M22 2 C36 2 47 7 56 15 C65 7 76 2 90 2"
+                    stroke="currentColor"
+                    strokeWidth="0.75"
+                    strokeOpacity="0.65"
+                  />
+                  <path
+                    d="M56 14 L61 21 L56 29 L51 21 Z"
+                    fill="#090b12"
+                    stroke="currentColor"
+                    strokeWidth="1.15"
+                  />
+                  <circle cx="56" cy="21" r="1.8" fill="currentColor" />
+                </svg>
+
+                {/* Subtle corner L-filigree accents */}
                 {selectedCard && (
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className="rounded-full border border-amber-400/60 bg-slate-950/90 px-2 py-0.5 text-[11px] font-extrabold text-amber-300 shadow"
-                      title="Tổng điểm cộng từ 4 slot của thẻ"
-                    >
-                      +{totalCardPoints}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label={`Clear ${ARCANA_SLOT_LABELS[slot]}`}
-                      onClick={() =>
-                        onChangeSlot(slot, {
-                          slot,
-                          cardId: null,
-                          options: createEmptyArcanaOptions(),
-                        })
-                      }
-                      className="rounded-md bg-slate-950/80 p-1 text-slate-400 ring-1 ring-white/10 hover:text-rose-400"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
+                  <>
+                    <span className="absolute top-[5px] left-[5px] h-5 w-5 rounded-tl-[15px] border-t-2 border-l-2 border-amber-300/75" />
+                    <span className="absolute top-[5px] right-[5px] h-5 w-5 rounded-tr-[15px] border-t-2 border-r-2 border-amber-300/75" />
+                    <span className="absolute bottom-[5px] left-[5px] h-5 w-5 rounded-bl-[15px] border-b-2 border-l-2 border-amber-300/60" />
+                    <span className="absolute right-[5px] bottom-[5px] h-5 w-5 rounded-br-[15px] border-r-2 border-b-2 border-amber-300/60" />
+                  </>
                 )}
               </div>
 
-              {/* Bottom ~40% Info & Controls Overlay */}
-              <div className="relative z-10 flex h-[43%] min-h-[182px] flex-col justify-between border-t border-white/10 bg-slate-950/85 p-2.5 backdrop-blur-md">
-                {/* Card Selector + Set */}
-                <div className="flex items-center gap-2">
+              {/* Floating Top Header */}
+              <div className="relative z-30 flex items-center justify-between px-4 pt-3.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-200/90 ring-1 ring-amber-400/25 backdrop-blur-md">
+                  {selectedCard && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.9)]" />
+                  )}
+                  {slotLabel}
+                </span>
+
+                {selectedCard && (
+                  <button
+                    type="button"
+                    aria-label={`Clear ${slotLabel}`}
+                    onClick={() =>
+                      onChangeSlot(slot, {
+                        slot,
+                        cardId: null,
+                        options: createEmptyArcanaOptions(),
+                      })
+                    }
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-950/65 text-slate-300 ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-rose-500/20 hover:text-rose-300 hover:ring-rose-400/40"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {/* Seamless Bottom ~40% Controls Overlay */}
+              <div className="relative z-30 mt-auto flex flex-col px-3.5 pt-10 pb-3.5">
+                {/* Feathered scrim & masked blur */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[255px]">
+                  <div className="arcana-bottom-blur absolute inset-0" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07090f] via-[#090c14]/92 via-62% to-transparent" />
+                </div>
+
+                {/* Engraved Circular +X Medallion */}
+                {selectedCard && (
+                  <div
+                    className="relative z-10 mx-auto -mt-5 mb-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-amber-300/75 bg-[#090b12] text-xs font-extrabold tracking-tight text-amber-100 shadow-[0_0_18px_rgba(245,158,11,0.35)] ring-2 ring-[#090b12] tabular-nums"
+                    title="Tổng điểm cộng từ 4 slot của thẻ"
+                  >
+                    +{totalCardPoints}
+                  </div>
+                )}
+
+                {/* Card Title Selector */}
+                <div className="relative z-10">
                   <select
-                    aria-label={`${ARCANA_SLOT_LABELS[slot]} card`}
+                    aria-label={`${slotLabel} card`}
+                    name={`arcana-card-${slot}`}
                     value={equipped?.cardId ?? ""}
                     onChange={(e) => {
                       const nextCardId = e.target.value || null;
@@ -165,86 +247,114 @@ export function ArcanaPanel({
                           : createEmptyArcanaOptions(),
                       });
                     }}
-                    className="min-w-0 flex-1 rounded-lg border border-slate-700/80 bg-slate-900/95 px-2 py-1 text-xs font-medium text-slate-100 focus:border-amber-400 focus:outline-none"
+                    className={`arcana-select font-arcana w-full border-b border-amber-400/30 bg-transparent pb-1 text-sm font-bold tracking-wide transition-colors hover:border-amber-300/70 focus:border-amber-300 focus:outline-none ${
+                      selectedCard ? "text-amber-100" : "text-slate-300"
+                    }`}
                   >
-                    <option value="">-- Chọn {ARCANA_SLOT_LABELS[slot]} --</option>
+                    <option value="">-- Chọn {slotLabel} --</option>
                     {uniqueCards.map((card) => (
                       <option key={card.id} value={card.id}>
                         {card.name}
                       </option>
                     ))}
                   </select>
-                  {isFilteredByMeta && (
-                    <span
-                      className="shrink-0 rounded bg-violet-500/20 px-1.5 py-0.5 text-[10px] font-medium text-violet-300 ring-1 ring-violet-500/30"
-                      title="Filtered by metabot.gg class pool"
-                    >
-                      {allowedSkills.length} skills
+
+                  <div className="mt-1 mb-2 flex min-h-[15px] items-center justify-between gap-2 text-[10px]">
+                    <span className="truncate tracking-wide text-amber-200/65">
+                      {selectedCard?.set ? selectedCard.set : ""}
                     </span>
-                  )}
+                    {isFilteredByMeta && (
+                      <span
+                        className="shrink-0 text-slate-400"
+                        title="Filtered by metabot.gg class pool"
+                      >
+                        {allowedSkills.length} skills
+                      </span>
+                    )}
+                  </div>
                 </div>
 
-                {/* 4 Skill Option Rows */}
-                <div className="grid grid-cols-1 gap-1">
-                  {(equipped?.options ?? createEmptyArcanaOptions()).map((opt, idx) => (
-                    <div key={idx} className="flex items-center gap-1.5">
-                      <select
-                        aria-label={`${ARCANA_SLOT_LABELS[slot]} skill slot ${idx + 1}`}
-                        disabled={!selectedCard}
-                        value={opt.skillSlug ?? ""}
-                        onChange={(e) => {
-                          const slug = e.target.value || null;
-                          updateOption(idx, {
-                            skillSlug: slug,
-                            points: slug ? opt.points || 1 : 0,
-                          });
-                        }}
-                        className="min-w-0 flex-1 rounded-md border border-slate-800 bg-slate-900/90 px-2 py-0.5 text-[11px] text-slate-100 disabled:cursor-not-allowed disabled:opacity-40 focus:border-violet-400 focus:outline-none"
+                {/* 4 Slim Skill Option Rows */}
+                <div className="relative z-10 space-y-1">
+                  {(equipped?.options ?? createEmptyArcanaOptions()).map((opt, idx) => {
+                    const hasSkill = Boolean(opt.skillSlug);
+                    return (
+                      <div
+                        key={idx}
+                        className="flex items-center gap-1.5 rounded-lg bg-white/[0.045] px-2 py-1 ring-1 ring-white/[0.07] transition-colors hover:bg-white/[0.08] hover:ring-amber-400/25"
                       >
-                        <option value="">#{idx + 1} Chọn skill...</option>
-                        {allowedSkills.map((skill) => (
-                          <option key={skill.slug} value={skill.slug}>
-                            {skill.name}
-                          </option>
-                        ))}
-                      </select>
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 shrink-0 rotate-45 ${
+                            hasSkill
+                              ? "bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]"
+                              : "bg-slate-600"
+                          }`}
+                        />
 
-                      <div className="flex shrink-0 items-center overflow-hidden rounded-md border border-violet-500/40 bg-slate-900/95">
-                        <button
-                          type="button"
-                          disabled={!selectedCard || !opt.skillSlug}
-                          aria-label={`Decrease ${ARCANA_SLOT_LABELS[slot]} slot ${idx + 1}`}
-                          onClick={() =>
+                        <select
+                          aria-label={`${slotLabel} skill slot ${idx + 1}`}
+                          name={`arcana-${slot}-skill-${idx + 1}`}
+                          disabled={!selectedCard}
+                          value={opt.skillSlug ?? ""}
+                          onChange={(e) => {
+                            const slug = e.target.value || null;
                             updateOption(idx, {
-                              points: sanitizePoints(opt.points - 1, 4),
-                            })
-                          }
-                          className="px-1.5 py-0.5 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-35"
+                              skillSlug: slug,
+                              points: slug ? opt.points || 1 : 0,
+                            });
+                          }}
+                          className="arcana-select min-w-0 flex-1 truncate bg-transparent text-[11px] font-medium text-slate-100 disabled:cursor-not-allowed disabled:text-slate-500 focus:outline-none"
                         >
-                          <Minus className="h-2.5 w-2.5" />
-                        </button>
-                        <span className="w-5 text-center text-[11px] font-bold text-violet-200">
-                          +{opt.points}
-                        </span>
-                        <button
-                          type="button"
-                          disabled={!selectedCard || !opt.skillSlug}
-                          aria-label={`Increase ${ARCANA_SLOT_LABELS[slot]} slot ${idx + 1}`}
-                          onClick={() =>
-                            updateOption(idx, {
-                              points: sanitizePoints(opt.points + 1, 4),
-                            })
-                          }
-                          className="px-1.5 py-0.5 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-35"
-                        >
-                          <Plus className="h-2.5 w-2.5" />
-                        </button>
+                          <option value="">Slot {idx + 1}</option>
+                          {allowedSkills.map((skill) => (
+                            <option key={skill.slug} value={skill.slug}>
+                              {skill.name}
+                            </option>
+                          ))}
+                        </select>
+
+                        <div className="flex shrink-0 items-center gap-0.5">
+                          <button
+                            type="button"
+                            disabled={!selectedCard || !hasSkill}
+                            aria-label={`Decrease ${slotLabel} slot ${idx + 1}`}
+                            onClick={() =>
+                              updateOption(idx, {
+                                points: sanitizePoints(opt.points - 1, 4),
+                              })
+                            }
+                            className="flex h-5 w-5 items-center justify-center rounded text-slate-400 transition-colors hover:bg-white/10 hover:text-amber-200 disabled:opacity-30"
+                          >
+                            <Minus className="h-2.5 w-2.5" />
+                          </button>
+                          <span
+                            className={`w-5 text-center text-[11px] font-bold tabular-nums ${
+                              opt.points > 0 ? "text-amber-300" : "text-slate-500"
+                            }`}
+                          >
+                            +{opt.points}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={!selectedCard || !hasSkill}
+                            aria-label={`Increase ${slotLabel} slot ${idx + 1}`}
+                            onClick={() =>
+                              updateOption(idx, {
+                                points: sanitizePoints(opt.points + 1, 4),
+                              })
+                            }
+                            className="flex h-5 w-5 items-center justify-center rounded text-slate-400 transition-colors hover:bg-white/10 hover:text-amber-200 disabled:opacity-30"
+                          >
+                            <Plus className="h-2.5 w-2.5" />
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
