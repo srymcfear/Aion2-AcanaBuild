@@ -1,4 +1,4 @@
-import { Check, Copy, RotateCcw } from "lucide-react";
+import { Check, Copy, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import {
   ACTIVE_MAX_SLOTS,
@@ -16,6 +16,9 @@ interface BuildSummaryBarProps {
   activeSkills: Skill[];
   passiveSkills: Skill[];
   allocations: Record<string, SkillPointAllocation>;
+  arcanaBonuses: Record<string, number>;
+  compactMode: boolean;
+  onToggleCompact: () => void;
   onReset: () => void;
   onCopyLink: () => void;
 }
@@ -25,6 +28,9 @@ export function BuildSummaryBar({
   activeSkills,
   passiveSkills,
   allocations,
+  arcanaBonuses,
+  compactMode,
+  onToggleCompact,
   onReset,
   onCopyLink,
 }: BuildSummaryBarProps) {
@@ -76,7 +82,10 @@ export function BuildSummaryBar({
             <div className="flex items-center gap-2">
               {activeSkills.map((skill) => {
                 const calc = calculateSkillLevel(
-                  allocations[skill.slug] ?? {},
+                  {
+                    ...(allocations[skill.slug] ?? {}),
+                    arcana: arcanaBonuses[skill.slug] ?? 0,
+                  },
                   skill.max_level ?? DEFAULT_MAX_LEVEL,
                 );
                 return (
@@ -104,7 +113,10 @@ export function BuildSummaryBar({
             <div className="flex items-center gap-2">
               {passiveSkills.map((skill) => {
                 const calc = calculateSkillLevel(
-                  allocations[skill.slug] ?? {},
+                  {
+                    ...(allocations[skill.slug] ?? {}),
+                    arcana: arcanaBonuses[skill.slug] ?? 0,
+                  },
                   skill.max_level ?? DEFAULT_MAX_LEVEL,
                 );
                 return (
@@ -125,7 +137,30 @@ export function BuildSummaryBar({
         </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleCompact}
+            aria-pressed={compactMode}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+              compactMode
+                ? "border-amber-500/60 bg-amber-500/15 text-amber-200"
+                : "border-slate-700 bg-slate-800/80 text-slate-200 hover:border-amber-500/40 hover:text-white"
+            }`}
+          >
+            {compactMode ? (
+              <>
+                <Eye className="h-3.5 w-3.5" />
+                Chỉ tên skill
+              </>
+            ) : (
+              <>
+                <EyeOff className="h-3.5 w-3.5" />
+                Chi tiết
+              </>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={handleCopy}
@@ -143,6 +178,7 @@ export function BuildSummaryBar({
               </>
             )}
           </button>
+
           <button
             type="button"
             onClick={onReset}

@@ -1,25 +1,32 @@
 import { useEffect, useMemo, useState } from "react";
 import { Sparkles, Zap, ShieldCheck } from "lucide-react";
+import { ArcanaPanel } from "./components/ArcanaPanel";
 import { BuildSummaryBar } from "./components/BuildSummaryBar";
 import { ClassSelector } from "./components/ClassSelector";
 import { SkillBuildCard } from "./components/SkillBuildCard";
 import { SkillPicker } from "./components/SkillPicker";
 import {
   ACTIVE_MAX_SLOTS,
+  computeArcanaSkillBonuses,
   createDefaultAllocation,
+  createDefaultArcanaLoadout,
   decodeBuildFromHash,
   encodeBuildToHash,
   PASSIVE_TARGET_SLOTS,
 } from "./lib/skillCalc";
 import type {
+  ArcanaData,
+  ArcanaSlot,
   ClassData,
   ClassesIndex,
+  EquippedArcanaSlot,
   Skill,
   SkillPointAllocation,
 } from "./types/skills";
 
 export function App() {
   const [classesIndex, setClassesIndex] = useState<ClassesIndex | null>(null);
+  const [arcanaData, setArcanaData] = useState<ArcanaData | null>(null);
   const [selectedClass, setSelectedClass] = useState<string>(() => {
     const decoded = decodeBuildFromHash(window.location.hash);
     return decoded?.classSlug ?? "gladiator";
@@ -31,18 +38,30 @@ export function App() {
   const [activeSlugs, setActiveSlugs] = useState<string[]>([]);
   const [passiveSlugs, setPassiveSlugs] = useState<string[]>([]);
   const [allocations, setAllocations] = useState<Record<string, SkillPointAllocation>>({});
+  const [arcanaLoadout, setArcanaLoadout] = useState<Record<ArcanaSlot, EquippedArcanaSlot>>(
+    () => decodeBuildFromHash(window.location.hash)?.arcanaLoadout ?? createDefaultArcanaLoadout(),
+  );
+  const [compactMode, setCompactMode] = useState(false);
   const [hydratedFromHash, setHydratedFromHash] = useState(false);
 
-  // Load classes manifest once
+  // Load classes manifest and arcana data once
   useEffect(() => {
-    fetch("/data/classes.json")
-      .then((res) => {
+    Promise.all([
+      fetch("/data/classes.json").then((res) => {
         if (!res.ok) throw new Error("Failed to load classes index");
         return res.json() as Promise<ClassesIndex>;
+      }),
+      fetch("/data/arcana.json").then((res) => {
+        if (!res.ok) throw new Error("Failed to load arcana data");
+        return res.json() as Promise<ArcanaData>;
+      }),
+    ])
+      .then(([clsIdx, arcData]) => {
+        setClassesIndex(clsIdx);
+        setArcanaData(arcData);
       })
-      .then(setClassesIndex)
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : "Failed to load classes");
+        setError(err instanceof Error ? err.message : "Failed to load data");
       });
   }, []);
 
@@ -62,18 +81,25 @@ export function App() {
         setClassData(data);
 
         const decoded = !hydratedFromHash ? decodeBuildFromHash(window.location.hash) : null;
-        if (decoded && decoded.classSlug === selectedClass && (decoded.activeSlugs?.length || decoded.passiveSlugs?.length)) {
+        if (
+          decoded &&
+          decoded.classSlug === selectedClass &&
+          (decoded.activeSlugs?.length || decoded.passiveSlugs?.length)
+        ) {
           setActiveSlugs(decoded.activeSlugs ?? []);
           setPassiveSlugs(decoded.passiveSlugs ?? []);
           setAllocations(decoded.allocations ?? {});
+          if (decoded.arcanaLoadout) {
+            setArcanaLoadout(decoded.arcanaLoadout);
+          }
           setHydratedFromHash(true);
         } else {
-          // Default starter selection: 4 active + 4 passive
           const defaultActive = data.skills.active.slice(0, 4).map((s) => s.slug);
           const defaultPassive = data.skills.passive.slice(0, 4).map((s) => s.slug);
           setActiveSlugs(defaultActive);
           setPassiveSlugs(defaultPassive);
           setAllocations({});
+          setArcanaLoadout(createDefaultArcanaLoadout());
           setHydratedFromHash(true);
         }
         setLoading(false);
@@ -97,9 +123,10 @@ export function App() {
       activeSlugs,
       passiveSlugs,
       allocations,
+      arcanaLoadout,
     });
     window.history.replaceState(null, "", hash);
-  }, [selectedClass, activeSlugs, passiveSlugs, allocations, classData]);
+  }, [selectedClass, activeSlugs, passiveSlugs, allocations, arcanaLoadout, classData]);
 
   const activeSkillsMap = useMemo(() => {
     const map = new Map<string, Skill>();
@@ -113,14 +140,30 @@ export function App() {
     return map;
   }, [classData]);
 
+  const allClassSkills = useMemo(() => {
+    if (!classData) return [];
+    return [...classData.skills.active, ...classData.skills.passive];
+  }, [classData]);
+
   const selectedActiveSkills = useMemo(
-    () => activeSlugs.map((slug) => activeSkillsMap.get(slug)).filter((s): s is Skill => Boolean(s)),
+    () =>
+      activeSlugs
+        .map((slug) => activeSkillsMap.get(slug))
+        .filter((s): s is Skill => Boolean(s)),
     [activeSlugs, activeSkillsMap],
   );
 
   const selectedPassiveSkills = useMemo(
-    () => passiveSlugs.map((slug) => passiveSkillsMap.get(slug)).filter((s): s is Skill => Boolean(s)),
+    () =>
+      passiveSlugs
+        .map((slug) => passiveSkillsMap.get(slug))
+        .filter((s): s is Skill => Boolean(s)),
     [passiveSlugs, passiveSkillsMap],
+  );
+
+  const arcanaBonuses = useMemo(
+    () => computeArcanaSkillBonuses(arcanaLoadout),
+    [arcanaLoadout],
   );
 
   const toggleActive = (slug: string) => {
@@ -146,8 +189,16 @@ export function App() {
     }));
   };
 
+  const handleArcanaSlotChange = (slot: ArcanaSlot, next: EquippedArcanaSlot) => {
+    setArcanaLoadout((prev) => ({
+      ...prev,
+      [slot]: next,
+    }));
+  };
+
   const handleReset = () => {
     setAllocations({});
+    setArcanaLoadout(createDefaultArcanaLoadout());
     if (classData) {
       setActiveSlugs(classData.skills.active.slice(0, 4).map((s) => s.slug));
       setPassiveSlugs(classData.skills.passive.slice(0, 4).map((s) => s.slug));
@@ -173,7 +224,7 @@ export function App() {
                   AION 2 AcanaBuild
                 </h1>
                 <p className="text-xs text-slate-400 sm:text-sm">
-                  Active (4–5) &amp; Passive (4) Skill Level Calculator · Base 10 + Daevanion 4 + Gear + Arcana
+                  Active (4–5) &amp; Passive (4) Skill Level Calculator · Base 10 + Daevanion 4 + Gear + 6 Arcana Cards
                 </p>
               </div>
             </div>
@@ -207,9 +258,22 @@ export function App() {
                 activeSkills={selectedActiveSkills}
                 passiveSkills={selectedPassiveSkills}
                 allocations={allocations}
+                arcanaBonuses={arcanaBonuses}
+                compactMode={compactMode}
+                onToggleCompact={() => setCompactMode((prev) => !prev)}
                 onReset={handleReset}
                 onCopyLink={handleCopyLink}
               />
+
+              {arcanaData && (
+                <ArcanaPanel
+                  arcanaData={arcanaData}
+                  classSlug={selectedClass}
+                  classSkills={allClassSkills}
+                  loadout={arcanaLoadout}
+                  onChangeSlot={handleArcanaSlotChange}
+                />
+              )}
 
               <div className="grid items-start gap-6 lg:grid-cols-[340px_1fr]">
                 <SkillPicker
@@ -248,6 +312,8 @@ export function App() {
                             key={skill.slug}
                             skill={skill}
                             allocation={allocations[skill.slug] ?? createDefaultAllocation()}
+                            arcanaBonus={arcanaBonuses[skill.slug] ?? 0}
+                            compact={compactMode}
                             onChangeAllocation={handleAllocationChange}
                             onRemove={toggleActive}
                           />
@@ -282,6 +348,8 @@ export function App() {
                             key={skill.slug}
                             skill={skill}
                             allocation={allocations[skill.slug] ?? createDefaultAllocation()}
+                            arcanaBonus={arcanaBonuses[skill.slug] ?? 0}
+                            compact={compactMode}
                             onChangeAllocation={handleAllocationChange}
                             onRemove={togglePassive}
                           />

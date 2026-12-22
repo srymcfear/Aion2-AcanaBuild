@@ -6,6 +6,8 @@ import { SkillIcon } from "./SkillIcon";
 interface SkillBuildCardProps {
   skill: Skill;
   allocation: SkillPointAllocation;
+  arcanaBonus: number;
+  compact?: boolean;
   onChangeAllocation: (slug: string, next: SkillPointAllocation) => void;
   onRemove: (slug: string) => void;
 }
@@ -15,7 +17,8 @@ interface PointBoxProps {
   value: number;
   accent: "slate" | "amber" | "emerald" | "violet";
   max?: number;
-  onChange: (val: number) => void;
+  readOnly?: boolean;
+  onChange?: (val: number) => void;
 }
 
 const ACCENT_STYLES: Record<PointBoxProps["accent"], string> = {
@@ -32,40 +35,54 @@ const LABEL_STYLES: Record<PointBoxProps["accent"], string> = {
   violet: "text-violet-400",
 };
 
-function PointBox({ label, value, accent, max = 50, onChange }: PointBoxProps) {
+function PointBox({
+  label,
+  value,
+  accent,
+  max = 50,
+  readOnly = false,
+  onChange,
+}: PointBoxProps) {
   return (
     <div className="flex flex-col gap-1">
       <span className={`text-[11px] font-semibold uppercase tracking-wider ${LABEL_STYLES[accent]}`}>
         {label}
       </span>
       <div
-        className={`flex items-center overflow-hidden rounded-lg border bg-slate-950/90 transition-colors ${ACCENT_STYLES[accent]}`}
+        className={`flex items-center overflow-hidden rounded-lg border bg-slate-950/90 transition-colors ${ACCENT_STYLES[accent]} ${
+          readOnly ? "opacity-85" : ""
+        }`}
       >
-        <button
-          type="button"
-          aria-label={`Decrease ${label}`}
-          onClick={() => onChange(sanitizePoints(value - 1, max))}
-          className="px-2 py-1.5 text-slate-400 hover:bg-slate-800 hover:text-white active:bg-slate-700"
-        >
-          <Minus className="h-3 w-3" />
-        </button>
+        {!readOnly && onChange && (
+          <button
+            type="button"
+            aria-label={`Decrease ${label}`}
+            onClick={() => onChange(sanitizePoints(value - 1, max))}
+            className="px-2 py-1.5 text-slate-400 hover:bg-slate-800 hover:text-white active:bg-slate-700"
+          >
+            <Minus className="h-3 w-3" />
+          </button>
+        )}
         <input
           type="number"
           min={0}
           max={max}
           value={value}
+          readOnly={readOnly}
           aria-label={`${label} points`}
-          onChange={(e) => onChange(sanitizePoints(Number(e.target.value), max))}
+          onChange={(e) => onChange?.(sanitizePoints(Number(e.target.value), max))}
           className="w-full min-w-[2.25rem] bg-transparent py-1 text-center text-sm font-bold text-slate-100 focus:outline-none"
         />
-        <button
-          type="button"
-          aria-label={`Increase ${label}`}
-          onClick={() => onChange(sanitizePoints(value + 1, max))}
-          className="px-2 py-1.5 text-slate-400 hover:bg-slate-800 hover:text-white active:bg-slate-700"
-        >
-          <Plus className="h-3 w-3" />
-        </button>
+        {!readOnly && onChange && (
+          <button
+            type="button"
+            aria-label={`Increase ${label}`}
+            onClick={() => onChange(sanitizePoints(value + 1, max))}
+            className="px-2 py-1.5 text-slate-400 hover:bg-slate-800 hover:text-white active:bg-slate-700"
+          >
+            <Plus className="h-3 w-3" />
+          </button>
+        )}
       </div>
     </div>
   );
@@ -74,11 +91,16 @@ function PointBox({ label, value, accent, max = 50, onChange }: PointBoxProps) {
 export function SkillBuildCard({
   skill,
   allocation,
+  arcanaBonus,
+  compact = false,
   onChangeAllocation,
   onRemove,
 }: SkillBuildCardProps) {
   const maxLevel = skill.max_level ?? DEFAULT_MAX_LEVEL;
-  const calc = calculateSkillLevel(allocation, maxLevel);
+  const calc = calculateSkillLevel(
+    { ...allocation, arcana: arcanaBonus },
+    maxLevel,
+  );
   const progressPct = Math.min(100, Math.round((calc.effectiveLevel / calc.maxLevel) * 100));
 
   const updateField = (field: keyof SkillPointAllocation, val: number) => {
@@ -87,6 +109,37 @@ export function SkillBuildCard({
       [field]: val,
     });
   };
+
+  if (compact) {
+    return (
+      <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/90 bg-slate-900/75 px-3.5 py-2.5 shadow-sm transition-all hover:border-slate-700">
+        <div className="flex min-w-0 items-center gap-3">
+          <SkillIcon
+            skill={skill}
+            level={calc.effectiveLevel}
+            isMaxed={calc.isMaxed}
+            size="md"
+          />
+          <div className="min-w-0">
+            <h3 className="truncate text-sm font-semibold text-white">{skill.name}</h3>
+            <span className="text-xs font-medium text-amber-300">
+              Lv. {calc.effectiveLevel}
+              {calc.isMaxed ? " (Max)" : ""}
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onRemove(skill.slug)}
+          aria-label={`Remove ${skill.name}`}
+          className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-800 hover:text-rose-400"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="group relative flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-slate-900/75 p-4 shadow-sm transition-all hover:border-slate-700">
@@ -168,11 +221,10 @@ export function SkillBuildCard({
           onChange={(v) => updateField("gear", v)}
         />
         <PointBox
-          label="Arcana (+)"
-          value={allocation.arcana}
+          label="Arcana (Auto)"
+          value={arcanaBonus}
           accent="violet"
-          max={40}
-          onChange={(v) => updateField("arcana", v)}
+          readOnly
         />
       </div>
 

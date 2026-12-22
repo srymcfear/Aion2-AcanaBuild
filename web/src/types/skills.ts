@@ -61,3 +61,38 @@ export interface SkillPointAllocation {
   gear: number;
   arcana: number;
 }
+
+export type ArcanaSlot =
+  | "bell"
+  | "chalice"
+  | "compass"
+  | "mirror"
+  | "parchment"
+  | "scales";
+
+export interface ArcanaCard {
+  id: string;
+  slot: ArcanaSlot;
+  name: string;
+  grade: string;
+  item_level: number | null;
+  main_stats: string | null;
+  set: string | null;
+  skill_options: number;
+  image: SkillImage;
+}
+
+export interface ArcanaData {
+  source: string;
+  slots: ArcanaSlot[];
+  total_cards: number;
+  cards_by_slot: Record<ArcanaSlot, ArcanaCard[]>;
+  skill_pools_by_class: Record<string, Partial<Record<ArcanaSlot, string[]>>>;
+}
+
+export interface EquippedArcanaSlot {
+  slot: ArcanaSlot;
+  cardId: string | null;
+  skillSlug: string | null;
+  points: number;
+}

@@ -1,4 +1,10 @@
-import type { SkillPointAllocation } from "../types/skills";
+import type {
+  ArcanaData,
+  ArcanaSlot,
+  EquippedArcanaSlot,
+  Skill,
+  SkillPointAllocation,
+} from "../types/skills";
 
 export const DEFAULT_BASE_LEVEL = 10;
 export const DEFAULT_DAEVANION_BONUS = 4;
@@ -7,6 +13,24 @@ export const DEFAULT_MAX_LEVEL = 40;
 export const ACTIVE_MIN_SLOTS = 4;
 export const ACTIVE_MAX_SLOTS = 5;
 export const PASSIVE_TARGET_SLOTS = 4;
+
+export const ARCANA_SLOTS: ArcanaSlot[] = [
+  "bell",
+  "chalice",
+  "compass",
+  "mirror",
+  "parchment",
+  "scales",
+];
+
+export const ARCANA_SLOT_LABELS: Record<ArcanaSlot, string> = {
+  bell: "Bell",
+  chalice: "Chalice",
+  compass: "Compass",
+  mirror: "Mirror",
+  parchment: "Parchment",
+  scales: "Scales",
+};
 
 export interface LevelCalculationResult {
   base: number;
@@ -29,11 +53,53 @@ export function createDefaultAllocation(): SkillPointAllocation {
   };
 }
 
+export function createDefaultArcanaLoadout(): Record<ArcanaSlot, EquippedArcanaSlot> {
+  return {
+    bell: { slot: "bell", cardId: null, skillSlug: null, points: 0 },
+    chalice: { slot: "chalice", cardId: null, skillSlug: null, points: 0 },
+    compass: { slot: "compass", cardId: null, skillSlug: null, points: 0 },
+    mirror: { slot: "mirror", cardId: null, skillSlug: null, points: 0 },
+    parchment: { slot: "parchment", cardId: null, skillSlug: null, points: 0 },
+    scales: { slot: "scales", cardId: null, skillSlug: null, points: 0 },
+  };
+}
+
 export function sanitizePoints(value: number, max = 99): number {
   if (!Number.isFinite(value) || Number.isNaN(value)) {
     return 0;
   }
   return Math.max(0, Math.min(max, Math.floor(value)));
+}
+
+export function computeArcanaSkillBonuses(
+  equipped: Record<ArcanaSlot, EquippedArcanaSlot>,
+): Record<string, number> {
+  const bonuses: Record<string, number> = {};
+  for (const slot of ARCANA_SLOTS) {
+    const entry = equipped[slot];
+    if (!entry || !entry.cardId || !entry.skillSlug) continue;
+    const pts = sanitizePoints(entry.points, 4);
+    if (pts <= 0) continue;
+    bonuses[entry.skillSlug] = (bonuses[entry.skillSlug] ?? 0) + pts;
+  }
+  return bonuses;
+}
+
+export function getAllowedSkillsForArcanaSlot(
+  arcanaData: ArcanaData | null,
+  classSlug: string,
+  slot: ArcanaSlot,
+  classSkills: Skill[],
+): { skills: Skill[]; isFilteredByMeta: boolean } {
+  const pool = arcanaData?.skill_pools_by_class?.[classSlug]?.[slot];
+  if (pool && pool.length > 0) {
+    const poolSet = new Set(pool);
+    const matched = classSkills.filter((s) => poolSet.has(s.slug));
+    if (matched.length > 0) {
+      return { skills: matched, isFilteredByMeta: true };
+    }
+  }
+  return { skills: classSkills, isFilteredByMeta: false };
 }
 
 export function calculateSkillLevel(
@@ -92,6 +158,7 @@ export interface SerializedBuildState {
   activeSlugs: string[];
   passiveSlugs: string[];
   allocations: Record<string, SkillPointAllocation>;
+  arcanaLoadout?: Record<ArcanaSlot, EquippedArcanaSlot>;
 }
 
 export function encodeBuildToHash(state: SerializedBuildState): string {
@@ -110,15 +177,28 @@ export function encodeBuildToHash(state: SerializedBuildState): string {
     if (
       alloc.base !== DEFAULT_BASE_LEVEL ||
       alloc.daevanion !== DEFAULT_DAEVANION_BONUS ||
-      alloc.gear !== 0 ||
-      alloc.arcana !== 0
+      alloc.gear !== 0
     ) {
-      nonDefault.push(`${slug}:${alloc.base}.${alloc.daevanion}.${alloc.gear}.${alloc.arcana}`);
+      nonDefault.push(`${slug}:${alloc.base}.${alloc.daevanion}.${alloc.gear}.0`);
     }
   }
   if (nonDefault.length > 0) {
     params.set("pts", nonDefault.join(";"));
   }
+
+  if (state.arcanaLoadout) {
+    const arcEntries: string[] = [];
+    for (const slot of ARCANA_SLOTS) {
+      const item = state.arcanaLoadout[slot];
+      if (item?.cardId) {
+        arcEntries.push(`${slot}:${item.cardId}:${item.skillSlug ?? ""}:${item.points}`);
+      }
+    }
+    if (arcEntries.length > 0) {
+      params.set("arc", arcEntries.join(";"));
+    }
+  }
+
   return `#${params.toString()}`;
 }
 
@@ -146,5 +226,22 @@ export function decodeBuildFromHash(hash: string): Partial<SerializedBuildState>
     }
   }
 
-  return { classSlug, activeSlugs, passiveSlugs, allocations };
+  const arcanaLoadout = createDefaultArcanaLoadout();
+  const arcRaw = params.get("arc");
+  if (arcRaw) {
+    for (const entry of arcRaw.split(";")) {
+      const [slotStr, cardId, skillSlug, pts] = entry.split(":");
+      if (slotStr && ARCANA_SLOTS.includes(slotStr as ArcanaSlot) && cardId) {
+        const slot = slotStr as ArcanaSlot;
+        arcanaLoadout[slot] = {
+          slot,
+          cardId,
+          skillSlug: skillSlug || null,
+          points: sanitizePoints(Number(pts), 4),
+        };
+      }
+    }
+  }
+
+  return { classSlug, activeSlugs, passiveSlugs, allocations, arcanaLoadout };
 }

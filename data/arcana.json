@@ -1,0 +1,2156 @@
+{
+  "source": "https://metabot.gg/en/aion-2/arcana",
+  "slots": [
+    "bell",
+    "chalice",
+    "compass",
+    "mirror",
+    "parchment",
+    "scales"
+  ],
+  "total_cards": 112,
+  "cards_by_slot": {
+    "bell": [
+      {
+        "id": "bell-bell-of-indomitability-unique",
+        "slot": "bell",
+        "name": "Bell of Indomitability",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Justice [Nezekan] +20",
+        "set": "Indomitable Dedication",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-protection-unique",
+        "slot": "bell",
+        "name": "Bell of Protection",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Justice [Nezekan] +20",
+        "set": "Protected Soul",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_bell_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-punishment-unique",
+        "slot": "bell",
+        "name": "Bell of Punishment",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Destruction [Zikel] +20",
+        "set": "Punishing Overture",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-magic-unique",
+        "slot": "bell",
+        "name": "Bell of Magic",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Destruction [Zikel] +20",
+        "set": "Magic Armor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_bell_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-vigor-unique",
+        "slot": "bell",
+        "name": "Bell of Vigor",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Justice [Nezekan] +20",
+        "set": "Primal Vigor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-indomitability-epic",
+        "slot": "bell",
+        "name": "Bell of Indomitability",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Justice [Nezekan] +16",
+        "set": "Indomitable Dedication",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-protection-epic",
+        "slot": "bell",
+        "name": "Bell of Protection",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Justice [Nezekan] +16",
+        "set": "Protected Soul",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_bell_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-punishment-epic",
+        "slot": "bell",
+        "name": "Bell of Punishment",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Destruction [Zikel] +16",
+        "set": "Punishing Overture",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-magic-epic",
+        "slot": "bell",
+        "name": "Bell of Magic",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Destruction [Zikel] +16",
+        "set": "Magic Armor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_bell_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-vigor-epic",
+        "slot": "bell",
+        "name": "Bell of Vigor",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Justice [Nezekan] +16",
+        "set": "Primal Vigor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-indomitability-rare",
+        "slot": "bell",
+        "name": "Bell of Indomitability",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Justice [Nezekan] +12",
+        "set": "Indomitable Dedication",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-protection-rare",
+        "slot": "bell",
+        "name": "Bell of Protection",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Justice [Nezekan] +12",
+        "set": "Protected Soul",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_bell_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-punishment-rare",
+        "slot": "bell",
+        "name": "Bell of Punishment",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Destruction [Zikel] +12",
+        "set": "Punishing Overture",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-magic-rare",
+        "slot": "bell",
+        "name": "Bell of Magic",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Destruction [Zikel] +12",
+        "set": "Magic Armor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_bell_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-vigor-rare",
+        "slot": "bell",
+        "name": "Bell of Vigor",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Justice [Nezekan] +12",
+        "set": "Primal Vigor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-indomitability-common",
+        "slot": "bell",
+        "name": "Bell of Indomitability",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Justice [Nezekan] +8",
+        "set": "Indomitable Dedication",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-protection-common",
+        "slot": "bell",
+        "name": "Bell of Protection",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Justice [Nezekan] +8",
+        "set": "Protected Soul",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_bell_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-punishment-common",
+        "slot": "bell",
+        "name": "Bell of Punishment",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Destruction [Zikel] +8",
+        "set": "Punishing Overture",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-magic-common",
+        "slot": "bell",
+        "name": "Bell of Magic",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Destruction [Zikel] +8",
+        "set": "Magic Armor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_bell_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "bell-bell-of-vigor-common",
+        "slot": "bell",
+        "name": "Bell of Vigor",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Justice [Nezekan] +8",
+        "set": "Primal Vigor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_bell_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_bell_u_pveset2.webp"
+        }
+      }
+    ],
+    "chalice": [
+      {
+        "id": "chalice-chalice-of-indomitability-unique",
+        "slot": "chalice",
+        "name": "Chalice of Indomitability",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Time [Siel] +20",
+        "set": "Indomitable Dedication",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-protection-unique",
+        "slot": "chalice",
+        "name": "Chalice of Protection",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Time [Siel] +20",
+        "set": "Protected Soul",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_grail_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-punishment-unique",
+        "slot": "chalice",
+        "name": "Chalice of Punishment",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Space [Israphel] +20",
+        "set": "Punishing Overture",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-magic-unique",
+        "slot": "chalice",
+        "name": "Chalice of Magic",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Space [Israphel] +20",
+        "set": "Magic Armor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_grail_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-vigor-unique",
+        "slot": "chalice",
+        "name": "Chalice of Vigor",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Time [Siel] +20",
+        "set": "Primal Vigor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-indomitability-epic",
+        "slot": "chalice",
+        "name": "Chalice of Indomitability",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Time [Siel] +16",
+        "set": "Indomitable Dedication",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-protection-epic",
+        "slot": "chalice",
+        "name": "Chalice of Protection",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Time [Siel] +16",
+        "set": "Protected Soul",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_grail_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-punishment-epic",
+        "slot": "chalice",
+        "name": "Chalice of Punishment",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Space [Israphel] +16",
+        "set": "Punishing Overture",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-magic-epic",
+        "slot": "chalice",
+        "name": "Chalice of Magic",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Space [Israphel] +16",
+        "set": "Magic Armor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_grail_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-vigor-epic",
+        "slot": "chalice",
+        "name": "Chalice of Vigor",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Time [Siel] +16",
+        "set": "Primal Vigor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-indomitability-rare",
+        "slot": "chalice",
+        "name": "Chalice of Indomitability",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Time [Siel] +12",
+        "set": "Indomitable Dedication",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-protection-rare",
+        "slot": "chalice",
+        "name": "Chalice of Protection",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Time [Siel] +12",
+        "set": "Protected Soul",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_grail_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-punishment-rare",
+        "slot": "chalice",
+        "name": "Chalice of Punishment",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Space [Israphel] +12",
+        "set": "Punishing Overture",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-magic-rare",
+        "slot": "chalice",
+        "name": "Chalice of Magic",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Space [Israphel] +12",
+        "set": "Magic Armor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_grail_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-vigor-rare",
+        "slot": "chalice",
+        "name": "Chalice of Vigor",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Time [Siel] +12",
+        "set": "Primal Vigor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-indomitability-common",
+        "slot": "chalice",
+        "name": "Chalice of Indomitability",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Time [Siel] +8",
+        "set": "Indomitable Dedication",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-protection-common",
+        "slot": "chalice",
+        "name": "Chalice of Protection",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Time [Siel] +8",
+        "set": "Protected Soul",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_grail_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-punishment-common",
+        "slot": "chalice",
+        "name": "Chalice of Punishment",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Space [Israphel] +8",
+        "set": "Punishing Overture",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-magic-common",
+        "slot": "chalice",
+        "name": "Chalice of Magic",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Space [Israphel] +8",
+        "set": "Magic Armor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_grail_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "chalice-chalice-of-vigor-common",
+        "slot": "chalice",
+        "name": "Chalice of Vigor",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Time [Siel] +8",
+        "set": "Primal Vigor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_grail_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_grail_u_pveset2.webp"
+        }
+      }
+    ],
+    "compass": [
+      {
+        "id": "compass-compass-of-indomitability-unique",
+        "slot": "compass",
+        "name": "Compass of Indomitability",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Freedom [Vaizel] +20",
+        "set": "Indomitable Dedication",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-protection-unique",
+        "slot": "compass",
+        "name": "Compass of Protection",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Freedom [Vaizel] +20",
+        "set": "Protected Soul",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_compass_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-punishment-unique",
+        "slot": "compass",
+        "name": "Compass of Punishment",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Death [Triniel] +20",
+        "set": "Punishing Overture",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-magic-unique",
+        "slot": "compass",
+        "name": "Compass of Magic",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Death [Triniel] +20",
+        "set": "Magic Armor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_compass_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-vigor-unique",
+        "slot": "compass",
+        "name": "Compass of Vigor",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Freedom [Vaizel] +20",
+        "set": "Primal Vigor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-indomitability-epic",
+        "slot": "compass",
+        "name": "Compass of Indomitability",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Freedom [Vaizel] +16",
+        "set": "Indomitable Dedication",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-protection-epic",
+        "slot": "compass",
+        "name": "Compass of Protection",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Freedom [Vaizel] +16",
+        "set": "Protected Soul",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_compass_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-punishment-epic",
+        "slot": "compass",
+        "name": "Compass of Punishment",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Death [Triniel] +16",
+        "set": "Punishing Overture",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-magic-epic",
+        "slot": "compass",
+        "name": "Compass of Magic",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Death [Triniel] +16",
+        "set": "Magic Armor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_compass_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-vigor-epic",
+        "slot": "compass",
+        "name": "Compass of Vigor",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Freedom [Vaizel] +16",
+        "set": "Primal Vigor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-indomitability-rare",
+        "slot": "compass",
+        "name": "Compass of Indomitability",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Freedom [Vaizel] +12",
+        "set": "Indomitable Dedication",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-protection-rare",
+        "slot": "compass",
+        "name": "Compass of Protection",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Freedom [Vaizel] +12",
+        "set": "Protected Soul",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_compass_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-punishment-rare",
+        "slot": "compass",
+        "name": "Compass of Punishment",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Death [Triniel] +12",
+        "set": "Punishing Overture",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-magic-rare",
+        "slot": "compass",
+        "name": "Compass of Magic",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Death [Triniel] +12",
+        "set": "Magic Armor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_compass_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-vigor-rare",
+        "slot": "compass",
+        "name": "Compass of Vigor",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Freedom [Vaizel] +12",
+        "set": "Primal Vigor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-indomitability-common",
+        "slot": "compass",
+        "name": "Compass of Indomitability",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Freedom [Vaizel] +8",
+        "set": "Indomitable Dedication",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-protection-common",
+        "slot": "compass",
+        "name": "Compass of Protection",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Freedom [Vaizel] +8",
+        "set": "Protected Soul",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_compass_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-punishment-common",
+        "slot": "compass",
+        "name": "Compass of Punishment",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Death [Triniel] +8",
+        "set": "Punishing Overture",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-magic-common",
+        "slot": "compass",
+        "name": "Compass of Magic",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Death [Triniel] +8",
+        "set": "Magic Armor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_compass_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "compass-compass-of-vigor-common",
+        "slot": "compass",
+        "name": "Compass of Vigor",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Freedom [Vaizel] +8",
+        "set": "Primal Vigor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_compass_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_compass_u_pveset2.webp"
+        }
+      }
+    ],
+    "mirror": [
+      {
+        "id": "mirror-mirror-of-indomitability-unique",
+        "slot": "mirror",
+        "name": "Mirror of Indomitability",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Wisdom [Lumiel] +20",
+        "set": "Indomitable Dedication",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-protection-unique",
+        "slot": "mirror",
+        "name": "Mirror of Protection",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Illusion [Kaisinel] +20",
+        "set": "Protected Soul",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-punishment-unique",
+        "slot": "mirror",
+        "name": "Mirror of Punishment",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Wisdom [Lumiel] +20",
+        "set": "Punishing Overture",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-magic-unique",
+        "slot": "mirror",
+        "name": "Mirror of Magic",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Wisdom [Lumiel] +20",
+        "set": "Magic Armor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-vigor-unique",
+        "slot": "mirror",
+        "name": "Mirror of Vigor",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Illusion [Kaisinel] +20",
+        "set": "Primal Vigor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-indomitability-epic",
+        "slot": "mirror",
+        "name": "Mirror of Indomitability",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Wisdom [Lumiel] +16",
+        "set": "Indomitable Dedication",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-protection-epic",
+        "slot": "mirror",
+        "name": "Mirror of Protection",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Illusion [Kaisinel] +16",
+        "set": "Protected Soul",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-punishment-epic",
+        "slot": "mirror",
+        "name": "Mirror of Punishment",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Wisdom [Lumiel] +16",
+        "set": "Punishing Overture",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-magic-epic",
+        "slot": "mirror",
+        "name": "Mirror of Magic",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Wisdom [Lumiel] +16",
+        "set": "Magic Armor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-vigor-epic",
+        "slot": "mirror",
+        "name": "Mirror of Vigor",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Illusion [Kaisinel] +16",
+        "set": "Primal Vigor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-indomitability-rare",
+        "slot": "mirror",
+        "name": "Mirror of Indomitability",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Wisdom [Lumiel] +12",
+        "set": "Indomitable Dedication",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-protection-rare",
+        "slot": "mirror",
+        "name": "Mirror of Protection",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Illusion [Kaisinel] +12",
+        "set": "Protected Soul",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-punishment-rare",
+        "slot": "mirror",
+        "name": "Mirror of Punishment",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Wisdom [Lumiel] +12",
+        "set": "Punishing Overture",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-magic-rare",
+        "slot": "mirror",
+        "name": "Mirror of Magic",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Wisdom [Lumiel] +12",
+        "set": "Magic Armor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-vigor-rare",
+        "slot": "mirror",
+        "name": "Mirror of Vigor",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Illusion [Kaisinel] +12",
+        "set": "Primal Vigor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-indomitability-common",
+        "slot": "mirror",
+        "name": "Mirror of Indomitability",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Wisdom [Lumiel] +8",
+        "set": "Indomitable Dedication",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-protection-common",
+        "slot": "mirror",
+        "name": "Mirror of Protection",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Illusion [Kaisinel] +8",
+        "set": "Protected Soul",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-punishment-common",
+        "slot": "mirror",
+        "name": "Mirror of Punishment",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Wisdom [Lumiel] +8",
+        "set": "Punishing Overture",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-magic-common",
+        "slot": "mirror",
+        "name": "Mirror of Magic",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Wisdom [Lumiel] +8",
+        "set": "Magic Armor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "mirror-mirror-of-vigor-common",
+        "slot": "mirror",
+        "name": "Mirror of Vigor",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Illusion [Kaisinel] +8",
+        "set": "Primal Vigor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_mirror_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_mirror_u_pveset2.webp"
+        }
+      }
+    ],
+    "parchment": [
+      {
+        "id": "parchment-parchment-of-indomitability-unique",
+        "slot": "parchment",
+        "name": "Parchment of Indomitability",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Destiny [Marchutan] +20",
+        "set": "Indomitable Dedication",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-protection-unique",
+        "slot": "parchment",
+        "name": "Parchment of Protection",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Life [Yustiel] +20",
+        "set": "Protected Soul",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-punishment-unique",
+        "slot": "parchment",
+        "name": "Parchment of Punishment",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Destiny [Marchutan] +20",
+        "set": "Punishing Overture",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-magic-unique",
+        "slot": "parchment",
+        "name": "Parchment of Magic",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Destiny [Marchutan] +20",
+        "set": "Magic Armor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-vigor-unique",
+        "slot": "parchment",
+        "name": "Parchment of Vigor",
+        "grade": "Unique",
+        "item_level": 80,
+        "main_stats": "Life [Yustiel] +20",
+        "set": "Primal Vigor",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-indomitability-epic",
+        "slot": "parchment",
+        "name": "Parchment of Indomitability",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Destiny [Marchutan] +16",
+        "set": "Indomitable Dedication",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-protection-epic",
+        "slot": "parchment",
+        "name": "Parchment of Protection",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Life [Yustiel] +16",
+        "set": "Protected Soul",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-punishment-epic",
+        "slot": "parchment",
+        "name": "Parchment of Punishment",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Destiny [Marchutan] +16",
+        "set": "Punishing Overture",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-magic-epic",
+        "slot": "parchment",
+        "name": "Parchment of Magic",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Destiny [Marchutan] +16",
+        "set": "Magic Armor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-vigor-epic",
+        "slot": "parchment",
+        "name": "Parchment of Vigor",
+        "grade": "Epic",
+        "item_level": 60,
+        "main_stats": "Life [Yustiel] +16",
+        "set": "Primal Vigor",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-indomitability-rare",
+        "slot": "parchment",
+        "name": "Parchment of Indomitability",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Destiny [Marchutan] +12",
+        "set": "Indomitable Dedication",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-protection-rare",
+        "slot": "parchment",
+        "name": "Parchment of Protection",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Life [Yustiel] +12",
+        "set": "Protected Soul",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-punishment-rare",
+        "slot": "parchment",
+        "name": "Parchment of Punishment",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Destiny [Marchutan] +12",
+        "set": "Punishing Overture",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-magic-rare",
+        "slot": "parchment",
+        "name": "Parchment of Magic",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Destiny [Marchutan] +12",
+        "set": "Magic Armor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-vigor-rare",
+        "slot": "parchment",
+        "name": "Parchment of Vigor",
+        "grade": "Rare",
+        "item_level": 40,
+        "main_stats": "Life [Yustiel] +12",
+        "set": "Primal Vigor",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pveset2.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-indomitability-common",
+        "slot": "parchment",
+        "name": "Parchment of Indomitability",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Destiny [Marchutan] +8",
+        "set": "Indomitable Dedication",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-protection-common",
+        "slot": "parchment",
+        "name": "Parchment of Protection",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Life [Yustiel] +8",
+        "set": "Protected Soul",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-punishment-common",
+        "slot": "parchment",
+        "name": "Parchment of Punishment",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Destiny [Marchutan] +8",
+        "set": "Punishing Overture",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-magic-common",
+        "slot": "parchment",
+        "name": "Parchment of Magic",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Destiny [Marchutan] +8",
+        "set": "Magic Armor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_defenceset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_defenceset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_defenceset2.webp"
+        }
+      },
+      {
+        "id": "parchment-parchment-of-vigor-common",
+        "slot": "parchment",
+        "name": "Parchment of Vigor",
+        "grade": "Common",
+        "item_level": 20,
+        "main_stats": "Life [Yustiel] +8",
+        "set": "Primal Vigor",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_parchment_u_pveset2",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset2.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_parchment_u_pveset2.webp"
+        }
+      }
+    ],
+    "scales": [
+      {
+        "id": "scales-scales-of-indomitability-unique",
+        "slot": "scales",
+        "name": "Scales of Indomitability",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Life [Yustiel] +10 · Destruction [Zikel] +10",
+        "set": "Indomitable Dedication",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_libra_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-protection-unique",
+        "slot": "scales",
+        "name": "Scales of Protection",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Justice [Nezekan] +10 · Life [Yustiel] +10",
+        "set": "Protected Soul",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_libra_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-punishment-unique",
+        "slot": "scales",
+        "name": "Scales of Punishment",
+        "grade": "Unique",
+        "item_level": 90,
+        "main_stats": "Destruction [Zikel] +10 · Destiny [Marchutan] +10",
+        "set": "Punishing Overture",
+        "skill_options": 4,
+        "image": {
+          "id": "icon_arcana_card_libra_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-indomitability-epic",
+        "slot": "scales",
+        "name": "Scales of Indomitability",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Life [Yustiel] +8 · Destruction [Zikel] +8",
+        "set": "Indomitable Dedication",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_libra_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-protection-epic",
+        "slot": "scales",
+        "name": "Scales of Protection",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Justice [Nezekan] +8 · Life [Yustiel] +8",
+        "set": "Protected Soul",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_libra_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-punishment-epic",
+        "slot": "scales",
+        "name": "Scales of Punishment",
+        "grade": "Epic",
+        "item_level": 70,
+        "main_stats": "Destruction [Zikel] +8 · Destiny [Marchutan] +8",
+        "set": "Punishing Overture",
+        "skill_options": 3,
+        "image": {
+          "id": "icon_arcana_card_libra_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-indomitability-rare",
+        "slot": "scales",
+        "name": "Scales of Indomitability",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Life [Yustiel] +6 · Destruction [Zikel] +6",
+        "set": "Indomitable Dedication",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_libra_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-protection-rare",
+        "slot": "scales",
+        "name": "Scales of Protection",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Justice [Nezekan] +6 · Life [Yustiel] +6",
+        "set": "Protected Soul",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_libra_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-punishment-rare",
+        "slot": "scales",
+        "name": "Scales of Punishment",
+        "grade": "Rare",
+        "item_level": 50,
+        "main_stats": "Destruction [Zikel] +6 · Destiny [Marchutan] +6",
+        "set": "Punishing Overture",
+        "skill_options": 2,
+        "image": {
+          "id": "icon_arcana_card_libra_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_pveset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-indomitability-common",
+        "slot": "scales",
+        "name": "Scales of Indomitability",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Life [Yustiel] +4 · Destruction [Zikel] +4",
+        "set": "Indomitable Dedication",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_libra_u_pvpset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_pvpset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-protection-common",
+        "slot": "scales",
+        "name": "Scales of Protection",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Justice [Nezekan] +4 · Life [Yustiel] +4",
+        "set": "Protected Soul",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_libra_u_cureset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_cureset1.webp"
+        }
+      },
+      {
+        "id": "scales-scales-of-punishment-common",
+        "slot": "scales",
+        "name": "Scales of Punishment",
+        "grade": "Common",
+        "item_level": 30,
+        "main_stats": "Destruction [Zikel] +4 · Destiny [Marchutan] +4",
+        "set": "Punishing Overture",
+        "skill_options": 1,
+        "image": {
+          "id": "icon_arcana_card_libra_u_pveset1",
+          "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp",
+          "local_path": "assets/images/arcana/icon_arcana_card_libra_u_pveset1.webp"
+        }
+      }
+    ]
+  },
+  "skill_pools_by_class": {
+    "gladiator": {
+      "chalice": [
+        "keen-strike",
+        "leaping-slam",
+        "overhead-slam",
+        "ankle-slice",
+        "aerial-snare",
+        "ruinous-blow",
+        "rending-blow",
+        "mocking-blade",
+        "rush-strike",
+        "crushing-wave",
+        "sword-aura-rampage",
+        "defiance",
+        "survival-stance",
+        "blood-absorption",
+        "attack-preparation",
+        "destructive-impulse",
+        "survival-willpower",
+        "protection-armor",
+        "identify-weakness",
+        "impact-hit",
+        "experienced-counterstrike",
+        "murderous-burst"
+      ],
+      "parchment": [
+        "keen-strike",
+        "leaping-slam",
+        "overhead-slam",
+        "ankle-slice",
+        "aerial-snare",
+        "ruinous-blow"
+      ],
+      "compass": [
+        "rending-blow",
+        "mocking-blade",
+        "rush-strike",
+        "crushing-wave",
+        "sword-aura-rampage",
+        "defiance"
+      ],
+      "bell": [
+        "survival-stance",
+        "blood-absorption",
+        "attack-preparation",
+        "destructive-impulse",
+        "survival-willpower"
+      ],
+      "mirror": [
+        "protection-armor",
+        "identify-weakness",
+        "impact-hit",
+        "experienced-counterstrike",
+        "murderous-burst"
+      ]
+    },
+    "templar": {
+      "chalice": [
+        "vicious-strike",
+        "poach",
+        "annihilate",
+        "judgment",
+        "debilitating-smash",
+        "punishment",
+        "pummel",
+        "shield-smite",
+        "shield-rush",
+        "warding-strike",
+        "flash-rampage",
+        "defiance-templar",
+        "enhance-health",
+        "punishing-benediction",
+        "guarding-seal",
+        "insulting-roar",
+        "fury",
+        "warding-shield",
+        "ironclad-defense",
+        "impact-hit-templar",
+        "survival-willpower-templar",
+        "block-pain"
+      ],
+      "parchment": [
+        "vicious-strike",
+        "poach",
+        "annihilate",
+        "judgment",
+        "debilitating-smash",
+        "punishment"
+      ],
+      "compass": [
+        "pummel",
+        "shield-smite",
+        "shield-rush",
+        "warding-strike",
+        "flash-rampage",
+        "defiance-templar"
+      ],
+      "bell": [
+        "enhance-health",
+        "punishing-benediction",
+        "guarding-seal",
+        "insulting-roar",
+        "fury"
+      ],
+      "mirror": [
+        "warding-shield",
+        "ironclad-defense",
+        "impact-hit-templar",
+        "survival-willpower-templar",
+        "block-pain"
+      ]
+    },
+    "assassin": {
+      "chalice": [
+        "quick-slice",
+        "shadowstrike",
+        "heart-gore",
+        "whirlwind-slice",
+        "shadow-fall",
+        "insignia-explosion",
+        "ambush",
+        "savage-roar",
+        "infiltrate",
+        "flash-slice",
+        "storm-rampage",
+        "defiance-assassin",
+        "heightened-sixth-sense",
+        "apply-poison",
+        "assault-stance",
+        "ambush-stance",
+        "revitalization-contract",
+        "exploit-weakness",
+        "rear-smite",
+        "impact-hit-assassin",
+        "defense-break",
+        "determination"
+      ],
+      "parchment": [
+        "quick-slice",
+        "shadowstrike",
+        "heart-gore",
+        "whirlwind-slice",
+        "shadow-fall",
+        "insignia-explosion"
+      ],
+      "compass": [
+        "ambush",
+        "savage-roar",
+        "infiltrate",
+        "flash-slice",
+        "storm-rampage",
+        "defiance-assassin"
+      ],
+      "bell": [
+        "heightened-sixth-sense",
+        "apply-poison",
+        "assault-stance",
+        "ambush-stance",
+        "revitalization-contract"
+      ],
+      "mirror": [
+        "exploit-weakness",
+        "rear-smite",
+        "impact-hit-assassin",
+        "defense-break",
+        "determination"
+      ]
+    },
+    "ranger": {
+      "chalice": [
+        "snipe",
+        "snare-shot",
+        "drill-dart",
+        "burst-arrow",
+        "explosion-trap",
+        "tempest-shot",
+        "deadshot",
+        "marking-shot",
+        "suppressing-arrow",
+        "gale-arrow",
+        "arrow-scattershot",
+        "defiance-ranger",
+        "vigilant-eye",
+        "wind-vigor",
+        "hunters-resolve",
+        "rooting-eye",
+        "revitalization-contract-ranger",
+        "concentrated-fire",
+        "focused-eye",
+        "unyielding-resolve",
+        "melee-fire",
+        "hunters-soul"
+      ],
+      "parchment": [
+        "snipe",
+        "snare-shot",
+        "drill-dart",
+        "burst-arrow",
+        "explosion-trap",
+        "tempest-shot"
+      ],
+      "compass": [
+        "deadshot",
+        "marking-shot",
+        "suppressing-arrow",
+        "gale-arrow",
+        "arrow-scattershot",
+        "defiance-ranger"
+      ],
+      "bell": [
+        "vigilant-eye",
+        "wind-vigor",
+        "hunters-resolve",
+        "rooting-eye",
+        "revitalization-contract-ranger"
+      ],
+      "mirror": [
+        "concentrated-fire",
+        "focused-eye",
+        "unyielding-resolve",
+        "melee-fire",
+        "hunters-soul"
+      ]
+    },
+    "sorcerer": {
+      "chalice": [
+        "flame-arrow",
+        "firestorm",
+        "blaze",
+        "frost-burst",
+        "wish-of-concentration",
+        "hellfire",
+        "ice-chain",
+        "bittercold-wind",
+        "frost",
+        "winters-shackles",
+        "flame-scattershot",
+        "defiance-sorcerer",
+        "fire-mark",
+        "cold-snap",
+        "robe-of-cold",
+        "grace-of-resistance",
+        "revitalization-contract-sorcerer",
+        "robe-of-earth",
+        "robe-of-flame",
+        "absorb-essence",
+        "grace-of-enhancement",
+        "vitality-evaporation"
+      ],
+      "parchment": [
+        "flame-arrow",
+        "firestorm",
+        "blaze",
+        "frost-burst",
+        "wish-of-concentration",
+        "hellfire"
+      ],
+      "compass": [
+        "ice-chain",
+        "bittercold-wind",
+        "frost",
+        "winters-shackles",
+        "flame-scattershot",
+        "defiance-sorcerer"
+      ],
+      "bell": [
+        "fire-mark",
+        "cold-snap",
+        "robe-of-cold",
+        "grace-of-resistance",
+        "revitalization-contract-sorcerer"
+      ],
+      "mirror": [
+        "robe-of-earth",
+        "robe-of-flame",
+        "absorb-essence",
+        "grace-of-enhancement",
+        "vitality-evaporation"
+      ]
+    },
+    "spiritmaster": {
+      "chalice": [
+        "cold-shock",
+        "summon-fire-spirit",
+        "jointstrike-curse",
+        "summon-earth-spirit",
+        "dimensional-control",
+        "elemental-fusion",
+        "combustion",
+        "summon-water-spirit",
+        "souls-cry",
+        "summon-wind-spirit",
+        "rapid-scattershot",
+        "defiance-spiritmaster",
+        "spirit-strike",
+        "spirits-descent",
+        "spirit-revitalization",
+        "spirit-communion",
+        "element-unification",
+        "spirit-protection",
+        "corrode",
+        "mental-focus",
+        "consecutive-countercurrent",
+        "revitalization-contract-spiritmaster"
+      ],
+      "parchment": [
+        "cold-shock",
+        "summon-fire-spirit",
+        "jointstrike-curse",
+        "summon-earth-spirit",
+        "dimensional-control",
+        "elemental-fusion"
+      ],
+      "compass": [
+        "combustion",
+        "summon-water-spirit",
+        "souls-cry",
+        "summon-wind-spirit",
+        "rapid-scattershot",
+        "defiance-spiritmaster"
+      ],
+      "bell": [
+        "spirit-strike",
+        "spirits-descent",
+        "spirit-revitalization",
+        "spirit-communion",
+        "element-unification"
+      ],
+      "mirror": [
+        "spirit-protection",
+        "corrode",
+        "mental-focus",
+        "consecutive-countercurrent",
+        "revitalization-contract-spiritmaster"
+      ]
+    },
+    "cleric": {
+      "chalice": [
+        "earths-retribution",
+        "debilitating-mark",
+        "chain-of-torment",
+        "condemnation",
+        "radiant-recovery",
+        "bolt",
+        "judgment-thunder",
+        "divine-aura",
+        "light-of-regeneration",
+        "healing-light",
+        "lightning-strike-scattershot",
+        "defiance-cleric",
+        "warm-benediction",
+        "empyrean-lords-grace",
+        "immortal-veil",
+        "prayer-of-concentration",
+        "survival-willpower-cleric",
+        "empyrean-lords-benediction",
+        "healing-enhancement",
+        "heal-block",
+        "radiant-benediction",
+        "earths-grace"
+      ],
+      "parchment": [
+        "earths-retribution",
+        "debilitating-mark",
+        "chain-of-torment",
+        "condemnation",
+        "radiant-recovery",
+        "bolt"
+      ],
+      "compass": [
+        "judgment-thunder",
+        "divine-aura",
+        "light-of-regeneration",
+        "healing-light",
+        "lightning-strike-scattershot",
+        "defiance-cleric"
+      ],
+      "bell": [
+        "warm-benediction",
+        "empyrean-lords-grace",
+        "immortal-veil",
+        "prayer-of-concentration",
+        "survival-willpower-cleric"
+      ],
+      "mirror": [
+        "empyrean-lords-benediction",
+        "healing-enhancement",
+        "heal-block",
+        "radiant-benediction",
+        "earths-grace"
+      ]
+    },
+    "chanter": {
+      "chalice": [
+        "onslaught",
+        "rushing-smash",
+        "wave-blow",
+        "heat-wave-blow",
+        "dark-crush",
+        "spinning-strike",
+        "incandescent-blow",
+        "impactful-crush",
+        "tremor-crush",
+        "recuperation",
+        "gust-rampage",
+        "defiance-chanter",
+        "blessing-of-life",
+        "protection-circle",
+        "attack-preparation-chanter",
+        "raging-spell",
+        "survival-willpower-chanter",
+        "crossguard",
+        "inspiring-spell",
+        "impact-hit-chanter",
+        "earths-promise",
+        "winds-promise"
+      ],
+      "parchment": [
+        "onslaught",
+        "rushing-smash",
+        "wave-blow",
+        "heat-wave-blow",
+        "dark-crush",
+        "spinning-strike"
+      ],
+      "compass": [
+        "incandescent-blow",
+        "impactful-crush",
+        "tremor-crush",
+        "recuperation",
+        "gust-rampage",
+        "defiance-chanter"
+      ],
+      "bell": [
+        "blessing-of-life",
+        "protection-circle",
+        "attack-preparation-chanter",
+        "raging-spell",
+        "survival-willpower-chanter"
+      ],
+      "mirror": [
+        "crossguard",
+        "inspiring-spell",
+        "impact-hit-chanter",
+        "earths-promise",
+        "winds-promise"
+      ]
+    }
+  }
+}
