@@ -4,3 +4,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .DS_Store
+
+# Frontend build & synced public assets
+web/node_modules/
+web/dist/
+web/public/data/
+web/public/assets/
+
