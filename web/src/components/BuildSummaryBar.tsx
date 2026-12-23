@@ -86,8 +86,8 @@ export function BuildSummaryBar({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1.5">
+        <div className="no-scrollbar flex flex-nowrap items-center gap-3 overflow-x-auto py-1 lg:flex-wrap lg:overflow-visible lg:py-0">
+          <div className="flex shrink-0 items-center gap-1.5">
             <span className="font-pixel text-[9px] text-[#16132B]">ACT</span>
             <div className="flex items-center gap-1.5">
               {activeSkills.map((skill) => {
@@ -111,9 +111,9 @@ export function BuildSummaryBar({
             </div>
           </div>
 
-          <div className="hidden h-7 w-0.5 bg-[#16132B]/30 sm:block" />
+          <div className="h-7 w-0.5 shrink-0 bg-[#16132B]/30" />
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <span className="font-pixel text-[9px] text-[#16132B]">PAS</span>
             <div className="flex items-center gap-1.5">
               {passiveSkills.map((skill) => {

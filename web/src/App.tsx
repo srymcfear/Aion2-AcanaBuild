@@ -101,6 +101,7 @@ export function App() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerTab, setPickerTab] = useState<"active" | "passive">("active");
   const [codeModalOpen, setCodeModalOpen] = useState(false);
+  const [mobileTab, setMobileTab] = useState<"active" | "arcana" | "passive">("arcana");
 
   const hydratedFromHashRef = useRef(false);
   const pendingImportRef = useRef<DecodedRawBuildCode | null>(null);
@@ -443,7 +444,7 @@ export function App() {
         />
       )}
 
-      <main className="w-full flex-1 px-3 py-4 pb-20 sm:px-4">
+      <main className="w-full flex-1 px-3 py-4 pb-32 sm:px-4 xl:pb-20">
         {error && (
           <div className="retro-window mb-4 bg-[#E87A35] p-3 text-sm font-bold text-[#16132B]">
             {error}
@@ -460,6 +461,52 @@ export function App() {
         ) : (
           classData && (
             <>
+              <div
+                role="tablist"
+                aria-label="Chuyển khu vực hiển thị"
+                className="sticky top-0 z-30 -mx-3 mb-4 grid grid-cols-3 gap-2 border-b-2 border-[var(--retro-ink)] bg-[var(--retro-bg)]/95 px-3 py-2 backdrop-blur-sm sm:-mx-4 sm:px-4 xl:hidden"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileTab === "active"}
+                  onClick={() => setMobileTab("active")}
+                  className={`retro-btn-sm font-retro py-2 text-xs font-bold uppercase ${
+                    mobileTab === "active"
+                      ? "bg-[#4D3D8A] text-[#FAF3E0]"
+                      : "bg-[var(--retro-surface)] text-[var(--retro-text)]"
+                  }`}
+                >
+                  Active ({selectedActiveSkills.length}/{ACTIVE_MAX_SLOTS})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileTab === "arcana"}
+                  onClick={() => setMobileTab("arcana")}
+                  className={`retro-btn-sm font-retro py-2 text-xs font-bold uppercase ${
+                    mobileTab === "arcana"
+                      ? "bg-[#E87A35] text-[#16132B]"
+                      : "bg-[var(--retro-surface)] text-[var(--retro-text)]"
+                  }`}
+                >
+                  Arcana ({Object.values(arcanaLoadout).filter((x) => x.cardId).length}/6)
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileTab === "passive"}
+                  onClick={() => setMobileTab("passive")}
+                  className={`retro-btn-sm font-retro py-2 text-xs font-bold uppercase ${
+                    mobileTab === "passive"
+                      ? "bg-[#1D9A95] text-[#FAF3E0]"
+                      : "bg-[var(--retro-surface)] text-[var(--retro-text)]"
+                  }`}
+                >
+                  Passive ({selectedPassiveSkills.length}/{PASSIVE_TARGET_SLOTS})
+                </button>
+              </div>
+
               <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[152px_minmax(260px,1fr)_minmax(600px,2fr)_minmax(260px,1fr)]">
                 {classesIndex ? (
                   <ClassSelector
@@ -468,10 +515,13 @@ export function App() {
                     onSelectClass={(slug) => setSelectedClass(slug)}
                   />
                 ) : (
-                  <div className="retro-window h-80 animate-pulse" />
+                  <div className="retro-window hidden h-80 animate-pulse xl:block" />
                 )}
 
-                <section aria-labelledby="active-skills-heading" className="min-w-0">
+                <section
+                  aria-labelledby="active-skills-heading"
+                  className={`min-w-0 ${mobileTab === "active" ? "block" : "hidden xl:block"}`}
+                >
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <h2
@@ -517,7 +567,9 @@ export function App() {
                   )}
                 </section>
 
-                <div className="min-w-0">
+                <div
+                  className={`min-w-0 ${mobileTab === "arcana" ? "block" : "hidden xl:block"}`}
+                >
                   {arcanaData && (
                     <ArcanaPanel
                       arcanaData={arcanaData}
@@ -529,7 +581,10 @@ export function App() {
                   )}
                 </div>
 
-                <section aria-labelledby="passive-skills-heading" className="min-w-0">
+                <section
+                  aria-labelledby="passive-skills-heading"
+                  className={`min-w-0 ${mobileTab === "passive" ? "block" : "hidden xl:block"}`}
+                >
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <h2
@@ -607,7 +662,7 @@ export function App() {
       <div
         role="region"
         aria-label="Cài đặt hiển thị nhanh"
-        className="retro-window fixed right-4 bottom-4 z-50 flex items-center gap-1.5 p-1.5"
+        className="retro-window fixed right-3 bottom-[68px] z-50 flex items-center gap-1.5 p-1.5 xl:right-4 xl:bottom-4"
       >
         <button
           type="button"

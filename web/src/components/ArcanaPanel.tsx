@@ -129,9 +129,9 @@ export function ArcanaPanel({
                           options: createEmptyArcanaOptions(),
                         })
                       }
-                      className="flex h-4 w-4 items-center justify-center border border-[var(--retro-ink)] bg-[#FAF3E0] text-[#16132B] hover:bg-[#E87A35]"
+                      className="flex h-6 w-6 items-center justify-center border border-[var(--retro-ink)] bg-[#FAF3E0] text-[#16132B] hover:bg-[#E87A35] xl:h-4 xl:w-4"
                     >
-                      <X className="h-2.5 w-2.5 stroke-[3]" />
+                      <X className="h-3.5 w-3.5 stroke-[3] xl:h-2.5 xl:w-2.5" />
                     </button>
                   ) : (
                     <span
@@ -202,7 +202,7 @@ export function ArcanaPanel({
                       return (
                         <div
                           key={idx}
-                          className="flex items-center gap-1 border border-white/20 bg-[#131129]/60 px-1.5 py-0.5 backdrop-blur-[2px] transition-colors hover:border-[#E87A35]/80 hover:bg-[#131129]/80"
+                          className="flex items-center gap-1 border border-white/20 bg-[#131129]/60 px-2 py-1 backdrop-blur-[2px] transition-colors hover:border-[#E87A35]/80 hover:bg-[#131129]/80 xl:px-1.5 xl:py-0.5"
                         >
                           <span
                             aria-hidden="true"
@@ -223,7 +223,7 @@ export function ArcanaPanel({
                                 points: slug ? opt.points || 1 : 0,
                               });
                             }}
-                            className="arcana-select min-w-0 flex-1 truncate bg-transparent text-[11px] font-semibold text-[#FAF3E0] drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] disabled:cursor-not-allowed disabled:text-slate-400/70 focus:outline-none"
+                            className="arcana-select min-w-0 flex-1 truncate bg-transparent text-xs font-semibold text-[#FAF3E0] drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] disabled:cursor-not-allowed disabled:text-slate-400/70 focus:outline-none xl:text-[11px]"
                           >
                             <option value="">Slot {idx + 1}</option>
                             {allowedSkills.map((skill) => (
@@ -243,12 +243,12 @@ export function ArcanaPanel({
                                   points: sanitizePoints(opt.points - 1, 4),
                                 })
                               }
-                              className="flex h-4 w-4 items-center justify-center text-[#FAF3E0] hover:bg-[#4D3D8A] disabled:opacity-30"
+                              className="flex h-7 w-7 items-center justify-center text-[#FAF3E0] hover:bg-[#4D3D8A] disabled:opacity-30 xl:h-4 xl:w-4"
                             >
-                              <Minus className="h-2.5 w-2.5" />
+                              <Minus className="h-3.5 w-3.5 xl:h-2.5 xl:w-2.5" />
                             </button>
                             <span
-                              className={`w-5 text-center text-[10px] font-bold tabular-nums ${
+                              className={`w-6 text-center text-xs font-bold tabular-nums xl:w-5 xl:text-[10px] ${
                                 opt.points > 0 ? "text-[#E87A35]" : "text-slate-300/70"
                               }`}
                             >
@@ -263,9 +263,9 @@ export function ArcanaPanel({
                                   points: sanitizePoints(opt.points + 1, 4),
                                 })
                               }
-                              className="flex h-4 w-4 items-center justify-center text-[#FAF3E0] hover:bg-[#4D3D8A] disabled:opacity-30"
+                              className="flex h-7 w-7 items-center justify-center text-[#FAF3E0] hover:bg-[#4D3D8A] disabled:opacity-30 xl:h-4 xl:w-4"
                             >
-                              <Plus className="h-2.5 w-2.5" />
+                              <Plus className="h-3.5 w-3.5 xl:h-2.5 xl:w-2.5" />
                             </button>
                           </div>
                         </div>

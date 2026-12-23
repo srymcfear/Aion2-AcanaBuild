@@ -58,6 +58,19 @@
   input[type="number"] {
     -moz-appearance: textfield;
   }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::-webkit-scrollbar {

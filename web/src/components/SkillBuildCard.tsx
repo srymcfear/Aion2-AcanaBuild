@@ -61,9 +61,9 @@ function PointBox({
             disabled={value <= 0}
             aria-label={`Giảm ${label}`}
             onClick={() => onChange(sanitizePoints(value - 1, max))}
-            className="border-r border-[var(--retro-ink)] px-1 py-0.5 text-[var(--retro-text)] hover:bg-[#E87A35] hover:text-[#16132B] disabled:opacity-30"
+            className="border-r border-[var(--retro-ink)] px-2.5 py-1.5 text-[var(--retro-text)] hover:bg-[#E87A35] hover:text-[#16132B] disabled:opacity-30 xl:px-1 xl:py-0.5"
           >
-            <Minus className="h-2.5 w-2.5" />
+            <Minus className="h-3.5 w-3.5 xl:h-2.5 xl:w-2.5" />
           </button>
         )}
         <input
@@ -74,7 +74,7 @@ function PointBox({
           readOnly={readOnly}
           aria-label={`Điểm ${label}`}
           onChange={(e) => onChange?.(sanitizePoints(Number(e.target.value), max))}
-          className="w-full min-w-[1.5rem] bg-transparent py-0.5 text-center text-[11px] font-bold text-[var(--retro-text)] tabular-nums focus:outline-none"
+          className="w-full min-w-[1.5rem] bg-transparent py-1.5 text-center text-xs font-bold text-[var(--retro-text)] tabular-nums focus:outline-none xl:py-0.5 xl:text-[11px]"
         />
         {!readOnly && onChange && (
           <button
@@ -82,9 +82,9 @@ function PointBox({
             disabled={value >= max}
             aria-label={`Tăng ${label}`}
             onClick={() => onChange(sanitizePoints(value + 1, max))}
-            className="border-l border-[var(--retro-ink)] px-1 py-0.5 text-[var(--retro-text)] hover:bg-[#38C6B8] hover:text-[#16132B] disabled:opacity-30"
+            className="border-l border-[var(--retro-ink)] px-2.5 py-1.5 text-[var(--retro-text)] hover:bg-[#38C6B8] hover:text-[#16132B] disabled:opacity-30 xl:px-1 xl:py-0.5"
           >
-            <Plus className="h-2.5 w-2.5" />
+            <Plus className="h-3.5 w-3.5 xl:h-2.5 xl:w-2.5" />
           </button>
         )}
       </div>
@@ -180,9 +180,9 @@ export function SkillBuildCard({
             type="button"
             onClick={() => onRemove(skill.slug)}
             aria-label={`Bỏ ${skill.name}`}
-            className="flex h-4 w-4 items-center justify-center border border-[var(--retro-ink)] bg-[#FAF3E0] text-[#16132B] hover:bg-[#E87A35]"
+            className="flex h-6 w-6 items-center justify-center border border-[var(--retro-ink)] bg-[#FAF3E0] text-[#16132B] hover:bg-[#E87A35] xl:h-4 xl:w-4"
           >
-            <X className="h-2.5 w-2.5 stroke-[3]" />
+            <X className="h-3.5 w-3.5 stroke-[3] xl:h-2.5 xl:w-2.5" />
           </button>
         </div>
       </div>
