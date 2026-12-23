@@ -34,25 +34,25 @@ export function ArcanaPanel({
 
   return (
     <section aria-labelledby="arcana-panel-heading">
-      <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-        <div className="flex items-center gap-2.5">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
           <h2
             id="arcana-panel-heading"
-            className="font-retro text-lg font-bold uppercase tracking-wide text-[#16132B]"
+            className="font-retro text-base font-bold uppercase tracking-wide text-[var(--retro-text)]"
           >
-            Bộ 6 Thẻ Arcana (Unique)
+            Arcana
           </h2>
-          <span className="font-pixel border-2 border-[#16132B] bg-[#4D3D8A] px-2 py-0.5 text-[10px] text-[#FAF3E0] shadow-[2px_2px_0_#16132B]">
+          <span className="font-pixel border-2 border-[var(--retro-ink)] bg-[#4D3D8A] px-2 py-0.5 text-[10px] text-[#FAF3E0] shadow-[2px_2px_0_var(--retro-ink)]">
             {equippedCount}/6
           </span>
         </div>
-        <p className="text-xs font-medium text-[#16132B]/75">
-          Mỗi thẻ chọn tối đa 4 dòng skill — điểm tự động cộng vào bảng kỹ năng bên dưới
-        </p>
+        <span className="font-pixel text-[9px] text-[var(--retro-text-muted)]">
+          UNIQUE · 4 SLOTS
+        </span>
       </div>
 
-      {/* 6 Retro OS Mini-Windows on 1 Row */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {/* 3x2 Centerpiece Grid: Row 1 (Chalice - Parchment - Compass), Row 2 (Bell - Mirror - Scales) */}
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3">
         {ARCANA_SLOTS.map((slot) => {
           const uniqueCards = (arcanaData.cards_by_slot[slot] ?? []).filter(
             (c) => c.grade === "Unique",
@@ -98,17 +98,17 @@ export function ArcanaPanel({
               key={slot}
               className="arcana-card retro-window flex flex-col overflow-hidden"
             >
-              {/* Classic Retro OS Window Title Bar */}
-              <div className="flex items-center justify-between border-b-2 border-[#16132B] bg-[#4D3D8A] px-2 py-1 text-[#FAF3E0]">
+              {/* Retro OS Title Bar */}
+              <div className="flex items-center justify-between border-b-2 border-[var(--retro-ink)] bg-[#4D3D8A] px-2.5 py-1 text-[#FAF3E0]">
                 <span className="font-pixel truncate text-[10px] tracking-wider">
                   {slotLabel}
                 </span>
 
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1.5">
                   {selectedCard && (
                     <span
-                      className="font-pixel border border-[#16132B] bg-[#E87A35] px-1 py-0.5 text-[9px] leading-none text-[#16132B]"
-                      title="Tổng điểm cộng từ 4 slot của thẻ"
+                      className="font-pixel border border-[var(--retro-ink)] bg-[#E87A35] px-1.5 py-0.5 text-[9px] leading-none text-[#16132B]"
+                      title="Tổng điểm cộng từ 4 slot"
                     >
                       +{totalCardPoints}
                     </span>
@@ -124,21 +124,21 @@ export function ArcanaPanel({
                           options: createEmptyArcanaOptions(),
                         })
                       }
-                      className="flex h-4 w-4 items-center justify-center border border-[#16132B] bg-[#FAF3E0] text-[#16132B] hover:bg-[#E87A35]"
+                      className="flex h-4 w-4 items-center justify-center border border-[var(--retro-ink)] bg-[#FAF3E0] text-[#16132B] hover:bg-[#E87A35]"
                     >
                       <X className="h-2.5 w-2.5 stroke-[3]" />
                     </button>
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="h-3.5 w-3.5 border border-[#16132B] bg-[#FAF3E0]/85"
+                      className="h-3.5 w-3.5 border border-[var(--retro-ink)] bg-[#FAF3E0]/85"
                     />
                   )}
                 </div>
               </div>
 
-              {/* Card Artwork Body + Bottom 40% Overlay */}
-              <div className="group relative flex h-[306px] flex-col justify-end overflow-hidden bg-[#131129]">
+              {/* Full-Bleed Artwork + Light Semi-Transparent Bottom Overlay */}
+              <div className="group relative flex h-[350px] flex-col justify-end overflow-hidden bg-[#131129]">
                 {imgPath ? (
                   <img
                     src={imgPath}
@@ -146,23 +146,23 @@ export function ArcanaPanel({
                     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="retro-grid-bg pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-28">
-                    <div className="border-2 border-[#4D3D8A] bg-[#131129]/80 px-3 py-1.5">
+                  <div className="retro-grid-bg pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-32">
+                    <div className="border-2 border-[#4D3D8A] bg-[#131129]/85 px-3 py-1.5">
                       <span className="font-pixel text-[10px] text-[#38C6B8]">
-                        EMPTY
+                        {slotLabel}
                       </span>
                     </div>
                   </div>
                 )}
 
-                {/* Bottom ~42% Dark Feathered Overlay */}
-                <div className="relative z-10 flex flex-col px-2 pt-7 pb-2">
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[186px]">
+                {/* Translucent Bottom Scrim: shows artwork underneath while keeping 4 skills crisp */}
+                <div className="relative z-10 flex flex-col px-2.5 pt-8 pb-2.5">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[195px]">
                     <div className="arcana-bottom-blur absolute inset-0" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#131129] via-[#131129]/95 via-68% to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#100d24]/82 via-[#131129]/58 via-68% to-transparent" />
                   </div>
 
-                  {/* Card Picker */}
+                  {/* Unique Card Picker */}
                   <div className="relative z-10 mb-1.5">
                     <select
                       aria-label={`Chọn thẻ ${slotLabel}`}
@@ -178,8 +178,8 @@ export function ArcanaPanel({
                             : createEmptyArcanaOptions(),
                         });
                       }}
-                      className={`arcana-select font-retro w-full truncate border-b-2 border-[#E87A35]/70 bg-transparent pb-0.5 text-[11px] font-bold tracking-wide focus:border-[#38C6B8] focus:outline-none ${
-                        selectedCard ? "text-[#FAF3E0]" : "text-[#F4E7CC]/75"
+                      className={`arcana-select font-retro w-full truncate border-b-2 border-[#E87A35]/80 bg-transparent pb-0.5 text-xs font-bold tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] focus:border-[#38C6B8] focus:outline-none ${
+                        selectedCard ? "text-[#FAF3E0]" : "text-[#F4E7CC]/85"
                       }`}
                     >
                       <option value="">Chọn {slotLabel}...</option>
@@ -190,25 +190,25 @@ export function ArcanaPanel({
                       ))}
                     </select>
                     {selectedCard?.set && (
-                      <p className="mt-0.5 truncate text-[9px] font-medium text-[#38C6B8]">
+                      <p className="mt-0.5 truncate text-[10px] font-semibold text-[#38C6B8] drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
                         {selectedCard.set}
                       </p>
                     )}
                   </div>
 
-                  {/* 4 Skill Option Rows */}
+                  {/* 4 Semi-Transparent Skill Option Rows */}
                   <div className="relative z-10 space-y-1">
                     {(equipped?.options ?? createEmptyArcanaOptions()).map((opt, idx) => {
                       const hasSkill = Boolean(opt.skillSlug);
                       return (
                         <div
                           key={idx}
-                          className="flex items-center gap-1 border border-[#4D3D8A]/80 bg-[#131129]/85 px-1.5 py-0.5"
+                          className="flex items-center gap-1 border border-white/20 bg-[#131129]/60 px-1.5 py-0.5 backdrop-blur-[2px] transition-colors hover:border-[#E87A35]/80 hover:bg-[#131129]/80"
                         >
                           <span
                             aria-hidden="true"
                             className={`h-1.5 w-1.5 shrink-0 ${
-                              hasSkill ? "bg-[#E87A35]" : "bg-[#4D3D8A]"
+                              hasSkill ? "bg-[#E87A35]" : "bg-[#6b5cb0]"
                             }`}
                           />
 
@@ -224,7 +224,7 @@ export function ArcanaPanel({
                                 points: slug ? opt.points || 1 : 0,
                               });
                             }}
-                            className="arcana-select min-w-0 flex-1 truncate bg-transparent text-[10px] font-medium text-[#FAF3E0] disabled:cursor-not-allowed disabled:text-slate-500 focus:outline-none"
+                            className="arcana-select min-w-0 flex-1 truncate bg-transparent text-[11px] font-semibold text-[#FAF3E0] drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] disabled:cursor-not-allowed disabled:text-slate-400/70 focus:outline-none"
                           >
                             <option value="">Slot {idx + 1}</option>
                             {allowedSkills.map((skill) => (
@@ -244,13 +244,13 @@ export function ArcanaPanel({
                                   points: sanitizePoints(opt.points - 1, 4),
                                 })
                               }
-                              className="flex h-4 w-4 items-center justify-center text-[#F4E7CC] hover:bg-[#4D3D8A] disabled:opacity-30"
+                              className="flex h-4 w-4 items-center justify-center text-[#FAF3E0] hover:bg-[#4D3D8A] disabled:opacity-30"
                             >
                               <Minus className="h-2.5 w-2.5" />
                             </button>
                             <span
-                              className={`w-4 text-center text-[10px] font-bold tabular-nums ${
-                                opt.points > 0 ? "text-[#E87A35]" : "text-slate-400"
+                              className={`w-5 text-center text-[10px] font-bold tabular-nums ${
+                                opt.points > 0 ? "text-[#E87A35]" : "text-slate-300/70"
                               }`}
                             >
                               +{opt.points}
@@ -264,7 +264,7 @@ export function ArcanaPanel({
                                   points: sanitizePoints(opt.points + 1, 4),
                                 })
                               }
-                              className="flex h-4 w-4 items-center justify-center text-[#F4E7CC] hover:bg-[#4D3D8A] disabled:opacity-30"
+                              className="flex h-4 w-4 items-center justify-center text-[#FAF3E0] hover:bg-[#4D3D8A] disabled:opacity-30"
                             >
                               <Plus className="h-2.5 w-2.5" />
                             </button>

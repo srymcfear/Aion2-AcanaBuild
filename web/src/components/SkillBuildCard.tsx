@@ -5,6 +5,7 @@ import { SkillIcon } from "./SkillIcon";
 
 interface SkillBuildCardProps {
   skill: Skill;
+  descriptionText: string | null;
   allocation: SkillPointAllocation;
   arcanaBonus: number;
   compact?: boolean;
@@ -15,27 +16,36 @@ interface SkillBuildCardProps {
 interface PointBoxProps {
   label: string;
   value: number;
-  tint: string;
   max?: number;
   readOnly?: boolean;
+  highlight?: "orange" | "teal" | "purple";
   onChange?: (val: number) => void;
 }
 
 function PointBox({
   label,
   value,
-  tint,
   max = 50,
   readOnly = false,
+  highlight,
   onChange,
 }: PointBoxProps) {
+  const labelColor =
+    highlight === "teal"
+      ? "text-[#38C6B8]"
+      : highlight === "orange"
+        ? "text-[#E87A35]"
+        : highlight === "purple"
+          ? "text-[#a898f5]"
+          : "text-[var(--retro-text-muted)]";
+
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-[10px] font-bold uppercase tracking-wider text-[#16132B]/75">
+    <div className="flex flex-col gap-0.5">
+      <span className={`text-[9px] font-bold uppercase tracking-wider ${labelColor}`}>
         {label}
       </span>
       <div
-        className={`flex items-center border-2 border-[#16132B] ${tint} ${
+        className={`flex items-center border-2 border-[var(--retro-ink)] bg-[var(--retro-input)] ${
           readOnly ? "opacity-90" : ""
         }`}
       >
@@ -44,9 +54,9 @@ function PointBox({
             type="button"
             aria-label={`Giảm ${label}`}
             onClick={() => onChange(sanitizePoints(value - 1, max))}
-            className="border-r-2 border-[#16132B] px-1.5 py-1 text-[#16132B] hover:bg-[#E87A35] active:bg-[#d26925]"
+            className="border-r border-[var(--retro-ink)] px-1 py-0.5 text-[var(--retro-text)] hover:bg-[#E87A35] hover:text-[#16132B]"
           >
-            <Minus className="h-3 w-3" />
+            <Minus className="h-2.5 w-2.5" />
           </button>
         )}
         <input
@@ -57,16 +67,16 @@ function PointBox({
           readOnly={readOnly}
           aria-label={`Điểm ${label}`}
           onChange={(e) => onChange?.(sanitizePoints(Number(e.target.value), max))}
-          className="w-full min-w-[2rem] bg-transparent py-1 text-center text-xs font-bold text-[#16132B] tabular-nums focus:outline-none"
+          className="w-full min-w-[1.5rem] bg-transparent py-0.5 text-center text-[11px] font-bold text-[var(--retro-text)] tabular-nums focus:outline-none"
         />
         {!readOnly && onChange && (
           <button
             type="button"
             aria-label={`Tăng ${label}`}
             onClick={() => onChange(sanitizePoints(value + 1, max))}
-            className="border-l-2 border-[#16132B] px-1.5 py-1 text-[#16132B] hover:bg-[#38C6B8] active:bg-[#23A39F]"
+            className="border-l border-[var(--retro-ink)] px-1 py-0.5 text-[var(--retro-text)] hover:bg-[#38C6B8] hover:text-[#16132B]"
           >
-            <Plus className="h-3 w-3" />
+            <Plus className="h-2.5 w-2.5" />
           </button>
         )}
       </div>
@@ -76,6 +86,7 @@ function PointBox({
 
 export function SkillBuildCard({
   skill,
+  descriptionText,
   allocation,
   arcanaBonus,
   compact = false,
@@ -100,24 +111,24 @@ export function SkillBuildCard({
 
   if (compact) {
     return (
-      <article className="retro-window flex items-center justify-between gap-2.5 p-2.5">
+      <article className="retro-window flex items-center justify-between gap-2 p-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <SkillIcon
             skill={skill}
             level={calc.effectiveLevel}
             isMaxed={calc.isMaxed}
-            size="md"
+            size="sm"
           />
           <div className="min-w-0">
-            <h3 className="font-retro truncate text-sm font-bold text-[#16132B]">
+            <h3 className="font-retro truncate text-xs font-bold text-[var(--retro-text)]">
               {skill.name}
             </h3>
             <div className="mt-0.5 flex items-center gap-1.5">
-              <span className="font-pixel text-[10px] text-[#4D3D8A]">
+              <span className="font-pixel text-[9px] text-[#38C6B8]">
                 LV.{calc.effectiveLevel}
               </span>
               {calc.isMaxed && (
-                <span className="font-pixel border border-[#16132B] bg-[#E87A35] px-1 text-[9px] text-[#16132B]">
+                <span className="font-pixel border border-[var(--retro-ink)] bg-[#E87A35] px-1 text-[8px] text-[#16132B]">
                   MAX
                 </span>
               )}
@@ -129,9 +140,9 @@ export function SkillBuildCard({
           type="button"
           onClick={() => onRemove(skill.slug)}
           aria-label={`Bỏ ${skill.name}`}
-          className="flex h-6 w-6 shrink-0 items-center justify-center border-2 border-[#16132B] bg-[#F4E7CC] text-[#16132B] hover:bg-[#E87A35]"
+          className="flex h-5 w-5 shrink-0 items-center justify-center border border-[var(--retro-ink)] bg-[var(--retro-surface-alt)] text-[var(--retro-text)] hover:bg-[#E87A35] hover:text-[#16132B]"
         >
-          <X className="h-3.5 w-3.5 stroke-[2.5]" />
+          <X className="h-3 w-3 stroke-[2.5]" />
         </button>
       </article>
     );
@@ -141,28 +152,28 @@ export function SkillBuildCard({
     <article className="retro-window flex flex-col overflow-hidden">
       {/* OS Window Title Bar */}
       <div
-        className={`flex items-center justify-between border-b-2 border-[#16132B] px-3 py-1.5 text-[#FAF3E0] ${barColor}`}
+        className={`flex items-center justify-between border-b-2 border-[var(--retro-ink)] px-2.5 py-1 text-[#FAF3E0] ${barColor}`}
       >
-        <div className="flex items-center gap-2">
-          <span className="font-pixel text-[10px] tracking-wider uppercase">
-            {skill.category}
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="font-retro truncate text-xs font-bold">
+            {skill.name}
           </span>
           {calc.isMaxed && (
-            <span className="font-pixel border border-[#16132B] bg-[#E87A35] px-1.5 py-0.5 text-[9px] leading-none text-[#16132B]">
-              MAX{calc.overcap > 0 ? ` +${calc.overcap}` : ""}
+            <span className="font-pixel shrink-0 border border-[var(--retro-ink)] bg-[#E87A35] px-1 py-0.5 text-[8px] leading-none text-[#16132B]">
+              MAX
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="font-pixel text-[10px] text-[#FAF3E0]">
-            LV.{calc.effectiveLevel}/{calc.maxLevel}
+        <div className="flex shrink-0 items-center gap-1.5">
+          <span className="font-pixel text-[9px] text-[#FAF3E0]">
+            LV.{calc.effectiveLevel}
           </span>
           <button
             type="button"
             onClick={() => onRemove(skill.slug)}
             aria-label={`Bỏ ${skill.name}`}
-            className="flex h-4 w-4 items-center justify-center border border-[#16132B] bg-[#FAF3E0] text-[#16132B] hover:bg-[#E87A35]"
+            className="flex h-4 w-4 items-center justify-center border border-[var(--retro-ink)] bg-[#FAF3E0] text-[#16132B] hover:bg-[#E87A35]"
           >
             <X className="h-2.5 w-2.5 stroke-[3]" />
           </button>
@@ -170,94 +181,79 @@ export function SkillBuildCard({
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col gap-3 p-3.5">
-        <div className="flex items-start gap-3">
+      <div className="flex flex-col gap-2 p-2.5">
+        <div className="flex items-start gap-2.5">
           <SkillIcon
             skill={skill}
             level={calc.effectiveLevel}
             isMaxed={calc.isMaxed}
-            size="lg"
+            size="md"
           />
 
           <div className="min-w-0 flex-1">
-            <h3 className="font-retro text-base font-bold leading-snug text-[#16132B]">
-              {skill.name}
-            </h3>
-            <div className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#16132B]/75">
+            <div className="flex flex-wrap gap-1 text-[10px] font-medium text-[var(--retro-text-muted)]">
               {skill.cooldown && (
-                <span className="border border-[#16132B]/30 bg-[#F4E7CC] px-1.5 py-0.5">
+                <span className="border border-[var(--retro-ink)]/40 bg-[var(--retro-surface-alt)] px-1 py-0.5">
                   CD {skill.cooldown}
                 </span>
               )}
               {skill.range && (
-                <span className="border border-[#16132B]/30 bg-[#F4E7CC] px-1.5 py-0.5">
-                  Tầm {skill.range}
+                <span className="border border-[var(--retro-ink)]/40 bg-[var(--retro-surface-alt)] px-1 py-0.5">
+                  {skill.range}
                 </span>
               )}
               {skill.mp && (
-                <span className="border border-[#16132B]/30 bg-[#F4E7CC] px-1.5 py-0.5">
+                <span className="border border-[var(--retro-ink)]/40 bg-[var(--retro-surface-alt)] px-1 py-0.5">
                   MP {skill.mp}
                 </span>
               )}
             </div>
+            {descriptionText && (
+              <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[var(--retro-text-muted)]" title={descriptionText}>
+                {descriptionText}
+              </p>
+            )}
           </div>
         </div>
 
-        {skill.description && (
-          <p className="line-clamp-2 text-xs leading-relaxed text-[#16132B]/80">
-            {skill.description}
-          </p>
-        )}
-
-        {/* 4 Point Boxes */}
-        <div className="mt-auto grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {/* 2x2 Compact Point Boxes */}
+        <div className="grid grid-cols-2 gap-1.5">
           <PointBox
             label="Base"
             value={allocation.base}
-            tint="bg-white"
             max={40}
             onChange={(v) => updateField("base", v)}
           />
           <PointBox
             label="Daevanion"
             value={allocation.daevanion}
-            tint="bg-[#FCE5C4]"
+            highlight="orange"
             max={10}
             onChange={(v) => updateField("daevanion", v)}
           />
           <PointBox
             label="Gear (+)"
             value={allocation.gear}
-            tint="bg-[#D4F3EE]"
+            highlight="teal"
             max={40}
             onChange={(v) => updateField("gear", v)}
           />
           <PointBox
             label="Arcana"
             value={arcanaBonus}
-            tint="bg-[#E5DFF8]"
+            highlight="purple"
             readOnly
           />
         </div>
 
-        {/* Formula & Pixel Progress Bar */}
-        <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between text-[11px] font-medium text-[#16132B]/80">
-            <span>
-              {calc.base} + {calc.daevanion} + {calc.gear} (Gear) + {calc.arcana} (Arcana)
-            </span>
-            <span className="font-bold text-[#4D3D8A]">
-              = Lv.{calc.effectiveLevel}
-            </span>
-          </div>
-          <div className="h-2.5 w-full border-2 border-[#16132B] bg-[#F4E7CC]">
-            <div
-              className={`h-full transition-all duration-200 ${
-                calc.isMaxed ? "bg-[#E87A35]" : "bg-[#23A39F]"
-              }`}
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
+        {/* Progress Bar */}
+        <div className="h-2 w-full border border-[var(--retro-ink)] bg-[var(--retro-input)]">
+          <div
+            className={`h-full transition-all duration-200 ${
+              calc.isMaxed ? "bg-[#E87A35]" : "bg-[#23A39F]"
+            }`}
+            style={{ width: `${progressPct}%` }}
+          />
         </div>
       </div>
     </article>

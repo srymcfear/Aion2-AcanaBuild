@@ -12,17 +12,17 @@ export const DEFAULT_DAEVANION_BONUS = 4;
 export const DEFAULT_MAX_LEVEL = 40;
 
 export const ACTIVE_MIN_SLOTS = 4;
-export const ACTIVE_MAX_SLOTS = 5;
+export const ACTIVE_MAX_SLOTS = 6;
 export const PASSIVE_TARGET_SLOTS = 4;
 
 export const ARCANA_SKILL_OPTIONS_COUNT = 4;
 
 export const ARCANA_SLOTS: ArcanaSlot[] = [
-  "bell",
   "chalice",
-  "compass",
-  "mirror",
   "parchment",
+  "compass",
+  "bell",
+  "mirror",
   "scales",
 ];
 

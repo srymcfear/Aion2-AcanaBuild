@@ -2,7 +2,6 @@ import { Check, Copy, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import {
   ACTIVE_MAX_SLOTS,
-  ACTIVE_MIN_SLOTS,
   calculateSkillLevel,
   DEFAULT_MAX_LEVEL,
   PASSIVE_TARGET_SLOTS,
@@ -46,40 +45,30 @@ export function BuildSummaryBar({
   return (
     <section
       aria-label="Thanh tóm tắt Build"
-      className="border-y-2 border-[#16132B] bg-[#E87A35] text-[#16132B]"
+      className="border-y-2 border-[var(--retro-ink)] bg-[#E87A35] text-[#16132B]"
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        {/* Left: Class & Status */}
-        <div className="flex flex-wrap items-center gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="font-retro text-lg font-bold uppercase tracking-wide text-[#16132B]">
-                {className}
-              </h2>
-              <span
-                className={`font-pixel border-2 border-[#16132B] px-2 py-0.5 text-[10px] ${
-                  validation.isComplete
-                    ? "bg-[#23A39F] text-[#FAF3E0]"
-                    : "bg-[#FAF3E0] text-[#16132B]"
-                }`}
-              >
-                {validation.isComplete
-                  ? "READY"
-                  : `ACTIVE ${ACTIVE_MIN_SLOTS}-${ACTIVE_MAX_SLOTS} / PASSIVE ${PASSIVE_TARGET_SLOTS}`}
-              </span>
-            </div>
-            <p className="mt-0.5 text-xs font-medium text-[#16132B]/85">
-              Active {activeSkills.length}/{ACTIVE_MAX_SLOTS} · Passive{" "}
-              {passiveSkills.length}/{PASSIVE_TARGET_SLOTS} · Mặc định: 10 Base + 4 Daevanion
-            </p>
-          </div>
+      <div className="mx-auto flex max-w-[1640px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        {/* Left: Class & Count */}
+        <div className="flex items-center gap-2.5">
+          <h2 className="font-retro text-lg font-bold uppercase tracking-wide text-[#16132B]">
+            {className}
+          </h2>
+          <span
+            className={`font-pixel border-2 border-[#16132B] px-2 py-0.5 text-[10px] ${
+              validation.isComplete
+                ? "bg-[#23A39F] text-[#FAF3E0]"
+                : "bg-[#FAF3E0] text-[#16132B]"
+            }`}
+          >
+            {activeSkills.length}/{ACTIVE_MAX_SLOTS} · {passiveSkills.length}/{PASSIVE_TARGET_SLOTS}
+          </span>
         </div>
 
         {/* Center: Compact Skill Icon Strip */}
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-pixel text-[10px] text-[#16132B]">ACT</span>
-            <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            <span className="font-pixel text-[9px] text-[#16132B]">ACT</span>
+            <div className="flex items-center gap-1.5">
               {activeSkills.map((skill) => {
                 const calc = calculateSkillLevel(
                   {
@@ -98,17 +87,14 @@ export function BuildSummaryBar({
                   />
                 );
               })}
-              {activeSkills.length === 0 && (
-                <span className="text-xs font-medium text-[#16132B]/70">Trống</span>
-              )}
             </div>
           </div>
 
-          <div className="hidden h-8 w-0.5 bg-[#16132B]/30 sm:block" />
+          <div className="hidden h-7 w-0.5 bg-[#16132B]/30 sm:block" />
 
-          <div className="flex items-center gap-2">
-            <span className="font-pixel text-[10px] text-[#16132B]">PAS</span>
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="font-pixel text-[9px] text-[#16132B]">PAS</span>
+            <div className="flex items-center gap-1.5">
               {passiveSkills.map((skill) => {
                 const calc = calculateSkillLevel(
                   {
@@ -127,9 +113,6 @@ export function BuildSummaryBar({
                   />
                 );
               })}
-              {passiveSkills.length === 0 && (
-                <span className="text-xs font-medium text-[#16132B]/70">Trống</span>
-              )}
             </div>
           </div>
         </div>
@@ -149,7 +132,7 @@ export function BuildSummaryBar({
             {compactMode ? (
               <>
                 <Eye className="h-3.5 w-3.5" />
-                Chỉ tên skill
+                Chỉ tên
               </>
             ) : (
               <>
@@ -167,7 +150,7 @@ export function BuildSummaryBar({
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5" />
-                Đã sao chép
+                Đã chép
               </>
             ) : (
               <>

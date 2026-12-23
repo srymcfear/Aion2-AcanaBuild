@@ -78,12 +78,13 @@ describe("computeArcanaSkillBonuses", () => {
 });
 
 describe("validateBuildSelection", () => {
-  it("requires 4-5 active and 4 passive skills", () => {
+  it("requires 4-6 active and 4 passive skills", () => {
     expect(validateBuildSelection(3, 4).isComplete).toBe(false);
     expect(validateBuildSelection(4, 3).isComplete).toBe(false);
     expect(validateBuildSelection(4, 4).isComplete).toBe(true);
     expect(validateBuildSelection(5, 4).isComplete).toBe(true);
-    expect(validateBuildSelection(6, 4).isComplete).toBe(false);
+    expect(validateBuildSelection(6, 4).isComplete).toBe(true);
+    expect(validateBuildSelection(7, 4).isComplete).toBe(false);
   });
 });
 

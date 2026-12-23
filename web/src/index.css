@@ -1,20 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --retro-ink: #16132b;
-  --retro-indigo: #131129;
+:root,
+[data-theme="dark"] {
+  --retro-ink: #080614;
+  --retro-bg: #131129;
+  --retro-surface: #1e1a3d;
+  --retro-surface-alt: #272250;
+  --retro-input: #14112c;
+  --retro-text: #faf3e0;
+  --retro-text-muted: rgba(244, 231, 204, 0.72);
   --retro-purple: #4d3d8a;
-  --retro-purple-dark: #382b6b;
   --retro-orange: #e87a35;
-  --retro-teal: #23a39f;
+  --retro-teal: #1d9a95;
   --retro-teal-bright: #38c6b8;
-  --retro-cream: #f4e7cc;
-  --retro-paper: #faf3e0;
+  --retro-scroll-track: #100e24;
+  --retro-scroll-thumb: #4d3d8a;
+  --retro-scroll-thumb-hover: #e87a35;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --retro-ink: #16132b;
+  --retro-bg: #f4e7cc;
+  --retro-surface: #faf3e0;
+  --retro-surface-alt: #efe0bf;
+  --retro-input: #ffffff;
+  --retro-text: #16132b;
+  --retro-text-muted: rgba(22, 19, 43, 0.72);
+  --retro-purple: #4d3d8a;
+  --retro-orange: #e87a35;
+  --retro-teal: #1d9a95;
+  --retro-teal-bright: #23a39f;
+  --retro-scroll-track: #e6d5b2;
+  --retro-scroll-thumb: #4d3d8a;
+  --retro-scroll-thumb-hover: #e87a35;
+  color-scheme: light;
 }
 
 @layer base {
+  html {
+    scrollbar-width: auto;
+    scrollbar-color: var(--retro-scroll-thumb) var(--retro-scroll-track);
+  }
+
   body {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    background-color: var(--retro-bg);
+    color: var(--retro-text);
   }
 
   input[type="number"]::-webkit-inner-spin-button,
@@ -28,6 +60,37 @@
   }
 }
 
+/* Chunky 90s Retro OS Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--retro-scroll-track);
+  background-image: radial-gradient(rgba(98, 90, 178, 0.28) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border-left: 2px solid var(--retro-ink);
+  border-top: 2px solid var(--retro-ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--retro-scroll-thumb);
+  border: 2px solid var(--retro-ink);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.25),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--retro-scroll-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background-color: var(--retro-scroll-track);
+  border-left: 2px solid var(--retro-ink);
+  border-top: 2px solid var(--retro-ink);
+}
+
 .font-pixel {
   font-family: "Silkscreen", "Chakra Petch", monospace;
 }
@@ -36,53 +99,45 @@
   font-family: "Chakra Petch", "JetBrains Mono", sans-serif;
 }
 
-.font-mono-retro {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-}
-
 /* 90s Indigo Pixel Grid Background */
 .retro-grid-bg {
   background-color: #131129;
   background-image:
-    linear-gradient(to right, rgba(98, 90, 178, 0.2) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(98, 90, 178, 0.2) 1px, transparent 1px);
+    linear-gradient(to right, rgba(98, 90, 178, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(98, 90, 178, 0.22) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Teal Retro Zigzag / Dither Accent */
-.retro-teal-band {
-  background-color: #1d9a95;
-  background-image: radial-gradient(rgba(22, 19, 43, 0.14) 1px, transparent 1px);
-  background-size: 12px 12px;
+/* Main workspace subtle retro dot grid in dark mode */
+[data-theme="dark"] .retro-canvas {
+  background-color: #15122d;
+  background-image: radial-gradient(rgba(98, 90, 178, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+[data-theme="light"] .retro-canvas {
+  background-color: #f4e7cc;
+  background-image: radial-gradient(rgba(22, 19, 43, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Classic OS Window & Hard Pixel Shadows */
 .retro-window {
   border: 2px solid var(--retro-ink);
   box-shadow: 4px 4px 0 var(--retro-ink);
-  background-color: var(--retro-paper);
-}
-
-.retro-btn {
-  border: 2px solid var(--retro-ink);
-  box-shadow: 3px 3px 0 var(--retro-ink);
-  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
-}
-
-.retro-btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--retro-ink);
-}
-
-.retro-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--retro-ink);
+  background-color: var(--retro-surface);
+  color: var(--retro-text);
 }
 
 .retro-btn-sm {
   border: 2px solid var(--retro-ink);
   box-shadow: 2px 2px 0 var(--retro-ink);
-  transition: transform 80ms ease, box-shadow 80ms ease;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+}
+
+.retro-btn-sm:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--retro-ink);
 }
 
 .retro-btn-sm:active:not(:disabled) {
@@ -90,24 +145,24 @@
   box-shadow: 0 0 0 var(--retro-ink);
 }
 
-/* Arcana Card Scrim & Select Controls */
+/* Arcana Card Translucent Bottom Scrim */
 .arcana-card {
   container-type: inline-size;
 }
 
 .arcana-bottom-blur {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.8) 22%,
+    rgba(0, 0, 0, 0.7) 20%,
     black 45%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.8) 22%,
+    rgba(0, 0, 0, 0.7) 20%,
     black 45%
   );
 }
@@ -132,7 +187,7 @@
   }
 
   .arcana-select::picker-icon {
-    color: #f4e7cc;
+    color: #faf3e0;
     width: 0.65rem;
     height: 0.65rem;
     flex-shrink: 0;
@@ -149,7 +204,7 @@
     border-radius: 0;
     padding: 0.25rem;
     margin-top: 0.2rem;
-    box-shadow: 4px 4px 0 #16132b;
+    box-shadow: 4px 4px 0 #080614;
     max-height: 16rem;
     overflow-y: auto;
   }
@@ -157,7 +212,7 @@
   .arcana-select option {
     padding: 0.35rem 0.5rem;
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 500;
     color: #faf3e0;
     background: transparent;
@@ -186,13 +241,13 @@ dialog.retro-dialog {
   padding: 0;
   border: none;
   background: transparent;
-  max-width: min(760px, calc(100vw - 2rem));
+  max-width: min(780px, calc(100vw - 2rem));
   width: 100%;
   margin: auto;
   overflow: visible;
 }
 
 dialog.retro-dialog::backdrop {
-  background: rgba(19, 17, 41, 0.72);
+  background: rgba(8, 6, 20, 0.78);
   backdrop-filter: blur(2px);
 }

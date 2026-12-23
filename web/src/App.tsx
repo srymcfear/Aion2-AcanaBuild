@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Languages, Moon, Plus, Sun } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ArcanaPanel } from "./components/ArcanaPanel";
 import { BuildSummaryBar } from "./components/BuildSummaryBar";
@@ -8,7 +8,6 @@ import { SkillPicker } from "./components/SkillPicker";
 import { assetUrl } from "./lib/assetUrl";
 import {
   ACTIVE_MAX_SLOTS,
-  ACTIVE_MIN_SLOTS,
   computeArcanaSkillBonuses,
   createDefaultAllocation,
   createDefaultArcanaLoadout,
@@ -29,6 +28,7 @@ import type {
 export function App() {
   const [classesIndex, setClassesIndex] = useState<ClassesIndex | null>(null);
   const [arcanaData, setArcanaData] = useState<ArcanaData | null>(null);
+  const [viDescriptions, setViDescriptions] = useState<Record<string, string>>({});
   const [selectedClass, setSelectedClass] = useState<string>(() => {
     const decoded = decodeBuildFromHash(window.location.hash);
     return decoded?.classSlug ?? "gladiator";
@@ -36,6 +36,15 @@ export function App() {
   const [classData, setClassData] = useState<ClassData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    const saved = window.localStorage.getItem("acanabuild-theme");
+    return saved === "light" ? "light" : "dark";
+  });
+  const [lang, setLang] = useState<"vi" | "en">(() => {
+    const saved = window.localStorage.getItem("acanabuild-lang");
+    return saved === "en" ? "en" : "vi";
+  });
 
   const [activeSlugs, setActiveSlugs] = useState<string[]>([]);
   const [passiveSlugs, setPassiveSlugs] = useState<string[]>([]);
@@ -48,7 +57,17 @@ export function App() {
   const [pickerTab, setPickerTab] = useState<"active" | "passive">("active");
   const [hydratedFromHash, setHydratedFromHash] = useState(false);
 
-  // Load classes manifest and arcana data once
+  // Sync theme attribute & storage
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("acanabuild-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    window.localStorage.setItem("acanabuild-lang", lang);
+  }, [lang]);
+
+  // Load classes manifest, arcana data, and Vietnamese skill descriptions once
   useEffect(() => {
     Promise.all([
       fetch(assetUrl("data/classes.json")).then((res) => {
@@ -59,10 +78,14 @@ export function App() {
         if (!res.ok) throw new Error("Không tải được dữ liệu Arcana");
         return res.json() as Promise<ArcanaData>;
       }),
+      fetch(assetUrl("data/skill_descriptions_vi.json"))
+        .then((res) => (res.ok ? (res.json() as Promise<Record<string, string>>) : {}))
+        .catch(() => ({})),
     ])
-      .then(([clsIdx, arcData]) => {
+      .then(([clsIdx, arcData, viMap]) => {
         setClassesIndex(clsIdx);
         setArcanaData(arcData);
+        setViDescriptions(viMap);
       })
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : "Lỗi tải dữ liệu");
@@ -218,29 +241,57 @@ export function App() {
     setPickerOpen(true);
   };
 
+  const getDescription = (skill: Skill): string | null => {
+    if (lang === "vi") {
+      return viDescriptions[skill.slug] ?? skill.description;
+    }
+    return skill.description;
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#F4E7CC] text-[#16132B]">
-      {/* Band 1: 90s Indigo Grid Header & Class Selector */}
+    <div className="retro-canvas flex min-h-screen flex-col text-[var(--retro-text)]">
+      {/* Header: Retro Indigo Grid + Class Selector + Theme & VI/EN Toggles */}
       <header className="retro-grid-bg text-[#FAF3E0]">
-        <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-baseline gap-2.5">
-                <h1 className="font-pixel text-2xl leading-none tracking-tight text-[#E87A35] sm:text-3xl">
-                  AION 2
-                </h1>
-                <span className="font-pixel text-2xl leading-none tracking-tight text-[#38C6B8] sm:text-3xl">
-                  ACANABUILD
-                </span>
-              </div>
-              <p className="mt-2 text-xs text-[#F4E7CC]/80 sm:text-sm">
-                Bảng tính cấp độ kỹ năng (Base 10 + Daevanion 4 + Gear + 6 thẻ Arcana)
-              </p>
+        <div className="mx-auto max-w-[1640px] px-4 py-4 sm:px-6">
+          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-baseline gap-2.5">
+              <h1 className="font-pixel text-2xl leading-none tracking-tight text-[#E87A35] sm:text-3xl">
+                AION 2
+              </h1>
+              <span className="font-pixel text-2xl leading-none tracking-tight text-[#38C6B8] sm:text-3xl">
+                ACANABUILD
+              </span>
             </div>
 
-            <div className="hidden border-2 border-[#38C6B8] bg-[#131129] px-3 py-1.5 text-right sm:block">
-              <div className="font-pixel text-[10px] text-[#38C6B8]">9 CLASSES</div>
-              <div className="font-pixel text-[9px] text-[#F4E7CC]/80">SKILL + ARCANA</div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
+                className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#221D4A] px-3 py-1.5 text-xs font-bold text-[#FAF3E0] hover:bg-[#312A66]"
+                title="Đổi ngôn ngữ mô tả kỹ năng (VI / EN)"
+              >
+                <Languages className="h-3.5 w-3.5 text-[#38C6B8]" />
+                <span className="font-pixel text-[10px]">{lang.toUpperCase()}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+                className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#221D4A] px-3 py-1.5 text-xs font-bold text-[#FAF3E0] hover:bg-[#312A66]"
+                title="Chuyển nền Sáng / Tối"
+              >
+                {theme === "dark" ? (
+                  <>
+                    <Moon className="h-3.5 w-3.5 text-[#E87A35]" />
+                    <span>Tối</span>
+                  </>
+                ) : (
+                  <>
+                    <Sun className="h-3.5 w-3.5 text-[#E87A35]" />
+                    <span>Sáng</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
@@ -254,7 +305,7 @@ export function App() {
         </div>
       </header>
 
-      {/* Band 2: Sunset Orange Build Summary Bar */}
+      {/* Orange Build Summary Bar */}
       {classData && (
         <BuildSummaryBar
           className={classData.class_name}
@@ -269,147 +320,131 @@ export function App() {
         />
       )}
 
-      {/* Band 3: Warm Cream Main Workspace */}
-      <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      {/* Main 3-Column Workspace: Active (Left) — Arcana 3x2 (Center) — Passive (Right) */}
+      <main className="mx-auto w-full max-w-[1640px] flex-1 px-4 py-5 sm:px-6">
         {error && (
-          <div className="retro-window bg-[#FCE5C4] p-4 text-sm font-bold text-[#16132B]">
+          <div className="retro-window mb-4 bg-[#E87A35] p-3 text-sm font-bold text-[#16132B]">
             {error}
           </div>
         )}
 
         {loading && !classData ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="retro-window h-72 animate-pulse bg-[#FAF3E0]" />
-            ))}
+          <div className="grid gap-5 xl:grid-cols-[minmax(280px,1fr)_minmax(640px,2.05fr)_minmax(280px,1fr)]">
+            <div className="retro-window h-96 animate-pulse" />
+            <div className="retro-window h-96 animate-pulse" />
+            <div className="retro-window h-96 animate-pulse" />
           </div>
         ) : (
           classData && (
             <>
-              {/* 6 Unique Arcana Cards (1 Row) */}
-              {arcanaData && (
-                <ArcanaPanel
-                  arcanaData={arcanaData}
-                  classSlug={selectedClass}
-                  classSkills={allClassSkills}
-                  loadout={arcanaLoadout}
-                  onChangeSlot={handleArcanaSlotChange}
-                />
-              )}
+              <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(280px,1fr)_minmax(640px,2.05fr)_minmax(280px,1fr)]">
+                {/* Left Column: Active Skills (up to 6) */}
+                <section aria-labelledby="active-skills-heading" className="min-w-0">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <h2
+                        id="active-skills-heading"
+                        className="font-retro text-base font-bold uppercase tracking-wide text-[var(--retro-text)]"
+                      >
+                        Active
+                      </h2>
+                      <span className="font-pixel border-2 border-[var(--retro-ink)] bg-[#4D3D8A] px-2 py-0.5 text-[10px] text-[#FAF3E0] shadow-[2px_2px_0_var(--retro-ink)]">
+                        {selectedActiveSkills.length}/{ACTIVE_MAX_SLOTS}
+                      </span>
+                    </div>
 
-              {/* Active Skills Section */}
-              <section aria-labelledby="active-skills-heading">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <h2
-                      id="active-skills-heading"
-                      className="font-retro text-lg font-bold uppercase tracking-wide text-[#16132B]"
+                    <button
+                      type="button"
+                      onClick={() => openPicker("active")}
+                      className="retro-btn-sm font-retro inline-flex items-center gap-1 bg-[#4D3D8A] px-2.5 py-1 text-[11px] font-bold uppercase text-[#FAF3E0]"
                     >
-                      Kỹ năng Active
-                    </h2>
-                    <span className="font-pixel border-2 border-[#16132B] bg-[#4D3D8A] px-2 py-0.5 text-[10px] text-[#FAF3E0] shadow-[2px_2px_0_#16132B]">
-                      {selectedActiveSkills.length}/{ACTIVE_MAX_SLOTS}
-                    </span>
-                    <span className="hidden text-xs font-medium text-[#16132B]/70 sm:inline">
-                      (chọn {ACTIVE_MIN_SLOTS}–{ACTIVE_MAX_SLOTS} kỹ năng)
-                    </span>
+                      <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
+                      Chọn
+                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openPicker("active")}
-                    className="retro-btn-sm font-retro inline-flex items-center gap-1.5 bg-[#4D3D8A] px-3.5 py-1.5 text-xs font-bold uppercase text-[#FAF3E0]"
-                  >
-                    <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
-                    Chọn Active
-                  </button>
+                  {selectedActiveSkills.length === 0 ? (
+                    <div className="retro-window p-6 text-center text-xs text-[var(--retro-text-muted)]">
+                      Bấm &ldquo;Chọn&rdquo; để thêm kỹ năng Active.
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-1">
+                      {selectedActiveSkills.map((skill) => (
+                        <SkillBuildCard
+                          key={skill.slug}
+                          skill={skill}
+                          descriptionText={getDescription(skill)}
+                          allocation={allocations[skill.slug] ?? createDefaultAllocation()}
+                          arcanaBonus={arcanaBonuses[skill.slug] ?? 0}
+                          compact={compactMode}
+                          onChangeAllocation={handleAllocationChange}
+                          onRemove={toggleActive}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </section>
+
+                {/* Center Column: 6 Unique Arcana Cards (3x2) */}
+                <div className="min-w-0">
+                  {arcanaData && (
+                    <ArcanaPanel
+                      arcanaData={arcanaData}
+                      classSlug={selectedClass}
+                      classSkills={allClassSkills}
+                      loadout={arcanaLoadout}
+                      onChangeSlot={handleArcanaSlotChange}
+                    />
+                  )}
                 </div>
 
-                {selectedActiveSkills.length === 0 ? (
-                  <div className="retro-window p-8 text-center">
-                    <p className="text-sm font-medium text-[#16132B]/75">
-                      Chưa chọn kỹ năng Active nào. Bấm &ldquo;Chọn Active&rdquo; để thêm.
-                    </p>
-                  </div>
-                ) : (
-                  <div
-                    className={
-                      compactMode
-                        ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
-                        : "grid gap-4 md:grid-cols-2 xl:grid-cols-3"
-                    }
-                  >
-                    {selectedActiveSkills.map((skill) => (
-                      <SkillBuildCard
-                        key={skill.slug}
-                        skill={skill}
-                        allocation={allocations[skill.slug] ?? createDefaultAllocation()}
-                        arcanaBonus={arcanaBonuses[skill.slug] ?? 0}
-                        compact={compactMode}
-                        onChangeAllocation={handleAllocationChange}
-                        onRemove={toggleActive}
-                      />
-                    ))}
-                  </div>
-                )}
-              </section>
+                {/* Right Column: Passive Skills (4) */}
+                <section aria-labelledby="passive-skills-heading" className="min-w-0">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <h2
+                        id="passive-skills-heading"
+                        className="font-retro text-base font-bold uppercase tracking-wide text-[var(--retro-text)]"
+                      >
+                        Passive
+                      </h2>
+                      <span className="font-pixel border-2 border-[var(--retro-ink)] bg-[#1D9A95] px-2 py-0.5 text-[10px] text-[#FAF3E0] shadow-[2px_2px_0_var(--retro-ink)]">
+                        {selectedPassiveSkills.length}/{PASSIVE_TARGET_SLOTS}
+                      </span>
+                    </div>
 
-              {/* Passive Skills Section */}
-              <section aria-labelledby="passive-skills-heading">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <h2
-                      id="passive-skills-heading"
-                      className="font-retro text-lg font-bold uppercase tracking-wide text-[#16132B]"
+                    <button
+                      type="button"
+                      onClick={() => openPicker("passive")}
+                      className="retro-btn-sm font-retro inline-flex items-center gap-1 bg-[#1D9A95] px-2.5 py-1 text-[11px] font-bold uppercase text-[#FAF3E0]"
                     >
-                      Kỹ năng Passive
-                    </h2>
-                    <span className="font-pixel border-2 border-[#16132B] bg-[#1D9A95] px-2 py-0.5 text-[10px] text-[#FAF3E0] shadow-[2px_2px_0_#16132B]">
-                      {selectedPassiveSkills.length}/{PASSIVE_TARGET_SLOTS}
-                    </span>
-                    <span className="hidden text-xs font-medium text-[#16132B]/70 sm:inline">
-                      (chọn {PASSIVE_TARGET_SLOTS} kỹ năng)
-                    </span>
+                      <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
+                      Chọn
+                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openPicker("passive")}
-                    className="retro-btn-sm font-retro inline-flex items-center gap-1.5 bg-[#1D9A95] px-3.5 py-1.5 text-xs font-bold uppercase text-[#FAF3E0]"
-                  >
-                    <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
-                    Chọn Passive
-                  </button>
-                </div>
-
-                {selectedPassiveSkills.length === 0 ? (
-                  <div className="retro-window p-8 text-center">
-                    <p className="text-sm font-medium text-[#16132B]/75">
-                      Chưa chọn kỹ năng Passive nào. Bấm &ldquo;Chọn Passive&rdquo; để thêm.
-                    </p>
-                  </div>
-                ) : (
-                  <div
-                    className={
-                      compactMode
-                        ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-                        : "grid gap-4 md:grid-cols-2 xl:grid-cols-4"
-                    }
-                  >
-                    {selectedPassiveSkills.map((skill) => (
-                      <SkillBuildCard
-                        key={skill.slug}
-                        skill={skill}
-                        allocation={allocations[skill.slug] ?? createDefaultAllocation()}
-                        arcanaBonus={arcanaBonuses[skill.slug] ?? 0}
-                        compact={compactMode}
-                        onChangeAllocation={handleAllocationChange}
-                        onRemove={togglePassive}
-                      />
-                    ))}
-                  </div>
-                )}
-              </section>
+                  {selectedPassiveSkills.length === 0 ? (
+                    <div className="retro-window p-6 text-center text-xs text-[var(--retro-text-muted)]">
+                      Bấm &ldquo;Chọn&rdquo; để thêm kỹ năng Passive.
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-1">
+                      {selectedPassiveSkills.map((skill) => (
+                        <SkillBuildCard
+                          key={skill.slug}
+                          skill={skill}
+                          descriptionText={getDescription(skill)}
+                          allocation={allocations[skill.slug] ?? createDefaultAllocation()}
+                          arcanaBonus={arcanaBonuses[skill.slug] ?? 0}
+                          compact={compactMode}
+                          onChangeAllocation={handleAllocationChange}
+                          onRemove={togglePassive}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </section>
+              </div>
 
               {/* Retro OS Modal Skill Picker */}
               <SkillPicker
@@ -420,6 +455,8 @@ export function App() {
                 passiveSkills={classData.skills.passive}
                 selectedActiveSlugs={activeSlugs}
                 selectedPassiveSlugs={passiveSlugs}
+                lang={lang}
+                viDescriptions={viDescriptions}
                 onToggleActive={toggleActive}
                 onTogglePassive={togglePassive}
                 onClose={() => setPickerOpen(false)}
@@ -429,11 +466,11 @@ export function App() {
         )}
       </main>
 
-      {/* Band 4: Retro Footer */}
-      <footer className="retro-grid-bg mt-8 border-t-2 border-[#16132B] py-4 text-center text-xs text-[#F4E7CC]/80">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+      {/* Retro Footer */}
+      <footer className="retro-grid-bg mt-6 border-t-2 border-[var(--retro-ink)] py-3 text-xs text-[#F4E7CC]/80">
+        <div className="mx-auto flex max-w-[1640px] flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
           <span className="font-pixel text-[10px] text-[#E87A35]">AION 2 ACANABUILD</span>
-          <span>Dữ liệu kỹ năng &amp; thẻ Arcana AION 2</span>
+          <span className="font-pixel text-[9px] text-[#38C6B8]">CHALICE · PARCHMENT · COMPASS · BELL · MIRROR · SCALES</span>
         </div>
       </footer>
     </div>
