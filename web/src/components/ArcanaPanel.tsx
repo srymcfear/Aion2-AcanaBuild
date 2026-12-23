@@ -51,15 +51,21 @@ export function ArcanaPanel({
         </span>
       </div>
 
-      {/* 3x2 Centerpiece Grid: Row 1 (Chalice - Parchment - Compass), Row 2 (Bell - Mirror - Scales) */}
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3">
         {ARCANA_SLOTS.map((slot) => {
           const uniqueCards = (arcanaData.cards_by_slot[slot] ?? []).filter(
             (c) => c.grade === "Unique",
           );
-          const equipped = loadout[slot];
+          const equipped = loadout[slot] ?? {
+            slot,
+            cardId: null,
+            options: createEmptyArcanaOptions(),
+          };
+          const options = equipped.options?.length
+            ? equipped.options
+            : createEmptyArcanaOptions();
           const selectedCard: ArcanaCard | undefined = uniqueCards.find(
-            (c) => c.id === equipped?.cardId,
+            (c) => c.id === equipped.cardId,
           );
           const { skills: allowedSkills } = getAllowedSkillsForArcanaSlot(
             arcanaData,
@@ -72,7 +78,7 @@ export function ArcanaPanel({
             ? assetUrl(selectedCard.image.local_path)
             : null;
 
-          const totalCardPoints = (equipped?.options ?? []).reduce(
+          const totalCardPoints = options.reduce(
             (sum, o) => sum + (o.skillSlug ? sanitizePoints(o.points, 4) : 0),
             0,
           );
@@ -81,7 +87,7 @@ export function ArcanaPanel({
             optIndex: number,
             patch: { skillSlug?: string | null; points?: number },
           ) => {
-            const nextOptions = equipped.options.map((opt, idx) =>
+            const nextOptions = options.map((opt, idx) =>
               idx === optIndex ? { ...opt, ...patch } : opt,
             );
             onChangeSlot(slot, {
@@ -98,7 +104,6 @@ export function ArcanaPanel({
               key={slot}
               className="arcana-card retro-window flex flex-col overflow-hidden"
             >
-              {/* Retro OS Title Bar */}
               <div className="flex items-center justify-between border-b-2 border-[var(--retro-ink)] bg-[#4D3D8A] px-2.5 py-1 text-[#FAF3E0]">
                 <span className="font-pixel truncate text-[10px] tracking-wider">
                   {slotLabel}
@@ -137,7 +142,6 @@ export function ArcanaPanel({
                 </div>
               </div>
 
-              {/* Full-Bleed Artwork + Light Semi-Transparent Bottom Overlay */}
               <div className="group relative flex h-[350px] flex-col justify-end overflow-hidden bg-[#131129]">
                 {imgPath ? (
                   <img
@@ -155,27 +159,23 @@ export function ArcanaPanel({
                   </div>
                 )}
 
-                {/* Translucent Bottom Scrim: shows artwork underneath while keeping 4 skills crisp */}
                 <div className="relative z-10 flex flex-col px-2.5 pt-8 pb-2.5">
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[195px]">
                     <div className="arcana-bottom-blur absolute inset-0" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#100d24]/82 via-[#131129]/58 via-68% to-transparent" />
                   </div>
 
-                  {/* Unique Card Picker */}
                   <div className="relative z-10 mb-1.5">
                     <select
                       aria-label={`Chọn thẻ ${slotLabel}`}
                       name={`arcana-card-${slot}`}
-                      value={equipped?.cardId ?? ""}
+                      value={equipped.cardId ?? ""}
                       onChange={(e) => {
                         const nextCardId = e.target.value || null;
                         onChangeSlot(slot, {
                           slot,
                           cardId: nextCardId,
-                          options: nextCardId
-                            ? equipped?.options ?? createEmptyArcanaOptions()
-                            : createEmptyArcanaOptions(),
+                          options: nextCardId ? options : createEmptyArcanaOptions(),
                         });
                       }}
                       className={`arcana-select font-retro w-full truncate border-b-2 border-[#E87A35]/80 bg-transparent pb-0.5 text-xs font-bold tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] focus:border-[#38C6B8] focus:outline-none ${
@@ -196,9 +196,8 @@ export function ArcanaPanel({
                     )}
                   </div>
 
-                  {/* 4 Semi-Transparent Skill Option Rows */}
                   <div className="relative z-10 space-y-1">
-                    {(equipped?.options ?? createEmptyArcanaOptions()).map((opt, idx) => {
+                    {options.map((opt, idx) => {
                       const hasSkill = Boolean(opt.skillSlug);
                       return (
                         <div

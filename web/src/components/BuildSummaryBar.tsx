@@ -1,5 +1,5 @@
 import { Check, Copy, Eye, EyeOff, RotateCcw } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ACTIVE_MAX_SLOTS,
   calculateSkillLevel,
@@ -34,12 +34,27 @@ export function BuildSummaryBar({
   onCopyLink,
 }: BuildSummaryBarProps) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const validation = validateBuildSelection(activeSkills.length, passiveSkills.length);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopy = () => {
     onCopyLink();
     setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 1800);
   };
 
   return (
@@ -48,7 +63,6 @@ export function BuildSummaryBar({
       className="border-b-2 border-[var(--retro-ink)] bg-[#E87A35] text-[#16132B]"
     >
       <div className="flex w-full flex-col gap-3 px-3 py-2.5 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Left: Class & Count */}
         <div className="flex items-center gap-2.5">
           <h2 className="font-retro text-lg font-bold uppercase tracking-wide text-[#16132B]">
             {className}
@@ -64,7 +78,6 @@ export function BuildSummaryBar({
           </span>
         </div>
 
-        {/* Center: Compact Skill Icon Strip */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="font-pixel text-[9px] text-[#16132B]">ACT</span>
@@ -117,7 +130,6 @@ export function BuildSummaryBar({
           </div>
         </div>
 
-        {/* Right: Actions */}
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -132,12 +144,12 @@ export function BuildSummaryBar({
             {compactMode ? (
               <>
                 <Eye className="h-3.5 w-3.5" />
-                Chỉ tên
+                Mở rộng
               </>
             ) : (
               <>
                 <EyeOff className="h-3.5 w-3.5" />
-                Chi tiết
+                Thu gọn
               </>
             )}
           </button>
@@ -150,7 +162,7 @@ export function BuildSummaryBar({
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5" />
-                Đã chép
+                Đã sao chép
               </>
             ) : (
               <>

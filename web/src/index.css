@@ -60,7 +60,6 @@
   }
 }
 
-/* Chunky 90s Retro OS Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 14px;
   height: 14px;
@@ -99,7 +98,6 @@
   font-family: "Chakra Petch", "JetBrains Mono", sans-serif;
 }
 
-/* 90s Indigo Pixel Grid Background */
 .retro-grid-bg {
   background-color: #131129;
   background-image:
@@ -108,7 +106,6 @@
   background-size: 24px 24px;
 }
 
-/* Main workspace subtle retro dot grid in dark mode */
 [data-theme="dark"] .retro-canvas {
   background-color: #15122d;
   background-image: radial-gradient(rgba(98, 90, 178, 0.22) 1px, transparent 1px);
@@ -121,7 +118,6 @@
   background-size: 20px 20px;
 }
 
-/* Classic OS Window & Hard Pixel Shadows */
 .retro-window {
   border: 2px solid var(--retro-ink);
   box-shadow: 4px 4px 0 var(--retro-ink);
@@ -145,7 +141,6 @@
   box-shadow: 0 0 0 var(--retro-ink);
 }
 
-/* Arcana Card Translucent Bottom Scrim */
 .arcana-card {
   container-type: inline-size;
 }
@@ -236,7 +231,6 @@
   }
 }
 
-/* Native Retro Dialog Modal */
 dialog.retro-dialog {
   padding: 0;
   border: none;

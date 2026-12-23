@@ -81,7 +81,6 @@ export function SkillPicker({
       }}
     >
       <div className="retro-window flex max-h-[85vh] flex-col overflow-hidden">
-        {/* Retro OS Title Bar */}
         <div className="flex items-center justify-between border-b-2 border-[var(--retro-ink)] bg-[#4D3D8A] px-3.5 py-2 text-[#FAF3E0]">
           <h2
             id="skill-picker-title"
@@ -99,7 +98,6 @@ export function SkillPicker({
           </button>
         </div>
 
-        {/* Controls Bar */}
         <div className="flex flex-col gap-3 border-b-2 border-[var(--retro-ink)] bg-[var(--retro-surface-alt)] p-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <button
@@ -138,7 +136,6 @@ export function SkillPicker({
           </div>
         </div>
 
-        {/* Skill Grid */}
         <div className="grid flex-1 grid-cols-1 gap-2.5 overflow-y-auto bg-[var(--retro-surface)] p-3.5 sm:grid-cols-2">
           {filtered.map((skill) => {
             const isSelected = selectedSlugs.includes(skill.slug);
@@ -195,12 +192,11 @@ export function SkillPicker({
 
           {filtered.length === 0 && (
             <p className="col-span-full py-8 text-center text-xs font-medium text-[var(--retro-text-muted)]">
-              Không tìm thấy kỹ năng khớp &ldquo;{query}&rdquo;.
+              Không tìm thấy kỹ năng &ldquo;{query}&rdquo;.
             </p>
           )}
         </div>
 
-        {/* Footer */}
         <div className="flex items-center justify-between border-t-2 border-[var(--retro-ink)] bg-[var(--retro-surface-alt)] px-3.5 py-2.5">
           <span className="text-xs font-medium text-[var(--retro-text-muted)]">
             Active: {ACTIVE_MIN_SLOTS}–{ACTIVE_MAX_SLOTS} · Passive: {PASSIVE_TARGET_SLOTS}

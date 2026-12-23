@@ -150,7 +150,6 @@ export function SkillBuildCard({
 
   return (
     <article className="retro-window flex flex-col overflow-hidden">
-      {/* OS Window Title Bar */}
       <div
         className={`flex items-center justify-between border-b-2 border-[var(--retro-ink)] px-2.5 py-1 text-[#FAF3E0] ${barColor}`}
       >
@@ -180,7 +179,6 @@ export function SkillBuildCard({
         </div>
       </div>
 
-      {/* Card Body */}
       <div className="flex flex-col gap-2 p-2.5">
         <div className="flex items-start gap-2.5">
           <SkillIcon
@@ -209,14 +207,16 @@ export function SkillBuildCard({
               )}
             </div>
             {descriptionText && (
-              <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[var(--retro-text-muted)]" title={descriptionText}>
+              <p
+                className="mt-1 line-clamp-2 text-[11px] leading-snug text-[var(--retro-text-muted)]"
+                title={descriptionText}
+              >
                 {descriptionText}
               </p>
             )}
           </div>
         </div>
 
-        {/* 2x2 Compact Point Boxes */}
         <div className="grid grid-cols-2 gap-1.5">
           <PointBox
             label="Base"
@@ -246,7 +246,6 @@ export function SkillBuildCard({
           />
         </div>
 
-        {/* Progress Bar */}
         <div className="h-2 w-full border border-[var(--retro-ink)] bg-[var(--retro-input)]">
           <div
             className={`h-full transition-all duration-200 ${

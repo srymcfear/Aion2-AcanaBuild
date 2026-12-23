@@ -17,6 +17,18 @@ export const PASSIVE_TARGET_SLOTS = 4;
 
 export const ARCANA_SKILL_OPTIONS_COUNT = 4;
 
+export const VALID_CLASS_SLUGS = new Set([
+  "gladiator",
+  "templar",
+  "assassin",
+  "ranger",
+  "sorcerer",
+  "spiritmaster",
+  "cleric",
+  "chanter",
+  "brawler",
+]);
+
 export const ARCANA_SLOTS: ArcanaSlot[] = [
   "chalice",
   "parchment",
@@ -65,11 +77,11 @@ export function createEmptyArcanaOptions(): ArcanaSkillOptionSlot[] {
 
 export function createDefaultArcanaLoadout(): Record<ArcanaSlot, EquippedArcanaSlot> {
   return {
-    bell: { slot: "bell", cardId: null, options: createEmptyArcanaOptions() },
     chalice: { slot: "chalice", cardId: null, options: createEmptyArcanaOptions() },
-    compass: { slot: "compass", cardId: null, options: createEmptyArcanaOptions() },
-    mirror: { slot: "mirror", cardId: null, options: createEmptyArcanaOptions() },
     parchment: { slot: "parchment", cardId: null, options: createEmptyArcanaOptions() },
+    compass: { slot: "compass", cardId: null, options: createEmptyArcanaOptions() },
+    bell: { slot: "bell", cardId: null, options: createEmptyArcanaOptions() },
+    mirror: { slot: "mirror", cardId: null, options: createEmptyArcanaOptions() },
     scales: { slot: "scales", cardId: null, options: createEmptyArcanaOptions() },
   };
 }
@@ -88,7 +100,7 @@ export function computeArcanaSkillBonuses(
   for (const slot of ARCANA_SLOTS) {
     const entry = equipped[slot];
     if (!entry || !entry.cardId) continue;
-    for (const opt of entry.options) {
+    for (const opt of entry.options ?? []) {
       if (!opt.skillSlug) continue;
       const pts = sanitizePoints(opt.points, 4);
       if (pts <= 0) continue;
@@ -174,17 +186,27 @@ export interface SerializedBuildState {
   arcanaLoadout?: Record<ArcanaSlot, EquippedArcanaSlot>;
 }
 
+function dedupeAndCap(items: string[], max: number): string[] {
+  return Array.from(new Set(items.filter(Boolean))).slice(0, max);
+}
+
 export function encodeBuildToHash(state: SerializedBuildState): string {
   const params = new URLSearchParams();
-  params.set("c", state.classSlug);
-  if (state.activeSlugs.length > 0) {
-    params.set("a", state.activeSlugs.join(","));
+  const safeClass = VALID_CLASS_SLUGS.has(state.classSlug) ? state.classSlug : "gladiator";
+  params.set("c", safeClass);
+
+  const active = dedupeAndCap(state.activeSlugs, ACTIVE_MAX_SLOTS);
+  const passive = dedupeAndCap(state.passiveSlugs, PASSIVE_TARGET_SLOTS);
+
+  if (active.length > 0) {
+    params.set("a", active.join(","));
   }
-  if (state.passiveSlugs.length > 0) {
-    params.set("p", state.passiveSlugs.join(","));
+  if (passive.length > 0) {
+    params.set("p", passive.join(","));
   }
+
   const nonDefault: string[] = [];
-  for (const slug of [...state.activeSlugs, ...state.passiveSlugs]) {
+  for (const slug of [...active, ...passive]) {
     const alloc = state.allocations[slug];
     if (!alloc) continue;
     if (
@@ -204,8 +226,8 @@ export function encodeBuildToHash(state: SerializedBuildState): string {
     for (const slot of ARCANA_SLOTS) {
       const item = state.arcanaLoadout[slot];
       if (item?.cardId) {
-        const optsStr = item.options
-          .map((o) => `${o.skillSlug ?? ""}@${o.points}`)
+        const optsStr = (item.options ?? createEmptyArcanaOptions())
+          .map((o) => `${o.skillSlug ?? ""}@${sanitizePoints(o.points, 4)}`)
           .join(",");
         arcEntries.push(`${slot}:${item.cardId}:${optsStr}`);
       }
@@ -221,10 +243,12 @@ export function encodeBuildToHash(state: SerializedBuildState): string {
 export function decodeBuildFromHash(hash: string): Partial<SerializedBuildState> | null {
   const raw = hash.startsWith("#") ? hash.slice(1) : hash;
   if (!raw) return null;
+
   const params = new URLSearchParams(raw);
-  const classSlug = params.get("c") || undefined;
-  const activeSlugs = params.get("a")?.split(",").filter(Boolean) ?? [];
-  const passiveSlugs = params.get("p")?.split(",").filter(Boolean) ?? [];
+  const rawClass = params.get("c");
+  const classSlug = rawClass && VALID_CLASS_SLUGS.has(rawClass) ? rawClass : undefined;
+  const activeSlugs = dedupeAndCap(params.get("a")?.split(",") ?? [], ACTIVE_MAX_SLOTS);
+  const passiveSlugs = dedupeAndCap(params.get("p")?.split(",") ?? [], PASSIVE_TARGET_SLOTS);
   const allocations: Record<string, SkillPointAllocation> = {};
 
   const ptsRaw = params.get("pts");
@@ -232,12 +256,13 @@ export function decodeBuildFromHash(hash: string): Partial<SerializedBuildState>
     for (const entry of ptsRaw.split(";")) {
       const [slug, values] = entry.split(":");
       if (!slug || !values) continue;
-      const [b, d, g, ar] = values.split(".").map((n) => sanitizePoints(Number(n)));
+      const parts = values.split(".");
+      if (parts.length < 3) continue;
       allocations[slug] = {
-        base: b ?? DEFAULT_BASE_LEVEL,
-        daevanion: d ?? DEFAULT_DAEVANION_BONUS,
-        gear: g ?? 0,
-        arcana: ar ?? 0,
+        base: sanitizePoints(Number(parts[0]), 40),
+        daevanion: sanitizePoints(Number(parts[1]), 10),
+        gear: sanitizePoints(Number(parts[2]), 40),
+        arcana: sanitizePoints(Number(parts[3] ?? 0), 40),
       };
     }
   }

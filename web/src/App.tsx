@@ -1,5 +1,5 @@
 import { Languages, Moon, Plus, Sun } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArcanaPanel } from "./components/ArcanaPanel";
 import { BuildSummaryBar } from "./components/BuildSummaryBar";
 import { ClassSelector } from "./components/ClassSelector";
@@ -14,6 +14,7 @@ import {
   decodeBuildFromHash,
   encodeBuildToHash,
   PASSIVE_TARGET_SLOTS,
+  VALID_CLASS_SLUGS,
 } from "./lib/skillCalc";
 import type {
   ArcanaData,
@@ -25,26 +26,66 @@ import type {
   SkillPointAllocation,
 } from "./types/skills";
 
+function readStorage(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+}
+
+function copyTextToClipboard(text: string): void {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    return;
+  }
+  fallbackCopy(text);
+}
+
+function fallbackCopy(text: string): void {
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textarea);
+  } catch {
+    // Ignore clipboard copy failures
+  }
+}
+
 export function App() {
   const [classesIndex, setClassesIndex] = useState<ClassesIndex | null>(null);
   const [arcanaData, setArcanaData] = useState<ArcanaData | null>(null);
   const [viDescriptions, setViDescriptions] = useState<Record<string, string>>({});
   const [selectedClass, setSelectedClass] = useState<string>(() => {
     const decoded = decodeBuildFromHash(window.location.hash);
-    return decoded?.classSlug ?? "gladiator";
+    return decoded?.classSlug && VALID_CLASS_SLUGS.has(decoded.classSlug)
+      ? decoded.classSlug
+      : "gladiator";
   });
   const [classData, setClassData] = useState<ClassData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    const saved = window.localStorage.getItem("acanabuild-theme");
-    return saved === "light" ? "light" : "dark";
-  });
-  const [lang, setLang] = useState<"vi" | "en">(() => {
-    const saved = window.localStorage.getItem("acanabuild-lang");
-    return saved === "en" ? "en" : "vi";
-  });
+  const [theme, setTheme] = useState<"dark" | "light">(() =>
+    readStorage("acanabuild-theme") === "light" ? "light" : "dark",
+  );
+  const [lang, setLang] = useState<"vi" | "en">(() =>
+    readStorage("acanabuild-lang") === "en" ? "en" : "vi",
+  );
 
   const [activeSlugs, setActiveSlugs] = useState<string[]>([]);
   const [passiveSlugs, setPassiveSlugs] = useState<string[]>([]);
@@ -55,19 +96,17 @@ export function App() {
   const [compactMode, setCompactMode] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerTab, setPickerTab] = useState<"active" | "passive">("active");
-  const [hydratedFromHash, setHydratedFromHash] = useState(false);
+  const hydratedFromHashRef = useRef(false);
 
-  // Sync theme attribute & storage
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("acanabuild-theme", theme);
+    writeStorage("acanabuild-theme", theme);
   }, [theme]);
 
   useEffect(() => {
-    window.localStorage.setItem("acanabuild-lang", lang);
+    writeStorage("acanabuild-lang", lang);
   }, [lang]);
 
-  // Load classes manifest, arcana data, and Vietnamese skill descriptions once
   useEffect(() => {
     Promise.all([
       fetch(assetUrl("data/classes.json")).then((res) => {
@@ -92,42 +131,53 @@ export function App() {
       });
   }, []);
 
-  // Load selected class JSON
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     setError(null);
 
-    fetch(assetUrl(`data/${selectedClass}.json`))
+    const safeClass = VALID_CLASS_SLUGS.has(selectedClass) ? selectedClass : "gladiator";
+
+    fetch(assetUrl(`data/${safeClass}.json`))
       .then((res) => {
-        if (!res.ok) throw new Error(`Không tải được dữ liệu ${selectedClass}`);
+        if (!res.ok) throw new Error(`Không tải được dữ liệu ${safeClass}`);
         return res.json() as Promise<ClassData>;
       })
       .then((data) => {
         if (cancelled) return;
         setClassData(data);
 
-        const decoded = !hydratedFromHash ? decodeBuildFromHash(window.location.hash) : null;
+        const validActiveSet = new Set(data.skills.active.map((s) => s.slug));
+        const validPassiveSet = new Set(data.skills.passive.map((s) => s.slug));
+
+        const decoded = !hydratedFromHashRef.current
+          ? decodeBuildFromHash(window.location.hash)
+          : null;
+        hydratedFromHashRef.current = true;
+
+        const restoredActive = (decoded?.activeSlugs ?? []).filter((slug) =>
+          validActiveSet.has(slug),
+        );
+        const restoredPassive = (decoded?.passiveSlugs ?? []).filter((slug) =>
+          validPassiveSet.has(slug),
+        );
+
         if (
           decoded &&
-          decoded.classSlug === selectedClass &&
-          (decoded.activeSlugs?.length || decoded.passiveSlugs?.length)
+          decoded.classSlug === safeClass &&
+          (restoredActive.length > 0 || restoredPassive.length > 0)
         ) {
-          setActiveSlugs(decoded.activeSlugs ?? []);
-          setPassiveSlugs(decoded.passiveSlugs ?? []);
+          setActiveSlugs(restoredActive);
+          setPassiveSlugs(restoredPassive);
           setAllocations(decoded.allocations ?? {});
           if (decoded.arcanaLoadout) {
             setArcanaLoadout(decoded.arcanaLoadout);
           }
-          setHydratedFromHash(true);
         } else {
-          const defaultActive = data.skills.active.slice(0, 4).map((s) => s.slug);
-          const defaultPassive = data.skills.passive.slice(0, 4).map((s) => s.slug);
-          setActiveSlugs(defaultActive);
-          setPassiveSlugs(defaultPassive);
+          setActiveSlugs(data.skills.active.slice(0, 4).map((s) => s.slug));
+          setPassiveSlugs(data.skills.passive.slice(0, 4).map((s) => s.slug));
           setAllocations({});
           setArcanaLoadout(createDefaultArcanaLoadout());
-          setHydratedFromHash(true);
         }
         setLoading(false);
       })
@@ -140,9 +190,8 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [selectedClass, hydratedFromHash]);
+  }, [selectedClass]);
 
-  // Sync build state to URL hash
   useEffect(() => {
     if (!classData) return;
     const hash = encodeBuildToHash({
@@ -233,7 +282,7 @@ export function App() {
   };
 
   const handleCopyLink = () => {
-    navigator.clipboard?.writeText(window.location.href).catch(() => {});
+    copyTextToClipboard(window.location.href);
   };
 
   const openPicker = (tab: "active" | "passive") => {
@@ -250,7 +299,6 @@ export function App() {
 
   return (
     <div className="retro-canvas flex min-h-screen flex-col text-[var(--retro-text)]">
-      {/* Top Orange Build Summary Bar */}
       {classData && (
         <BuildSummaryBar
           className={classData.class_name}
@@ -265,7 +313,6 @@ export function App() {
         />
       )}
 
-      {/* Main Workspace: Class (Far Left) | Active (Left) | Arcana 3x2 (Center) | Passive (Right) */}
       <main className="w-full flex-1 px-3 py-4 pb-20 sm:px-4">
         {error && (
           <div className="retro-window mb-4 bg-[#E87A35] p-3 text-sm font-bold text-[#16132B]">
@@ -284,16 +331,16 @@ export function App() {
           classData && (
             <>
               <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[152px_minmax(260px,1fr)_minmax(600px,2fr)_minmax(260px,1fr)]">
-                {/* Far Left: Vertical Class Selector */}
-                {classesIndex && (
+                {classesIndex ? (
                   <ClassSelector
                     classes={classesIndex.classes}
                     selectedClass={selectedClass}
                     onSelectClass={(slug) => setSelectedClass(slug)}
                   />
+                ) : (
+                  <div className="retro-window h-80 animate-pulse" />
                 )}
 
-                {/* Left Column: Active Skills (up to 6) */}
                 <section aria-labelledby="active-skills-heading" className="min-w-0">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -340,7 +387,6 @@ export function App() {
                   )}
                 </section>
 
-                {/* Center Column: 6 Unique Arcana Cards (3x2) */}
                 <div className="min-w-0">
                   {arcanaData && (
                     <ArcanaPanel
@@ -353,7 +399,6 @@ export function App() {
                   )}
                 </div>
 
-                {/* Right Column: Passive Skills (4) */}
                 <section aria-labelledby="passive-skills-heading" className="min-w-0">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -401,7 +446,6 @@ export function App() {
                 </section>
               </div>
 
-              {/* Retro OS Modal Skill Picker */}
               <SkillPicker
                 open={pickerOpen}
                 initialTab={pickerTab}
@@ -421,7 +465,6 @@ export function App() {
         )}
       </main>
 
-      {/* Fixed Bottom-Right Floating Retro Popup (VI/EN + Dark/Light) */}
       <div
         role="region"
         aria-label="Cài đặt hiển thị nhanh"

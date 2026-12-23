@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ARCANA_SLOTS,
   calculateSkillLevel,
   computeArcanaSkillBonuses,
   createDefaultAllocation,
@@ -59,7 +60,18 @@ describe("calculateSkillLevel", () => {
   });
 });
 
-describe("computeArcanaSkillBonuses", () => {
+describe("ARCANA_SLOTS & computeArcanaSkillBonuses", () => {
+  it("keeps exact display order Chalice -> Parchment -> Compass -> Bell -> Mirror -> Scales", () => {
+    expect(ARCANA_SLOTS).toEqual([
+      "chalice",
+      "parchment",
+      "compass",
+      "bell",
+      "mirror",
+      "scales",
+    ]);
+  });
+
   it("sums skill bonuses across 4 skill slots per card across 6 Arcana slots", () => {
     const loadout = createDefaultArcanaLoadout();
     loadout.bell.cardId = "bell-bell-of-indomitability-unique";
@@ -88,7 +100,7 @@ describe("validateBuildSelection", () => {
   });
 });
 
-describe("URL hash serialization", () => {
+describe("URL hash serialization & security validation", () => {
   it("roundtrips build state including 4-option arcana loadout cleanly", () => {
     const loadout = createDefaultArcanaLoadout();
     loadout.bell.cardId = "bell-bell-of-indomitability-unique";
@@ -115,5 +127,20 @@ describe("URL hash serialization", () => {
       arcana: 0,
     });
     expect(decoded?.arcanaLoadout?.bell).toEqual(loadout.bell);
+  });
+
+  it("rejects invalid class slugs and caps duplicate/overflowing skill slugs", () => {
+    const decoded = decodeBuildFromHash(
+      "#c=../../etc/passwd&a=s1,s1,s2,s3,s4,s5,s6,s7,s8&p=p1,p2,p2,p3,p4,p5&pts=bad-entry;s1:999.-5.abc&arc=invalid:foo:bar@99",
+    );
+    expect(decoded?.classSlug).toBeUndefined();
+    expect(decoded?.activeSlugs).toEqual(["s1", "s2", "s3", "s4", "s5", "s6"]);
+    expect(decoded?.passiveSlugs).toEqual(["p1", "p2", "p3", "p4"]);
+    expect(decoded?.allocations?.s1).toEqual({
+      base: 40,
+      daevanion: 0,
+      gear: 0,
+      arcana: 0,
+    });
   });
 });
