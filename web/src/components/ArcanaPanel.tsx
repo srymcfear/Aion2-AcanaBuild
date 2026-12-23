@@ -142,7 +142,7 @@ export function ArcanaPanel({
                 </div>
               </div>
 
-              <div className="arcana-card-body group relative flex h-[350px] flex-col justify-end overflow-hidden bg-[#131129] xl:h-[clamp(225px,calc((100dvh-195px)/2),350px)]">
+              <div className="arcana-card-body group relative flex h-[350px] flex-col justify-end overflow-hidden bg-[#131129] xl:h-[clamp(205px,calc((100dvh-230px)/2),345px)]">
                 {imgPath ? (
                   <img
                     src={imgPath}

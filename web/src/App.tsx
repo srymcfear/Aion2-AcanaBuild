@@ -568,7 +568,7 @@ export function App() {
                 </section>
 
                 <div
-                  className={`min-w-0 xl:sticky xl:top-[76px] xl:max-h-[calc(100dvh-92px)] xl:overflow-y-auto xl:pr-1 ${
+                  className={`min-w-0 xl:sticky xl:top-[76px] xl:max-h-[calc(100dvh-86px)] xl:overflow-y-auto xl:pr-1 xl:pb-2 ${
                     mobileTab === "arcana" ? "block" : "hidden xl:block"
                   }`}
                 >
