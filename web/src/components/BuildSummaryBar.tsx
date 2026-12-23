@@ -1,5 +1,6 @@
 import { Check, Copy, Download, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { assetUrl } from "../lib/assetUrl";
 import {
   ACTIVE_MAX_SLOTS,
   calculateSkillLevel,
@@ -66,6 +67,11 @@ export function BuildSummaryBar({
     >
       <div className="flex w-full flex-col gap-3 px-3 py-2.5 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-2.5">
+          <img
+            src={assetUrl("logo.jpg")}
+            alt="AION 2 Logo"
+            className="h-9 w-9 shrink-0 border-2 border-[#16132B] bg-[#080d18] object-cover shadow-[2px_2px_0_#16132B]"
+          />
           <h2 className="font-retro text-lg font-bold uppercase tracking-wide text-[#16132B]">
             {className}
           </h2>
