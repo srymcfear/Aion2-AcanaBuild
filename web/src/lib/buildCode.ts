@@ -13,6 +13,8 @@ import {
   createEmptyArcanaOptions,
   DEFAULT_BASE_LEVEL,
   DEFAULT_DAEVANION_BONUS,
+  MAX_BASE_LEVEL,
+  MAX_DAEVANION_BONUS,
   PASSIVE_TARGET_SLOTS,
   sanitizePoints,
 } from "./skillCalc";
@@ -137,9 +139,9 @@ export function encodeBuildCode(
   for (const slug of [...payload.activeSlugs, ...payload.passiveSlugs]) {
     const alloc = payload.allocations[slug];
     if (!alloc) continue;
-    const base = sanitizePoints(alloc.base, 40);
-    const daev = sanitizePoints(alloc.daevanion, 10);
-    const gear = sanitizePoints(alloc.gear, 40);
+    const base = sanitizePoints(alloc.base, MAX_BASE_LEVEL);
+    const daev = sanitizePoints(alloc.daevanion, MAX_DAEVANION_BONUS);
+    const gear = sanitizePoints(alloc.gear, 63);
     if (base === DEFAULT_BASE_LEVEL && daev === DEFAULT_DAEVANION_BONUS && gear === 0) {
       continue;
     }
@@ -246,9 +248,9 @@ export function decodeRawBuildCode(input: string): DecodedRawBuildCode | null {
     const packed16 = (hi << 8) | lo;
     customPoints.push({
       unifiedSkillIndex: idx,
-      base: sanitizePoints((packed16 >> 10) & 0x3f, 40),
-      daevanion: sanitizePoints((packed16 >> 6) & 0x0f, 10),
-      gear: sanitizePoints(packed16 & 0x3f, 40),
+      base: sanitizePoints((packed16 >> 10) & 0x3f, MAX_BASE_LEVEL),
+      daevanion: sanitizePoints((packed16 >> 6) & 0x0f, MAX_DAEVANION_BONUS),
+      gear: sanitizePoints(packed16 & 0x3f, 63),
     });
   }
 

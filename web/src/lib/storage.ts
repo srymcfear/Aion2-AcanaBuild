@@ -9,6 +9,8 @@ import {
   ARCANA_SLOTS,
   createDefaultArcanaLoadout,
   createEmptyArcanaOptions,
+  MAX_BASE_LEVEL,
+  MAX_DAEVANION_BONUS,
   PASSIVE_TARGET_SLOTS,
   sanitizePoints,
   VALID_CLASS_SLUGS,
@@ -133,10 +135,10 @@ function sanitizeStoredAllocations(raw: unknown): Record<string, SkillPointAlloc
     if (!val || typeof val !== "object") continue;
     const v = val as Record<string, unknown>;
     result[slug] = {
-      base: sanitizePoints(Number(v.base), 40),
-      daevanion: sanitizePoints(Number(v.daevanion), 10),
-      gear: sanitizePoints(Number(v.gear), 40),
-      arcana: sanitizePoints(Number(v.arcana ?? 0), 40),
+      base: sanitizePoints(Number(v.base), MAX_BASE_LEVEL),
+      daevanion: sanitizePoints(Number(v.daevanion), MAX_DAEVANION_BONUS),
+      gear: sanitizePoints(Number(v.gear), 99),
+      arcana: sanitizePoints(Number(v.arcana ?? 0), 99),
     };
   }
   return result;

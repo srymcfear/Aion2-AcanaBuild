@@ -103,7 +103,7 @@ describe("TFT-style Hex build code", () => {
         passiveSlugs: ["pas-0", "pas-1", "pas-2", "pas-3"],
         allocations: {
           "act-0": { base: 10, daevanion: 4, gear: 8, arcana: 0 },
-          "pas-1": { base: 12, daevanion: 3, gear: 5, arcana: 0 },
+          "pas-1": { base: 8, daevanion: 3, gear: 5, arcana: 0 },
         },
         arcanaLoadout: loadout,
       },
@@ -122,7 +122,7 @@ describe("TFT-style Hex build code", () => {
     expect(restored.activeSlugs).toEqual(["act-0", "act-1", "act-2", "act-3", "act-4", "act-5"]);
     expect(restored.passiveSlugs).toEqual(["pas-0", "pas-1", "pas-2", "pas-3"]);
     expect(restored.allocations["act-0"]).toEqual({ base: 10, daevanion: 4, gear: 8, arcana: 0 });
-    expect(restored.allocations["pas-1"]).toEqual({ base: 12, daevanion: 3, gear: 5, arcana: 0 });
+    expect(restored.allocations["pas-1"]).toEqual({ base: 8, daevanion: 3, gear: 5, arcana: 0 });
     expect(restored.arcanaLoadout.chalice.cardId).toBe("chalice-vigor-unique");
     expect(restored.arcanaLoadout.chalice.options[0]).toEqual({ skillSlug: "act-2", points: 4 });
     expect(restored.arcanaLoadout.chalice.options[1]).toEqual({ skillSlug: "pas-1", points: 3 });

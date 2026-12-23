@@ -137,7 +137,7 @@ describe("URL hash serialization & security validation", () => {
     expect(decoded?.activeSlugs).toEqual(["s1", "s2", "s3", "s4", "s5", "s6"]);
     expect(decoded?.passiveSlugs).toEqual(["p1", "p2", "p3", "p4"]);
     expect(decoded?.allocations?.s1).toEqual({
-      base: 40,
+      base: 10,
       daevanion: 0,
       gear: 0,
       arcana: 0,

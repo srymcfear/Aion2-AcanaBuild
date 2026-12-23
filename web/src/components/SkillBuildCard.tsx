@@ -1,5 +1,11 @@
 import { Minus, Plus, X } from "lucide-react";
-import { calculateSkillLevel, DEFAULT_MAX_LEVEL, sanitizePoints } from "../lib/skillCalc";
+import {
+  calculateSkillLevel,
+  DEFAULT_MAX_LEVEL,
+  MAX_BASE_LEVEL,
+  MAX_DAEVANION_BONUS,
+  sanitizePoints,
+} from "../lib/skillCalc";
 import type { Skill, SkillPointAllocation } from "../types/skills";
 import { SkillIcon } from "./SkillIcon";
 
@@ -52,9 +58,10 @@ function PointBox({
         {!readOnly && onChange && (
           <button
             type="button"
+            disabled={value <= 0}
             aria-label={`Giảm ${label}`}
             onClick={() => onChange(sanitizePoints(value - 1, max))}
-            className="border-r border-[var(--retro-ink)] px-1 py-0.5 text-[var(--retro-text)] hover:bg-[#E87A35] hover:text-[#16132B]"
+            className="border-r border-[var(--retro-ink)] px-1 py-0.5 text-[var(--retro-text)] hover:bg-[#E87A35] hover:text-[#16132B] disabled:opacity-30"
           >
             <Minus className="h-2.5 w-2.5" />
           </button>
@@ -72,9 +79,10 @@ function PointBox({
         {!readOnly && onChange && (
           <button
             type="button"
+            disabled={value >= max}
             aria-label={`Tăng ${label}`}
             onClick={() => onChange(sanitizePoints(value + 1, max))}
-            className="border-l border-[var(--retro-ink)] px-1 py-0.5 text-[var(--retro-text)] hover:bg-[#38C6B8] hover:text-[#16132B]"
+            className="border-l border-[var(--retro-ink)] px-1 py-0.5 text-[var(--retro-text)] hover:bg-[#38C6B8] hover:text-[#16132B] disabled:opacity-30"
           >
             <Plus className="h-2.5 w-2.5" />
           </button>
@@ -221,21 +229,21 @@ export function SkillBuildCard({
           <PointBox
             label="Base"
             value={allocation.base}
-            max={40}
+            max={MAX_BASE_LEVEL}
             onChange={(v) => updateField("base", v)}
           />
           <PointBox
             label="Daevanion"
             value={allocation.daevanion}
             highlight="orange"
-            max={10}
+            max={MAX_DAEVANION_BONUS}
             onChange={(v) => updateField("daevanion", v)}
           />
           <PointBox
             label="Gear (+)"
             value={allocation.gear}
             highlight="teal"
-            max={40}
+            max={99}
             onChange={(v) => updateField("gear", v)}
           />
           <PointBox

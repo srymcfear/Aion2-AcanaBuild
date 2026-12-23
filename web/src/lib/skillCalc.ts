@@ -8,7 +8,9 @@ import type {
 } from "../types/skills";
 
 export const DEFAULT_BASE_LEVEL = 10;
+export const MAX_BASE_LEVEL = 10;
 export const DEFAULT_DAEVANION_BONUS = 4;
+export const MAX_DAEVANION_BONUS = 4;
 export const DEFAULT_MAX_LEVEL = 40;
 
 export const ACTIVE_MIN_SLOTS = 4;
@@ -131,10 +133,13 @@ export function calculateSkillLevel(
   allocation: Partial<SkillPointAllocation>,
   maxLevel = DEFAULT_MAX_LEVEL,
 ): LevelCalculationResult {
-  const base = sanitizePoints(allocation.base ?? DEFAULT_BASE_LEVEL);
-  const daevanion = sanitizePoints(allocation.daevanion ?? DEFAULT_DAEVANION_BONUS);
-  const gear = sanitizePoints(allocation.gear ?? 0);
-  const arcana = sanitizePoints(allocation.arcana ?? 0);
+  const base = sanitizePoints(allocation.base ?? DEFAULT_BASE_LEVEL, MAX_BASE_LEVEL);
+  const daevanion = sanitizePoints(
+    allocation.daevanion ?? DEFAULT_DAEVANION_BONUS,
+    MAX_DAEVANION_BONUS,
+  );
+  const gear = sanitizePoints(allocation.gear ?? 0, 99);
+  const arcana = sanitizePoints(allocation.arcana ?? 0, 99);
   const safeMax = Math.max(1, maxLevel || DEFAULT_MAX_LEVEL);
 
   const rawTotal = base + daevanion + gear + arcana;
@@ -259,10 +264,10 @@ export function decodeBuildFromHash(hash: string): Partial<SerializedBuildState>
       const parts = values.split(".");
       if (parts.length < 3) continue;
       allocations[slug] = {
-        base: sanitizePoints(Number(parts[0]), 40),
-        daevanion: sanitizePoints(Number(parts[1]), 10),
-        gear: sanitizePoints(Number(parts[2]), 40),
-        arcana: sanitizePoints(Number(parts[3] ?? 0), 40),
+        base: sanitizePoints(Number(parts[0]), MAX_BASE_LEVEL),
+        daevanion: sanitizePoints(Number(parts[1]), MAX_DAEVANION_BONUS),
+        gear: sanitizePoints(Number(parts[2]), 99),
+        arcana: sanitizePoints(Number(parts[3] ?? 0), 99),
       };
     }
   }
