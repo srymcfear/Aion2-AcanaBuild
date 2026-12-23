@@ -16,6 +16,19 @@ import {
   PASSIVE_TARGET_SLOTS,
   VALID_CLASS_SLUGS,
 } from "./lib/skillCalc";
+import {
+  clearClassBuild,
+  loadClassBuild,
+  loadCompactMode,
+  loadLang,
+  loadLastClass,
+  loadTheme,
+  saveClassBuild,
+  saveCompactMode,
+  saveLang,
+  saveLastClass,
+  saveTheme,
+} from "./lib/storage";
 import type {
   ArcanaData,
   ArcanaSlot,
@@ -25,22 +38,6 @@ import type {
   Skill,
   SkillPointAllocation,
 } from "./types/skills";
-
-function readStorage(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function writeStorage(key: string, value: string): void {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    // Ignore storage errors in restricted browsing modes
-  }
-}
 
 function copyTextToClipboard(text: string): void {
   if (navigator.clipboard?.writeText) {
@@ -72,40 +69,44 @@ export function App() {
   const [viDescriptions, setViDescriptions] = useState<Record<string, string>>({});
   const [selectedClass, setSelectedClass] = useState<string>(() => {
     const decoded = decodeBuildFromHash(window.location.hash);
-    return decoded?.classSlug && VALID_CLASS_SLUGS.has(decoded.classSlug)
-      ? decoded.classSlug
-      : "gladiator";
+    if (decoded?.classSlug && VALID_CLASS_SLUGS.has(decoded.classSlug)) {
+      return decoded.classSlug;
+    }
+    return loadLastClass() ?? "gladiator";
   });
   const [classData, setClassData] = useState<ClassData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [theme, setTheme] = useState<"dark" | "light">(() =>
-    readStorage("acanabuild-theme") === "light" ? "light" : "dark",
-  );
-  const [lang, setLang] = useState<"vi" | "en">(() =>
-    readStorage("acanabuild-lang") === "en" ? "en" : "vi",
-  );
+  const [theme, setTheme] = useState<"dark" | "light">(() => loadTheme());
+  const [lang, setLang] = useState<"vi" | "en">(() => loadLang());
+  const [compactMode, setCompactMode] = useState<boolean>(() => loadCompactMode());
 
   const [activeSlugs, setActiveSlugs] = useState<string[]>([]);
   const [passiveSlugs, setPassiveSlugs] = useState<string[]>([]);
   const [allocations, setAllocations] = useState<Record<string, SkillPointAllocation>>({});
   const [arcanaLoadout, setArcanaLoadout] = useState<Record<ArcanaSlot, EquippedArcanaSlot>>(
-    () => decodeBuildFromHash(window.location.hash)?.arcanaLoadout ?? createDefaultArcanaLoadout(),
+    () => createDefaultArcanaLoadout(),
   );
-  const [compactMode, setCompactMode] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerTab, setPickerTab] = useState<"active" | "passive">("active");
+
   const hydratedFromHashRef = useRef(false);
+  const readyClassRef = useRef<string | null>(null);
+  const shouldPersistRef = useRef(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    writeStorage("acanabuild-theme", theme);
+    saveTheme(theme);
   }, [theme]);
 
   useEffect(() => {
-    writeStorage("acanabuild-lang", lang);
+    saveLang(lang);
   }, [lang]);
+
+  useEffect(() => {
+    saveCompactMode(compactMode);
+  }, [compactMode]);
 
   useEffect(() => {
     Promise.all([
@@ -133,10 +134,13 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
+    readyClassRef.current = null;
+    shouldPersistRef.current = false;
     setLoading(true);
     setError(null);
 
     const safeClass = VALID_CLASS_SLUGS.has(selectedClass) ? selectedClass : "gladiator";
+    saveLastClass(safeClass);
 
     fetch(assetUrl(`data/${safeClass}.json`))
       .then((res) => {
@@ -170,15 +174,25 @@ export function App() {
           setActiveSlugs(restoredActive);
           setPassiveSlugs(restoredPassive);
           setAllocations(decoded.allocations ?? {});
-          if (decoded.arcanaLoadout) {
-            setArcanaLoadout(decoded.arcanaLoadout);
-          }
+          setArcanaLoadout(decoded.arcanaLoadout ?? createDefaultArcanaLoadout());
+          shouldPersistRef.current = false;
         } else {
-          setActiveSlugs(data.skills.active.slice(0, 4).map((s) => s.slug));
-          setPassiveSlugs(data.skills.passive.slice(0, 4).map((s) => s.slug));
-          setAllocations({});
-          setArcanaLoadout(createDefaultArcanaLoadout());
+          const stored = loadClassBuild(safeClass, validActiveSet, validPassiveSet);
+          if (stored) {
+            setActiveSlugs(stored.activeSlugs);
+            setPassiveSlugs(stored.passiveSlugs);
+            setAllocations(stored.allocations);
+            setArcanaLoadout(stored.arcanaLoadout);
+          } else {
+            setActiveSlugs(data.skills.active.slice(0, 4).map((s) => s.slug));
+            setPassiveSlugs(data.skills.passive.slice(0, 4).map((s) => s.slug));
+            setAllocations({});
+            setArcanaLoadout(createDefaultArcanaLoadout());
+          }
+          shouldPersistRef.current = true;
         }
+
+        readyClassRef.current = safeClass;
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -193,7 +207,8 @@ export function App() {
   }, [selectedClass]);
 
   useEffect(() => {
-    if (!classData) return;
+    if (!classData || readyClassRef.current !== selectedClass) return;
+
     const hash = encodeBuildToHash({
       classSlug: selectedClass,
       activeSlugs,
@@ -202,6 +217,15 @@ export function App() {
       arcanaLoadout,
     });
     window.history.replaceState(null, "", hash);
+
+    if (shouldPersistRef.current) {
+      saveClassBuild(selectedClass, {
+        activeSlugs,
+        passiveSlugs,
+        allocations,
+        arcanaLoadout,
+      });
+    }
   }, [selectedClass, activeSlugs, passiveSlugs, allocations, arcanaLoadout, classData]);
 
   const activeSkillsMap = useMemo(() => {
@@ -243,6 +267,7 @@ export function App() {
   );
 
   const toggleActive = (slug: string) => {
+    shouldPersistRef.current = true;
     setActiveSlugs((prev) => {
       if (prev.includes(slug)) return prev.filter((s) => s !== slug);
       if (prev.length >= ACTIVE_MAX_SLOTS) return prev;
@@ -251,6 +276,7 @@ export function App() {
   };
 
   const togglePassive = (slug: string) => {
+    shouldPersistRef.current = true;
     setPassiveSlugs((prev) => {
       if (prev.includes(slug)) return prev.filter((s) => s !== slug);
       if (prev.length >= PASSIVE_TARGET_SLOTS) return prev;
@@ -259,6 +285,7 @@ export function App() {
   };
 
   const handleAllocationChange = (slug: string, next: SkillPointAllocation) => {
+    shouldPersistRef.current = true;
     setAllocations((prev) => ({
       ...prev,
       [slug]: next,
@@ -266,6 +293,7 @@ export function App() {
   };
 
   const handleArcanaSlotChange = (slot: ArcanaSlot, next: EquippedArcanaSlot) => {
+    shouldPersistRef.current = true;
     setArcanaLoadout((prev) => ({
       ...prev,
       [slot]: next,
@@ -273,6 +301,8 @@ export function App() {
   };
 
   const handleReset = () => {
+    shouldPersistRef.current = false;
+    clearClassBuild(selectedClass);
     setAllocations({});
     setArcanaLoadout(createDefaultArcanaLoadout());
     if (classData) {
