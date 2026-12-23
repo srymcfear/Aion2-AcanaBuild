@@ -250,62 +250,7 @@ export function App() {
 
   return (
     <div className="retro-canvas flex min-h-screen flex-col text-[var(--retro-text)]">
-      {/* Header: Retro Indigo Grid + Class Selector + Theme & VI/EN Toggles */}
-      <header className="retro-grid-bg text-[#FAF3E0]">
-        <div className="mx-auto max-w-[1640px] px-4 py-4 sm:px-6">
-          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-baseline gap-2.5">
-              <h1 className="font-pixel text-2xl leading-none tracking-tight text-[#E87A35] sm:text-3xl">
-                AION 2
-              </h1>
-              <span className="font-pixel text-2xl leading-none tracking-tight text-[#38C6B8] sm:text-3xl">
-                ACANABUILD
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
-                className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#221D4A] px-3 py-1.5 text-xs font-bold text-[#FAF3E0] hover:bg-[#312A66]"
-                title="Đổi ngôn ngữ mô tả kỹ năng (VI / EN)"
-              >
-                <Languages className="h-3.5 w-3.5 text-[#38C6B8]" />
-                <span className="font-pixel text-[10px]">{lang.toUpperCase()}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
-                className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#221D4A] px-3 py-1.5 text-xs font-bold text-[#FAF3E0] hover:bg-[#312A66]"
-                title="Chuyển nền Sáng / Tối"
-              >
-                {theme === "dark" ? (
-                  <>
-                    <Moon className="h-3.5 w-3.5 text-[#E87A35]" />
-                    <span>Tối</span>
-                  </>
-                ) : (
-                  <>
-                    <Sun className="h-3.5 w-3.5 text-[#E87A35]" />
-                    <span>Sáng</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {classesIndex && (
-            <ClassSelector
-              classes={classesIndex.classes}
-              selectedClass={selectedClass}
-              onSelectClass={(slug) => setSelectedClass(slug)}
-            />
-          )}
-        </div>
-      </header>
-
-      {/* Orange Build Summary Bar */}
+      {/* Top Orange Build Summary Bar */}
       {classData && (
         <BuildSummaryBar
           className={classData.class_name}
@@ -320,8 +265,8 @@ export function App() {
         />
       )}
 
-      {/* Main 3-Column Workspace: Active (Left) — Arcana 3x2 (Center) — Passive (Right) */}
-      <main className="mx-auto w-full max-w-[1640px] flex-1 px-4 py-5 sm:px-6">
+      {/* Main Workspace: Class (Far Left) | Active (Left) | Arcana 3x2 (Center) | Passive (Right) */}
+      <main className="mx-auto w-full max-w-[1720px] flex-1 px-4 py-5 pb-20 sm:px-6">
         {error && (
           <div className="retro-window mb-4 bg-[#E87A35] p-3 text-sm font-bold text-[#16132B]">
             {error}
@@ -329,7 +274,8 @@ export function App() {
         )}
 
         {loading && !classData ? (
-          <div className="grid gap-5 xl:grid-cols-[minmax(280px,1fr)_minmax(640px,2.05fr)_minmax(280px,1fr)]">
+          <div className="grid gap-4 xl:grid-cols-[152px_minmax(260px,1fr)_minmax(600px,2fr)_minmax(260px,1fr)]">
+            <div className="retro-window h-96 animate-pulse" />
             <div className="retro-window h-96 animate-pulse" />
             <div className="retro-window h-96 animate-pulse" />
             <div className="retro-window h-96 animate-pulse" />
@@ -337,7 +283,16 @@ export function App() {
         ) : (
           classData && (
             <>
-              <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(280px,1fr)_minmax(640px,2.05fr)_minmax(280px,1fr)]">
+              <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[152px_minmax(260px,1fr)_minmax(600px,2fr)_minmax(260px,1fr)]">
+                {/* Far Left: Vertical Class Selector */}
+                {classesIndex && (
+                  <ClassSelector
+                    classes={classesIndex.classes}
+                    selectedClass={selectedClass}
+                    onSelectClass={(slug) => setSelectedClass(slug)}
+                  />
+                )}
+
                 {/* Left Column: Active Skills (up to 6) */}
                 <section aria-labelledby="active-skills-heading" className="min-w-0">
                   <div className="mb-3 flex items-center justify-between gap-2">
@@ -466,13 +421,41 @@ export function App() {
         )}
       </main>
 
-      {/* Retro Footer */}
-      <footer className="retro-grid-bg mt-6 border-t-2 border-[var(--retro-ink)] py-3 text-xs text-[#F4E7CC]/80">
-        <div className="mx-auto flex max-w-[1640px] flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
-          <span className="font-pixel text-[10px] text-[#E87A35]">AION 2 ACANABUILD</span>
-          <span className="font-pixel text-[9px] text-[#38C6B8]">CHALICE · PARCHMENT · COMPASS · BELL · MIRROR · SCALES</span>
-        </div>
-      </footer>
+      {/* Fixed Bottom-Right Floating Retro Popup (VI/EN + Dark/Light) */}
+      <div
+        role="region"
+        aria-label="Cài đặt hiển thị nhanh"
+        className="retro-window fixed right-4 bottom-4 z-50 flex items-center gap-1.5 p-1.5"
+      >
+        <button
+          type="button"
+          onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
+          className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#4D3D8A] px-2.5 py-1.5 text-xs font-bold text-[#FAF3E0] hover:bg-[#5c4ba1]"
+          title="Đổi ngôn ngữ mô tả kỹ năng (VI / EN)"
+        >
+          <Languages className="h-3.5 w-3.5 text-[#38C6B8]" />
+          <span className="font-pixel text-[10px]">{lang.toUpperCase()}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+          className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#131129] px-2.5 py-1.5 text-xs font-bold text-[#FAF3E0] hover:bg-[#221D4A]"
+          title="Chuyển nền Sáng / Tối"
+        >
+          {theme === "dark" ? (
+            <>
+              <Moon className="h-3.5 w-3.5 text-[#E87A35]" />
+              <span>Tối</span>
+            </>
+          ) : (
+            <>
+              <Sun className="h-3.5 w-3.5 text-[#E87A35]" />
+              <span>Sáng</span>
+            </>
+          )}
+        </button>
+      </div>
     </div>
   );
 }

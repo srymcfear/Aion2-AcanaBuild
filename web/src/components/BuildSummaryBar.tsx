@@ -45,9 +45,9 @@ export function BuildSummaryBar({
   return (
     <section
       aria-label="Thanh tóm tắt Build"
-      className="border-y-2 border-[var(--retro-ink)] bg-[#E87A35] text-[#16132B]"
+      className="border-b-2 border-[var(--retro-ink)] bg-[#E87A35] text-[#16132B]"
     >
-      <div className="mx-auto flex max-w-[1640px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto flex max-w-[1720px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         {/* Left: Class & Count */}
         <div className="flex items-center gap-2.5">
           <h2 className="font-retro text-lg font-bold uppercase tracking-wide text-[#16132B]">
