@@ -51,7 +51,7 @@ export function ArcanaPanel({
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 xl:gap-3">
         {ARCANA_SLOTS.map((slot) => {
           const uniqueCards = (arcanaData.cards_by_slot[slot] ?? []).filter(
             (c) => c.grade === "Unique",
@@ -142,7 +142,7 @@ export function ArcanaPanel({
                 </div>
               </div>
 
-              <div className="group relative flex h-[350px] flex-col justify-end overflow-hidden bg-[#131129]">
+              <div className="arcana-card-body group relative flex h-[350px] flex-col justify-end overflow-hidden bg-[#131129] xl:h-[clamp(225px,calc((100dvh-195px)/2),350px)]">
                 {imgPath ? (
                   <img
                     src={imgPath}
@@ -159,7 +159,7 @@ export function ArcanaPanel({
                   </div>
                 )}
 
-                <div className="relative z-10 flex flex-col px-2.5 pt-8 pb-2.5">
+                <div className="arcana-card-overlay relative z-10 flex flex-col px-2.5 pt-8 pb-2.5">
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[195px]">
                     <div className="arcana-bottom-blur absolute inset-0" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#100d24]/82 via-[#131129]/58 via-68% to-transparent" />

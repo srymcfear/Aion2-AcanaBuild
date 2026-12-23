@@ -452,7 +452,7 @@ export function App() {
         )}
 
         {loading && !classData ? (
-          <div className="grid gap-4 xl:grid-cols-[152px_minmax(260px,1fr)_minmax(600px,2fr)_minmax(260px,1fr)]">
+          <div className="grid gap-4 xl:grid-cols-[140px_minmax(220px,1fr)_minmax(520px,2.1fr)_minmax(220px,1fr)]">
             <div className="retro-window h-96 animate-pulse" />
             <div className="retro-window h-96 animate-pulse" />
             <div className="retro-window h-96 animate-pulse" />
@@ -507,7 +507,7 @@ export function App() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[152px_minmax(260px,1fr)_minmax(600px,2fr)_minmax(260px,1fr)]">
+              <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[140px_minmax(220px,1fr)_minmax(520px,2.1fr)_minmax(220px,1fr)]">
                 {classesIndex ? (
                   <ClassSelector
                     classes={classesIndex.classes}
@@ -568,7 +568,9 @@ export function App() {
                 </section>
 
                 <div
-                  className={`min-w-0 ${mobileTab === "arcana" ? "block" : "hidden xl:block"}`}
+                  className={`min-w-0 xl:sticky xl:top-[76px] xl:max-h-[calc(100dvh-92px)] xl:overflow-y-auto xl:pr-1 ${
+                    mobileTab === "arcana" ? "block" : "hidden xl:block"
+                  }`}
                 >
                   {arcanaData && (
                     <ArcanaPanel
