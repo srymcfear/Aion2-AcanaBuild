@@ -266,7 +266,7 @@ export function App() {
       )}
 
       {/* Main Workspace: Class (Far Left) | Active (Left) | Arcana 3x2 (Center) | Passive (Right) */}
-      <main className="mx-auto w-full max-w-[1720px] flex-1 px-4 py-5 pb-20 sm:px-6">
+      <main className="w-full flex-1 px-3 py-4 pb-20 sm:px-4">
         {error && (
           <div className="retro-window mb-4 bg-[#E87A35] p-3 text-sm font-bold text-[#16132B]">
             {error}
