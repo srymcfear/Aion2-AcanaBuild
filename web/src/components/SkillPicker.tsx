@@ -1,5 +1,5 @@
-import { Check, Search, Zap, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { Check, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import {
   ACTIVE_MAX_SLOTS,
   ACTIVE_MIN_SLOTS,
@@ -9,24 +9,48 @@ import type { Skill } from "../types/skills";
 import { SkillIcon } from "./SkillIcon";
 
 interface SkillPickerProps {
+  open: boolean;
+  initialTab: "active" | "passive";
+  classNameLabel: string;
   activeSkills: Skill[];
   passiveSkills: Skill[];
   selectedActiveSlugs: string[];
   selectedPassiveSlugs: string[];
   onToggleActive: (slug: string) => void;
   onTogglePassive: (slug: string) => void;
+  onClose: () => void;
 }
 
 export function SkillPicker({
+  open,
+  initialTab,
+  classNameLabel,
   activeSkills,
   passiveSkills,
   selectedActiveSlugs,
   selectedPassiveSlugs,
   onToggleActive,
   onTogglePassive,
+  onClose,
 }: SkillPickerProps) {
-  const [tab, setTab] = useState<"active" | "passive">("active");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [tab, setTab] = useState<"active" | "passive">(initialTab);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab, open]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      setQuery("");
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
 
   const skills = tab === "active" ? activeSkills : passiveSkills;
   const selectedSlugs = tab === "active" ? selectedActiveSlugs : selectedPassiveSlugs;
@@ -37,141 +61,156 @@ export function SkillPicker({
     s.name.toLowerCase().includes(query.trim().toLowerCase()),
   );
 
-  const activeOk =
-    selectedActiveSlugs.length >= ACTIVE_MIN_SLOTS &&
-    selectedActiveSlugs.length <= ACTIVE_MAX_SLOTS;
-  const passiveOk = selectedPassiveSlugs.length === PASSIVE_TARGET_SLOTS;
-
   return (
-    <aside className="flex flex-col rounded-2xl border border-slate-800/90 bg-slate-900/60 p-4 backdrop-blur-sm">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-sm font-semibold tracking-wide text-slate-200 uppercase">
-          Select Skills
-        </h2>
-        <div className="flex items-center gap-2 text-xs">
-          <span
-            className={`rounded-md px-2 py-0.5 font-medium ${
-              activeOk
-                ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30"
-                : "bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/30"
-            }`}
+    <dialog
+      ref={dialogRef}
+      className="retro-dialog"
+      aria-labelledby="skill-picker-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) {
+          onClose();
+        }
+      }}
+    >
+      <div className="retro-window flex max-h-[85vh] flex-col overflow-hidden">
+        {/* Retro OS Title Bar */}
+        <div className="flex items-center justify-between border-b-2 border-[#16132B] bg-[#4D3D8A] px-3.5 py-2 text-[#FAF3E0]">
+          <h2
+            id="skill-picker-title"
+            className="font-retro text-sm font-bold uppercase tracking-wider"
           >
-            Active {selectedActiveSlugs.length}/{ACTIVE_MAX_SLOTS}
-          </span>
-          <span
-            className={`rounded-md px-2 py-0.5 font-medium ${
-              passiveOk
-                ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30"
-                : "bg-sky-500/15 text-sky-300 ring-1 ring-sky-500/30"
-            }`}
-          >
-            Passive {selectedPassiveSlugs.length}/{PASSIVE_TARGET_SLOTS}
-          </span>
-        </div>
-      </div>
-
-      {/* Category Switch */}
-      <div className="mb-3 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-950/80 p-1 ring-1 ring-slate-800">
-        <button
-          type="button"
-          onClick={() => setTab("active")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all ${
-            tab === "active"
-              ? "bg-amber-500/20 text-amber-200 ring-1 ring-amber-500/40"
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <Zap className="h-3.5 w-3.5" />
-          Active ({ACTIVE_MIN_SLOTS}–{ACTIVE_MAX_SLOTS})
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab("passive")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all ${
-            tab === "passive"
-              ? "bg-sky-500/20 text-sky-200 ring-1 ring-sky-500/40"
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <ShieldCheck className="h-3.5 w-3.5" />
-          Passive ({PASSIVE_TARGET_SLOTS})
-        </button>
-      </div>
-
-      {/* Search */}
-      <div className="relative mb-3">
-        <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={`Search ${tab} skills...`}
-          className="w-full rounded-xl border border-slate-800 bg-slate-950/90 py-2 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-500/60 focus:outline-none focus:ring-1 focus:ring-amber-500/40"
-        />
-      </div>
-
-      {/* Skill List */}
-      <div className="flex max-h-[540px] flex-col gap-2 overflow-y-auto pr-1">
-        {filtered.map((skill) => {
-          const isSelected = selectedSlugs.includes(skill.slug);
-          const isFull = !isSelected && selectedSlugs.length >= maxSlots;
-
-          return (
+            Chọn Kỹ Năng — {classNameLabel}
+          </h2>
+          <div className="flex items-center gap-1.5">
+            <span aria-hidden="true" className="h-4 w-4 border border-[#16132B] bg-[#FAF3E0]/85" />
             <button
-              key={skill.slug}
               type="button"
-              disabled={isFull}
-              onClick={() => onToggle(skill.slug)}
-              title={skill.description ?? skill.name}
-              className={`group flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-                isSelected
-                  ? tab === "active"
-                    ? "border-amber-500/60 bg-amber-500/10"
-                    : "border-sky-500/60 bg-sky-500/10"
-                  : isFull
-                    ? "cursor-not-allowed border-slate-800/50 bg-slate-900/30 opacity-45"
-                    : "border-slate-800/80 bg-slate-950/50 hover:border-slate-700 hover:bg-slate-800/60"
+              onClick={onClose}
+              aria-label="Đóng cửa sổ chọn kỹ năng"
+              className="flex h-5 w-5 items-center justify-center border border-[#16132B] bg-[#E87A35] text-[#16132B] hover:bg-[#FAF3E0]"
+            >
+              <X className="h-3.5 w-3.5 stroke-[3]" />
+            </button>
+          </div>
+        </div>
+
+        {/* Controls Bar */}
+        <div className="flex flex-col gap-3 border-b-2 border-[#16132B] bg-[#F4E7CC] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTab("active")}
+              className={`retro-btn-sm font-retro px-3 py-1.5 text-xs font-bold uppercase ${
+                tab === "active"
+                  ? "bg-[#4D3D8A] text-[#FAF3E0]"
+                  : "bg-[#FAF3E0] text-[#16132B]"
               }`}
             >
-              <SkillIcon skill={skill} size="sm" />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-sm font-medium text-slate-100">
-                    {skill.name}
-                  </span>
-                  {skill.unlock_level !== null && (
-                    <span className="shrink-0 text-[11px] text-slate-400">
-                      Lv.{skill.unlock_level}
-                    </span>
-                  )}
-                </div>
-                {skill.description && (
-                  <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">
-                    {skill.description}
-                  </p>
-                )}
-              </div>
-              <div
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+              Active ({selectedActiveSlugs.length}/{ACTIVE_MAX_SLOTS})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("passive")}
+              className={`retro-btn-sm font-retro px-3 py-1.5 text-xs font-bold uppercase ${
+                tab === "passive"
+                  ? "bg-[#1D9A95] text-[#FAF3E0]"
+                  : "bg-[#FAF3E0] text-[#16132B]"
+              }`}
+            >
+              Passive ({selectedPassiveSlugs.length}/{PASSIVE_TARGET_SLOTS})
+            </button>
+          </div>
+
+          <div className="relative flex-1 sm:max-w-xs">
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-[#16132B]/60" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Tìm tên kỹ năng..."
+              className="w-full border-2 border-[#16132B] bg-white py-1.5 pr-3 pl-8 text-xs font-medium text-[#16132B] placeholder:text-[#16132B]/45 focus:outline-2 focus:outline-[#23A39F]"
+            />
+          </div>
+        </div>
+
+        {/* Skill Grid */}
+        <div className="grid flex-1 grid-cols-1 gap-2.5 overflow-y-auto bg-[#FAF3E0] p-3.5 sm:grid-cols-2">
+          {filtered.map((skill) => {
+            const isSelected = selectedSlugs.includes(skill.slug);
+            const isFull = !isSelected && selectedSlugs.length >= maxSlots;
+
+            return (
+              <button
+                key={skill.slug}
+                type="button"
+                disabled={isFull}
+                onClick={() => onToggle(skill.slug)}
+                className={`flex w-full items-center gap-3 border-2 border-[#16132B] p-2.5 text-left transition-all ${
                   isSelected
                     ? tab === "active"
-                      ? "border-amber-400 bg-amber-500 text-slate-950"
-                      : "border-sky-400 bg-sky-500 text-slate-950"
-                    : "border-slate-700 bg-slate-900"
+                      ? "bg-[#E5DFF8] shadow-[3px_3px_0_#16132B]"
+                      : "bg-[#D4F3EE] shadow-[3px_3px_0_#16132B]"
+                    : isFull
+                      ? "cursor-not-allowed bg-[#F4E7CC]/60 opacity-45"
+                      : "bg-white hover:bg-[#F4E7CC] hover:shadow-[2px_2px_0_#16132B]"
                 }`}
               >
-                {isSelected && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-              </div>
-            </button>
-          );
-        })}
+                <SkillIcon skill={skill} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-retro truncate text-sm font-bold text-[#16132B]">
+                      {skill.name}
+                    </span>
+                    {skill.unlock_level !== null && (
+                      <span className="font-pixel shrink-0 text-[9px] text-[#4D3D8A]">
+                        LV.{skill.unlock_level}
+                      </span>
+                    )}
+                  </div>
+                  {skill.description && (
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#16132B]/75">
+                      {skill.description}
+                    </p>
+                  )}
+                </div>
+                <div
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center border-2 border-[#16132B] ${
+                    isSelected
+                      ? "bg-[#E87A35] text-[#16132B]"
+                      : "bg-[#FAF3E0]"
+                  }`}
+                >
+                  {isSelected && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                </div>
+              </button>
+            );
+          })}
 
-        {filtered.length === 0 && (
-          <p className="py-6 text-center text-sm text-slate-500">
-            No {tab} skills match &ldquo;{query}&rdquo;.
-          </p>
-        )}
+          {filtered.length === 0 && (
+            <p className="col-span-full py-8 text-center text-xs font-medium text-[#16132B]/65">
+              Không tìm thấy kỹ năng khớp &ldquo;{query}&rdquo;.
+            </p>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="flex items-center justify-between border-t-2 border-[#16132B] bg-[#F4E7CC] px-3.5 py-2.5">
+          <span className="text-xs font-medium text-[#16132B]/80">
+            Cần chọn {ACTIVE_MIN_SLOTS}–{ACTIVE_MAX_SLOTS} Active và {PASSIVE_TARGET_SLOTS} Passive
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="retro-btn-sm font-retro bg-[#23A39F] px-4 py-1.5 text-xs font-bold uppercase text-[#FAF3E0]"
+          >
+            Xong
+          </button>
+        </div>
       </div>
-    </aside>
+    </dialog>
   );
 }

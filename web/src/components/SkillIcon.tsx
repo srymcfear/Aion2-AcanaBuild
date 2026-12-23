@@ -1,3 +1,4 @@
+import { assetUrl } from "../lib/assetUrl";
 import type { Skill } from "../types/skills";
 
 interface SkillIconProps {
@@ -8,9 +9,9 @@ interface SkillIconProps {
 }
 
 const SIZE_CLASSES = {
-  sm: "h-10 w-10 rounded-lg",
-  md: "h-12 w-12 rounded-xl",
-  lg: "h-14 w-14 rounded-xl",
+  sm: "h-10 w-10",
+  md: "h-12 w-12",
+  lg: "h-14 w-14",
 };
 
 export function SkillIcon({
@@ -19,7 +20,7 @@ export function SkillIcon({
   isMaxed = false,
   size = "md",
 }: SkillIconProps) {
-  const localSrc = skill.image.local_path ? `/${skill.image.local_path}` : null;
+  const localSrc = skill.image.local_path ? assetUrl(skill.image.local_path) : null;
   const initials = skill.name
     .split(" ")
     .slice(0, 2)
@@ -29,13 +30,7 @@ export function SkillIcon({
 
   return (
     <div className={`relative shrink-0 ${SIZE_CLASSES[size]}`}>
-      <div
-        className={`flex h-full w-full items-center justify-center overflow-hidden rounded-inherit border ${
-          skill.category === "active"
-            ? "border-amber-500/40 bg-slate-900"
-            : "border-sky-500/40 bg-slate-900"
-        } shadow-inner`}
-      >
+      <div className="flex h-full w-full items-center justify-center overflow-hidden border-2 border-[#16132B] bg-[#131129] shadow-[2px_2px_0_#16132B]">
         {localSrc ? (
           <img
             src={localSrc}
@@ -44,7 +39,7 @@ export function SkillIcon({
             className="h-full w-full object-cover"
           />
         ) : (
-          <span className="text-xs font-bold tracking-wider text-slate-400">
+          <span className="font-pixel text-[10px] text-[#F4E7CC]">
             {initials}
           </span>
         )}
@@ -52,13 +47,13 @@ export function SkillIcon({
 
       {level !== undefined && (
         <span
-          className={`absolute -right-1.5 -bottom-1.5 rounded-md px-1.5 py-0.5 text-[11px] font-bold leading-none shadow-md ring-1 ${
+          className={`font-pixel absolute -right-1.5 -bottom-1.5 border-2 border-[#16132B] px-1 py-0.5 text-[9px] leading-none shadow-[2px_2px_0_#16132B] ${
             isMaxed
-              ? "bg-amber-500 text-slate-950 ring-amber-300"
-              : "bg-slate-950/95 text-amber-300 ring-amber-500/50"
+              ? "bg-[#E87A35] text-[#16132B]"
+              : "bg-[#131129] text-[#38C6B8]"
           }`}
         >
-          Lv.{level}
+          LV.{level}
         </span>
       )}
     </div>
