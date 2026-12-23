@@ -63,9 +63,9 @@ export function BuildSummaryBar({
   return (
     <section
       aria-label="Thanh tóm tắt Build"
-      className="border-b-2 border-[var(--retro-ink)] bg-[#E87A35] text-[#16132B]"
+      className="sticky top-0 z-40 border-b-2 border-[var(--retro-ink)] bg-[#E87A35] text-[#16132B] shadow-[0_3px_0_var(--retro-ink)]"
     >
-      <div className="flex w-full flex-col gap-3 px-3 py-2.5 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex w-full flex-col gap-1.5 px-3 py-2 sm:px-4 lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:py-2.5">
         <div className="flex items-center gap-2.5">
           <img
             src={assetUrl("logo.jpg")}
@@ -138,12 +138,12 @@ export function BuildSummaryBar({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 lg:gap-2">
           <button
             type="button"
             onClick={onToggleCompact}
             aria-pressed={compactMode}
-            className={`retro-btn-sm inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold ${
+            className={`retro-btn-sm inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold lg:gap-1.5 lg:px-3 lg:py-1.5 lg:text-xs ${
               compactMode
                 ? "bg-[#4D3D8A] text-[#FAF3E0]"
                 : "bg-[#FAF3E0] text-[#16132B]"
@@ -165,7 +165,7 @@ export function BuildSummaryBar({
           <button
             type="button"
             onClick={handleCopy}
-            className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#23A39F] px-3 py-1.5 text-xs font-bold text-[#FAF3E0]"
+            className="retro-btn-sm inline-flex items-center gap-1 bg-[#23A39F] px-2 py-1 text-[11px] font-bold text-[#FAF3E0] lg:gap-1.5 lg:px-3 lg:py-1.5 lg:text-xs"
           >
             {copied ? (
               <>
@@ -183,7 +183,7 @@ export function BuildSummaryBar({
           <button
             type="button"
             onClick={onOpenCodeModal}
-            className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#4D3D8A] px-3 py-1.5 text-xs font-bold text-[#FAF3E0]"
+            className="retro-btn-sm inline-flex items-center gap-1 bg-[#4D3D8A] px-2 py-1 text-[11px] font-bold text-[#FAF3E0] lg:gap-1.5 lg:px-3 lg:py-1.5 lg:text-xs"
           >
             <Download className="h-3.5 w-3.5" />
             Nhập mã
@@ -192,7 +192,7 @@ export function BuildSummaryBar({
           <button
             type="button"
             onClick={onReset}
-            className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#131129] px-3 py-1.5 text-xs font-bold text-[#FAF3E0]"
+            className="retro-btn-sm inline-flex items-center gap-1 bg-[#131129] px-2 py-1 text-[11px] font-bold text-[#FAF3E0] lg:gap-1.5 lg:px-3 lg:py-1.5 lg:text-xs"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Đặt lại

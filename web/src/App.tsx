@@ -464,7 +464,7 @@ export function App() {
               <div
                 role="tablist"
                 aria-label="Chuyển khu vực hiển thị"
-                className="sticky top-0 z-30 -mx-3 mb-4 grid grid-cols-3 gap-2 border-b-2 border-[var(--retro-ink)] bg-[var(--retro-bg)]/95 px-3 py-2 backdrop-blur-sm sm:-mx-4 sm:px-4 xl:hidden"
+                className="mb-3 grid grid-cols-3 gap-2 xl:hidden"
               >
                 <button
                   type="button"

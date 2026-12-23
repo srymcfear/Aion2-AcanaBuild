@@ -29,7 +29,7 @@ export function ClassSelector({
     <>
       <aside
         aria-label="Chọn Class AION 2"
-        className="retro-window hidden overflow-hidden xl:sticky xl:top-4 xl:block"
+        className="retro-window hidden overflow-hidden xl:sticky xl:top-[76px] xl:block"
       >
         <div className="border-b-2 border-[var(--retro-ink)] bg-[#4D3D8A] px-2.5 py-1.5 text-[#FAF3E0]">
           <span className="font-pixel text-[10px] tracking-wider">CLASS</span>
