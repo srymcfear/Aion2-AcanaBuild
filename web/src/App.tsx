@@ -1,18 +1,24 @@
 import { Languages, Moon, Plus, Sun } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArcanaPanel } from "./components/ArcanaPanel";
+import { BuildCodeModal } from "./components/BuildCodeModal";
 import { BuildSummaryBar } from "./components/BuildSummaryBar";
 import { ClassSelector } from "./components/ClassSelector";
 import { SkillBuildCard } from "./components/SkillBuildCard";
 import { SkillPicker } from "./components/SkillPicker";
 import { assetUrl } from "./lib/assetUrl";
 import {
+  decodeRawBuildCode,
+  encodeBuildCode,
+  hydrateDecodedBuildCode,
+  type DecodedRawBuildCode,
+} from "./lib/buildCode";
+import {
   ACTIVE_MAX_SLOTS,
   computeArcanaSkillBonuses,
   createDefaultAllocation,
   createDefaultArcanaLoadout,
   decodeBuildFromHash,
-  encodeBuildToHash,
   PASSIVE_TARGET_SLOTS,
   VALID_CLASS_SLUGS,
 } from "./lib/skillCalc";
@@ -68,9 +74,13 @@ export function App() {
   const [arcanaData, setArcanaData] = useState<ArcanaData | null>(null);
   const [viDescriptions, setViDescriptions] = useState<Record<string, string>>({});
   const [selectedClass, setSelectedClass] = useState<string>(() => {
-    const decoded = decodeBuildFromHash(window.location.hash);
-    if (decoded?.classSlug && VALID_CLASS_SLUGS.has(decoded.classSlug)) {
-      return decoded.classSlug;
+    const hexCode = decodeRawBuildCode(window.location.hash);
+    if (hexCode?.classSlug && VALID_CLASS_SLUGS.has(hexCode.classSlug)) {
+      return hexCode.classSlug;
+    }
+    const legacy = decodeBuildFromHash(window.location.hash);
+    if (legacy?.classSlug && VALID_CLASS_SLUGS.has(legacy.classSlug)) {
+      return legacy.classSlug;
     }
     return loadLastClass() ?? "gladiator";
   });
@@ -90,8 +100,11 @@ export function App() {
   );
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerTab, setPickerTab] = useState<"active" | "passive">("active");
+  const [codeModalOpen, setCodeModalOpen] = useState(false);
 
   const hydratedFromHashRef = useRef(false);
+  const pendingImportRef = useRef<DecodedRawBuildCode | null>(null);
+  const pendingHexArcanaRef = useRef<DecodedRawBuildCode | null>(null);
   const readyClassRef = useRef<string | null>(null);
   const shouldPersistRef = useRef(false);
 
@@ -133,6 +146,19 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (!arcanaData || !classData || !pendingHexArcanaRef.current) return;
+    if (pendingHexArcanaRef.current.classSlug !== classData.class) return;
+
+    const hydrated = hydrateDecodedBuildCode(
+      pendingHexArcanaRef.current,
+      classData,
+      arcanaData,
+    );
+    pendingHexArcanaRef.current = null;
+    setArcanaLoadout(hydrated.arcanaLoadout);
+  }, [arcanaData, classData]);
+
+  useEffect(() => {
     let cancelled = false;
     readyClassRef.current = null;
     shouldPersistRef.current = false;
@@ -154,27 +180,59 @@ export function App() {
         const validActiveSet = new Set(data.skills.active.map((s) => s.slug));
         const validPassiveSet = new Set(data.skills.passive.map((s) => s.slug));
 
-        const decoded = !hydratedFromHashRef.current
-          ? decodeBuildFromHash(window.location.hash)
-          : null;
+        if (pendingImportRef.current && pendingImportRef.current.classSlug === safeClass) {
+          const imported = pendingImportRef.current;
+          pendingImportRef.current = null;
+          const hydrated = hydrateDecodedBuildCode(imported, data, arcanaData);
+          if (!arcanaData && imported.arcanaEntries.length > 0) {
+            pendingHexArcanaRef.current = imported;
+          }
+          setActiveSlugs(hydrated.activeSlugs);
+          setPassiveSlugs(hydrated.passiveSlugs);
+          setAllocations(hydrated.allocations);
+          setArcanaLoadout(hydrated.arcanaLoadout);
+          shouldPersistRef.current = true;
+          readyClassRef.current = safeClass;
+          setLoading(false);
+          return;
+        }
+
+        const firstLoad = !hydratedFromHashRef.current;
         hydratedFromHashRef.current = true;
 
-        const restoredActive = (decoded?.activeSlugs ?? []).filter((slug) =>
+        const hexDecoded = firstLoad ? decodeRawBuildCode(window.location.hash) : null;
+        if (hexDecoded && hexDecoded.classSlug === safeClass) {
+          const hydrated = hydrateDecodedBuildCode(hexDecoded, data, arcanaData);
+          if (!arcanaData && hexDecoded.arcanaEntries.length > 0) {
+            pendingHexArcanaRef.current = hexDecoded;
+          }
+          setActiveSlugs(hydrated.activeSlugs);
+          setPassiveSlugs(hydrated.passiveSlugs);
+          setAllocations(hydrated.allocations);
+          setArcanaLoadout(hydrated.arcanaLoadout);
+          shouldPersistRef.current = false;
+          readyClassRef.current = safeClass;
+          setLoading(false);
+          return;
+        }
+
+        const legacyDecoded = firstLoad ? decodeBuildFromHash(window.location.hash) : null;
+        const restoredActive = (legacyDecoded?.activeSlugs ?? []).filter((slug) =>
           validActiveSet.has(slug),
         );
-        const restoredPassive = (decoded?.passiveSlugs ?? []).filter((slug) =>
+        const restoredPassive = (legacyDecoded?.passiveSlugs ?? []).filter((slug) =>
           validPassiveSet.has(slug),
         );
 
         if (
-          decoded &&
-          decoded.classSlug === safeClass &&
+          legacyDecoded &&
+          legacyDecoded.classSlug === safeClass &&
           (restoredActive.length > 0 || restoredPassive.length > 0)
         ) {
           setActiveSlugs(restoredActive);
           setPassiveSlugs(restoredPassive);
-          setAllocations(decoded.allocations ?? {});
-          setArcanaLoadout(decoded.arcanaLoadout ?? createDefaultArcanaLoadout());
+          setAllocations(legacyDecoded.allocations ?? {});
+          setArcanaLoadout(legacyDecoded.arcanaLoadout ?? createDefaultArcanaLoadout());
           shouldPersistRef.current = false;
         } else {
           const stored = loadClassBuild(safeClass, validActiveSet, validPassiveSet);
@@ -206,17 +264,25 @@ export function App() {
     };
   }, [selectedClass]);
 
-  useEffect(() => {
-    if (!classData || readyClassRef.current !== selectedClass) return;
+  const currentBuildCode = useMemo(() => {
+    if (!classData || classData.class !== selectedClass) return "";
+    return encodeBuildCode(
+      {
+        classSlug: selectedClass,
+        activeSlugs,
+        passiveSlugs,
+        allocations,
+        arcanaLoadout,
+      },
+      classData,
+      arcanaData,
+    );
+  }, [selectedClass, activeSlugs, passiveSlugs, allocations, arcanaLoadout, classData, arcanaData]);
 
-    const hash = encodeBuildToHash({
-      classSlug: selectedClass,
-      activeSlugs,
-      passiveSlugs,
-      allocations,
-      arcanaLoadout,
-    });
-    window.history.replaceState(null, "", hash);
+  useEffect(() => {
+    if (!classData || readyClassRef.current !== selectedClass || !currentBuildCode) return;
+
+    window.history.replaceState(null, "", `#b=${currentBuildCode}`);
 
     if (shouldPersistRef.current) {
       saveClassBuild(selectedClass, {
@@ -226,7 +292,15 @@ export function App() {
         arcanaLoadout,
       });
     }
-  }, [selectedClass, activeSlugs, passiveSlugs, allocations, arcanaLoadout, classData]);
+  }, [
+    selectedClass,
+    activeSlugs,
+    passiveSlugs,
+    allocations,
+    arcanaLoadout,
+    classData,
+    currentBuildCode,
+  ]);
 
   const activeSkillsMap = useMemo(() => {
     const map = new Map<string, Skill>();
@@ -311,8 +385,33 @@ export function App() {
     }
   };
 
+  const handleCopyCode = () => {
+    if (currentBuildCode) {
+      copyTextToClipboard(currentBuildCode);
+    }
+  };
+
   const handleCopyLink = () => {
     copyTextToClipboard(window.location.href);
+  };
+
+  const handleImportCode = (rawInput: string): boolean => {
+    const decoded = decodeRawBuildCode(rawInput);
+    if (!decoded) return false;
+
+    if (decoded.classSlug === selectedClass && classData) {
+      const hydrated = hydrateDecodedBuildCode(decoded, classData, arcanaData);
+      shouldPersistRef.current = true;
+      setActiveSlugs(hydrated.activeSlugs);
+      setPassiveSlugs(hydrated.passiveSlugs);
+      setAllocations(hydrated.allocations);
+      setArcanaLoadout(hydrated.arcanaLoadout);
+      return true;
+    }
+
+    pendingImportRef.current = decoded;
+    setSelectedClass(decoded.classSlug);
+    return true;
   };
 
   const openPicker = (tab: "active" | "passive") => {
@@ -339,7 +438,8 @@ export function App() {
           compactMode={compactMode}
           onToggleCompact={() => setCompactMode((prev) => !prev)}
           onReset={handleReset}
-          onCopyLink={handleCopyLink}
+          onCopyCode={handleCopyCode}
+          onOpenCodeModal={() => setCodeModalOpen(true)}
         />
       )}
 
@@ -489,6 +589,15 @@ export function App() {
                 onToggleActive={toggleActive}
                 onTogglePassive={togglePassive}
                 onClose={() => setPickerOpen(false)}
+              />
+
+              <BuildCodeModal
+                open={codeModalOpen}
+                currentCode={currentBuildCode}
+                onCopyCode={handleCopyCode}
+                onCopyLink={handleCopyLink}
+                onImportCode={handleImportCode}
+                onClose={() => setCodeModalOpen(false)}
               />
             </>
           )

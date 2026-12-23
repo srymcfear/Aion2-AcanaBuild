@@ -1,4 +1,4 @@
-import { Check, Copy, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { Check, Copy, Download, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   ACTIVE_MAX_SLOTS,
@@ -19,7 +19,8 @@ interface BuildSummaryBarProps {
   compactMode: boolean;
   onToggleCompact: () => void;
   onReset: () => void;
-  onCopyLink: () => void;
+  onCopyCode: () => void;
+  onOpenCodeModal: () => void;
 }
 
 export function BuildSummaryBar({
@@ -31,7 +32,8 @@ export function BuildSummaryBar({
   compactMode,
   onToggleCompact,
   onReset,
-  onCopyLink,
+  onCopyCode,
+  onOpenCodeModal,
 }: BuildSummaryBarProps) {
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
@@ -46,7 +48,7 @@ export function BuildSummaryBar({
   }, []);
 
   const handleCopy = () => {
-    onCopyLink();
+    onCopyCode();
     setCopied(true);
     if (copyTimerRef.current !== null) {
       window.clearTimeout(copyTimerRef.current);
@@ -167,9 +169,18 @@ export function BuildSummaryBar({
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                Chia sẻ
+                Chép mã
               </>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenCodeModal}
+            className="retro-btn-sm inline-flex items-center gap-1.5 bg-[#4D3D8A] px-3 py-1.5 text-xs font-bold text-[#FAF3E0]"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Nhập mã
           </button>
 
           <button
